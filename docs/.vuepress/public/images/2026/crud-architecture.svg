@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 484" width="920" height="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrBlueStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="484" rx="12" fill="#f8fafc"/>
+  <text x="28" y="34" font-size="16" font-weight="600" fill="#0f172a">ELADMIN 前端 CRUD 核心架构与数据流</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">通过 CRUD() 构建页面级响应式状态中心，5 个 Mixin 将视图各区域与配套组件解耦协作，并统一驱动钩子与后端接口</text>
+
+  <!-- Layer 1: View & 5 Mixins -->
+  <g filter="url(#cardShadow)">
+    <!-- presenter -->
+    <rect x="28" y="76" width="200" height="98" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+    <rect x="28" y="76" width="200" height="30" rx="8" fill="#1677ff"/>
+    <rect x="28" y="96" width="200" height="10" fill="#1677ff"/>
+    <text x="128" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">presenter() 主页面</text>
+    <text x="42" y="124" font-size="11.5" fill="#334155">• 声明 cruds() 与权限配置</text>
+    <text x="42" y="143" font-size="11.5" fill="#334155">• 渲染 el-table（ref="table"）</text>
+    <text x="42" y="162" font-size="11.5" fill="#334155">• 自动触发 toQuery / attchTable</text>
+
+    <!-- header -->
+    <rect x="248" y="76" width="200" height="98" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+    <rect x="248" y="76" width="200" height="30" rx="8" fill="#2563eb"/>
+    <rect x="248" y="96" width="200" height="10" fill="#2563eb"/>
+    <text x="348" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">header() 搜索区</text>
+    <text x="262" y="124" font-size="11.5" fill="#334155">• 直接双向绑定 query 条件</text>
+    <text x="262" y="143" font-size="11.5" fill="#334155">• 配合 &lt;rrOperation /&gt; 按钮</text>
+    <text x="262" y="162" font-size="11.5" fill="#334155">• 响应 searchToggle 折叠</text>
+
+    <!-- form -->
+    <rect x="468" y="76" width="200" height="98" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <rect x="468" y="76" width="200" height="30" rx="8" fill="#4f46e5"/>
+    <rect x="468" y="96" width="200" height="10" fill="#4f46e5"/>
+    <text x="568" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">form(defaultForm) 表单</text>
+    <text x="482" y="124" font-size="11.5" fill="#334155">• 绑定 form 与 status.cu 显隐</text>
+    <text x="482" y="143" font-size="11.5" fill="#334155">• el-form（ref="form"）校验</text>
+    <text x="482" y="162" font-size="11.5" fill="#334155">• 驱动 cancelCU / submitCU</text>
+
+    <!-- crud & pagination -->
+    <rect x="688" y="76" width="204" height="98" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+    <rect x="688" y="76" width="204" height="30" rx="8" fill="#0d9488"/>
+    <rect x="688" y="96" width="204" height="10" fill="#0d9488"/>
+    <text x="790" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">crud() / pagination() 组件</text>
+    <text x="702" y="124" font-size="11.5" fill="#334155">• &lt;crudOperation /&gt; 工具栏</text>
+    <text x="702" y="143" font-size="11.5" fill="#334155">• &lt;udOperation /&gt; 行编辑删除</text>
+    <text x="702" y="162" font-size="11.5" fill="#334155">• &lt;pagination /&gt; 分页联动</text>
+  </g>
+
+  <!-- Bus connector from 4 Mixins into Central Hub -->
+  <line x1="128" y1="178" x2="128" y2="192" stroke="#2563eb" stroke-width="1.6" marker-start="url(#arrBlueStart)"/>
+  <line x1="348" y1="178" x2="348" y2="192" stroke="#2563eb" stroke-width="1.6" marker-start="url(#arrBlueStart)"/>
+  <line x1="568" y1="178" x2="568" y2="192" stroke="#2563eb" stroke-width="1.6" marker-start="url(#arrBlueStart)"/>
+  <line x1="790" y1="178" x2="790" y2="192" stroke="#2563eb" stroke-width="1.6" marker-start="url(#arrBlueStart)"/>
+  <line x1="128" y1="192" x2="790" y2="192" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="460" y1="192" x2="460" y2="226" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <rect x="474" y="200" width="260" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="604" y="215" text-anchor="middle" font-size="11" font-weight="500" fill="#1d4ed8">lookupCrud() + registerVM() 自动共享同一实例</text>
+
+  <!-- Layer 2: Central CRUD Hub -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="232" width="864" height="118" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    <rect x="28" y="232" width="864" height="32" rx="10" fill="#1e293b"/>
+    <rect x="28" y="252" width="864" height="12" fill="#1e293b"/>
+    <text x="46" y="253" font-size="13" font-weight="600" fill="#ffffff">CRUD 实例状态中心（src/components/Crud/crud.js — Vue.observable + Object.freeze）</text>
+    <text x="874" y="253" text-anchor="end" font-size="11" fill="#94a3b8">多实例通过 tag / crud-tag 区分</text>
+
+    <!-- Sub-card 1 -->
+    <rect x="44" y="274" width="262" height="64" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="56" y="292" font-size="12" font-weight="600" fill="#0f172a">响应式状态</text>
+    <text x="56" y="310" font-size="11" fill="#475569">data / loading / selections / page</text>
+    <text x="56" y="327" font-size="11" fill="#475569">query / params / form / status / props</text>
+
+    <!-- Sub-card 2 -->
+    <rect x="328" y="274" width="264" height="64" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="340" y="292" font-size="12" font-weight="600" fill="#1e40af">统一交互方法</text>
+    <text x="340" y="310" font-size="11" fill="#334155">toQuery / refresh / resetQuery / doExport</text>
+    <text x="340" y="327" font-size="11" fill="#334155">toAdd / toEdit / submitCU / doDelete</text>
+
+    <!-- Sub-card 3 -->
+    <rect x="614" y="274" width="262" height="64" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="626" y="292" font-size="12" font-weight="600" fill="#3730a3">22 个生命周期钩子（CRUD.HOOK）</text>
+    <text x="626" y="310" font-size="11" fill="#334155">before/afterRefresh · before/afterToCU</text>
+    <text x="626" y="327" font-size="11" fill="#334155">before/afterValidateCU · before/afterSubmit</text>
+  </g>
+
+  <!-- Vertical connectors down to API Layer -->
+  <line x1="238" y1="350" x2="238" y2="388" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrTeal)"/>
+  <text x="250" y="373" font-size="11" fill="#0f766e">查询与导出（qs.stringify）</text>
+
+  <line x1="682" y1="350" x2="682" y2="388" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+  <text x="694" y="373" font-size="11" fill="#4338ca">增删改提交（axios）</text>
+
+  <!-- Layer 3: API Layer -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="392" width="420" height="72" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="46" y="415" font-size="12.5" font-weight="600" fill="#0f766e">内置通用数据接口（src/api/data.js）</text>
+    <text x="46" y="435" font-size="11.5" fill="#334155">• initData(url, params) → GET &lt;url&gt; 返回 { content, totalElements }</text>
+    <text x="46" y="453" font-size="11.5" fill="#334155">• download(url + '/download', params) → GET 返回 Blob（Excel）</text>
+
+    <rect x="472" y="392" width="420" height="72" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="490" y="415" font-size="12.5" font-weight="600" fill="#3730a3">业务接口模块（crudMethod: { add, edit, del }）</text>
+    <text x="490" y="435" font-size="11.5" fill="#334155">• add(form) → POST &lt;url&gt;　　• edit(form) → PUT &lt;url&gt;</text>
+    <text x="490" y="453" font-size="11.5" fill="#334155">• del(ids) → DELETE &lt;url&gt;（单删与多删统一传递主键数组）</text>
+  </g>
+</svg>

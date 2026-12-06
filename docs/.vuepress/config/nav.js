@@ -4,8 +4,8 @@ module.exports = [
     link: "/pages/010101/",
     items: [
       { text: "快速开始", link: "/pages/010101/" },
-      { text: "后端手册", link: "/pages/010201/" },
-      { text: "前端手册", link: "/pages/010301/" },
+      { text: "后端手册", link: "/pages/010214/" },
+      { text: "前端手册", link: "/pages/010308/" },
       { text: "部署项目", link: "/pages/010401/" }
     ]
   },

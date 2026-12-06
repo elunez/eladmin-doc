@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" width="980" height="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="980" height="490" rx="12" fill="#f8fafc"/>
+  <text x="28" y="34" font-size="16" font-weight="600" fill="#0f172a">ELADMIN RBAC 与数据权限核心表关系</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">用户-角色-菜单多对多授权 · 角色数据范围（5 种标准枚举）· 自定义部门与可分配角色白名单</text>
+
+  <!-- Connectors -->
+  <!-- sys_user <-> sys_users_roles <-> sys_role -->
+  <line x1="210" y1="145" x2="256" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="396" y1="145" x2="432" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <!-- sys_role <-> sys_roles_menus <-> sys_menu -->
+  <line x1="612" y1="145" x2="648" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="788" y1="145" x2="824" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <!-- sys_user -> sys_dept -->
+  <path d="M 119 258 L 119 322" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
+  <text x="128" y="294" font-size="11" fill="#0f766e">所属部门 (dept_id)</text>
+  <!-- sys_role -> sys_roles_depts -> sys_dept -->
+  <path d="M 456 232 L 456 286 L 322 286 L 322 330" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
+  <line x1="248" y1="378" x2="216" y2="378" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <!-- sys_role -> sys_roles_assignable_roles -->
+  <path d="M 564 232 L 564 334" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowAmber)"/>
+  <text x="574" y="290" font-size="11" fill="#b45309">可分配角色白名单</text>
+
+  <!-- Card 1: sys_user -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="78" width="182" height="180" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <path d="M 28 86 Q 28 78 36 78 L 202 78 Q 210 78 210 86 L 210 112 L 28 112 Z" fill="#1677ff"/>
+    <text x="42" y="100" font-size="13" font-weight="600" fill="#ffffff">sys_user（用户表）</text>
+    <text x="42" y="132" font-size="12" fill="#0f172a" font-weight="600">PK  user_id</text>
+    <text x="42" y="152" font-size="12" fill="#334155">FK  dept_id</text>
+    <text x="42" y="172" font-size="12" fill="#334155">username / nick_name</text>
+    <text x="42" y="192" font-size="12" fill="#334155">email / phone</text>
+    <text x="42" y="212" font-size="12" fill="#334155">is_admin (超管标记)</text>
+    <text x="42" y="232" font-size="12" fill="#334155">enabled (状态)</text>
+  </g>
+
+  <!-- Card 2: sys_users_roles -->
+  <g filter="url(#cardShadow)">
+    <rect x="260" y="106" width="136" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+    <path d="M 260 114 Q 260 106 268 106 L 388 106 Q 396 106 396 114 L 396 136 L 260 136 Z" fill="#eff6ff"/>
+    <text x="272" y="126" font-size="12" font-weight="600" fill="#1d4ed8">sys_users_roles</text>
+    <text x="272" y="156" font-size="11.5" fill="#334155">PK  user_id</text>
+    <text x="272" y="174" font-size="11.5" fill="#334155">PK  role_id</text>
+  </g>
+
+  <!-- Card 3: sys_role -->
+  <g filter="url(#cardShadow)">
+    <rect x="436" y="78" width="176" height="154" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <path d="M 436 86 Q 436 78 444 78 L 604 78 Q 612 78 612 86 L 612 112 L 436 112 Z" fill="#1677ff"/>
+    <text x="450" y="100" font-size="13" font-weight="600" fill="#ffffff">sys_role（角色表）</text>
+    <text x="450" y="132" font-size="12" fill="#0f172a" font-weight="600">PK  role_id</text>
+    <text x="450" y="152" font-size="12" fill="#334155">name (角色名称)</text>
+    <text x="450" y="172" font-size="12" fill="#0f766e" font-weight="600">data_scope (数据范围)</text>
+    <text x="450" y="191" font-size="10.5" fill="#64748b">ALL / DEPT_AND_CHILD</text>
+    <text x="450" y="206" font-size="10.5" fill="#64748b">DEPT / CUSTOM / SELF</text>
+    <text x="450" y="223" font-size="12" fill="#334155">description</text>
+  </g>
+
+  <!-- Card 4: sys_roles_menus -->
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="106" width="136" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+    <path d="M 652 114 Q 652 106 660 106 L 780 106 Q 788 106 788 114 L 788 136 L 652 136 Z" fill="#eff6ff"/>
+    <text x="664" y="126" font-size="12" font-weight="600" fill="#1d4ed8">sys_roles_menus</text>
+    <text x="664" y="156" font-size="11.5" fill="#334155">PK  role_id</text>
+    <text x="664" y="174" font-size="11.5" fill="#334155">PK  menu_id</text>
+  </g>
+
+  <!-- Card 5: sys_menu -->
+  <g filter="url(#cardShadow)">
+    <rect x="828" y="78" width="132" height="196" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <path d="M 828 86 Q 828 78 836 78 L 952 78 Q 960 78 960 86 L 960 112 L 828 112 Z" fill="#1677ff"/>
+    <text x="840" y="100" font-size="13" font-weight="600" fill="#ffffff">sys_menu</text>
+    <text x="840" y="132" font-size="12" fill="#0f172a" font-weight="600">PK  menu_id</text>
+    <text x="840" y="152" font-size="12" fill="#334155">pid (上级菜单)</text>
+    <text x="840" y="172" font-size="12" fill="#334155">type (目录/菜单/按钮)</text>
+    <text x="840" y="192" font-size="12" fill="#334155">title / name</text>
+    <text x="840" y="212" font-size="12" fill="#1d4ed8" font-weight="600">permission</text>
+    <text x="840" y="232" font-size="12" fill="#334155">path / component</text>
+    <text x="840" y="252" font-size="12" fill="#334155">i_frame / cache</text>
+  </g>
+
+  <!-- Card 6: sys_dept -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="328" width="182" height="128" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+    <path d="M 28 336 Q 28 328 36 328 L 202 328 Q 210 328 210 336 L 210 360 L 28 360 Z" fill="#0d9488"/>
+    <text x="42" y="349" font-size="13" font-weight="600" fill="#ffffff">sys_dept（部门表）</text>
+    <text x="42" y="380" font-size="12" fill="#0f172a" font-weight="600">PK  dept_id</text>
+    <text x="42" y="400" font-size="12" fill="#334155">pid (上级部门)</text>
+    <text x="42" y="420" font-size="12" fill="#334155">name (部门名称)</text>
+    <text x="42" y="440" font-size="12" fill="#334155">enabled (状态)</text>
+  </g>
+
+  <!-- Card 7: sys_roles_depts -->
+  <g filter="url(#cardShadow)">
+    <rect x="248" y="334" width="148" height="90" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+    <path d="M 248 342 Q 248 334 256 334 L 388 334 Q 396 334 396 342 L 396 364 L 248 364 Z" fill="#f0fdfa"/>
+    <text x="260" y="354" font-size="12" font-weight="600" fill="#0f766e">sys_roles_depts</text>
+    <text x="260" y="384" font-size="11.5" fill="#334155">PK  role_id</text>
+    <text x="260" y="402" font-size="11.5" fill="#334155">PK  dept_id (CUSTOM)</text>
+  </g>
+
+  <!-- Card 8: sys_roles_assignable_roles -->
+  <g filter="url(#cardShadow)">
+    <rect x="466" y="338" width="224" height="92" rx="8" fill="#ffffff" stroke="#fde68a"/>
+    <path d="M 466 346 Q 466 338 474 338 L 682 338 Q 690 338 690 346 L 690 368 L 466 368 Z" fill="#fffbeb"/>
+    <text x="478" y="358" font-size="12" font-weight="600" fill="#b45309">sys_roles_assignable_roles</text>
+    <text x="478" y="388" font-size="11.5" fill="#334155">PK  role_id (操作者角色)</text>
+    <text x="478" y="406" font-size="11.5" fill="#334155">PK  assignable_role_id (允许分配)</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(724, 342)">
+    <rect width="236" height="114" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="24" font-size="12" font-weight="600" fill="#0f172a">权限模型要点</text>
+    <circle cx="20" cy="46" r="4" fill="#3b82f6"/>
+    <text x="32" y="50" font-size="11.5" fill="#475569">菜单与按钮权限（RBAC）</text>
+    <circle cx="20" cy="70" r="4" fill="#0d9488"/>
+    <text x="32" y="74" font-size="11.5" fill="#475569">按动作权限聚合的数据范围</text>
+    <circle cx="20" cy="94" r="4" fill="#d97706"/>
+    <text x="32" y="98" font-size="11.5" fill="#475569">独立角色分配白名单（取代 level）</text>
+  </g>
+</svg>
