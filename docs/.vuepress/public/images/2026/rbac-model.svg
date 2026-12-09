@@ -17,7 +17,7 @@
   <!-- Canvas -->
   <rect width="980" height="490" rx="12" fill="#f8fafc"/>
   <text x="28" y="34" font-size="16" font-weight="600" fill="#0f172a">ELADMIN RBAC 与数据权限核心表关系</text>
-  <text x="28" y="54" font-size="12" fill="#64748b">用户-角色-菜单多对多授权 · 角色数据范围（5 种标准枚举）· 自定义部门与可分配角色白名单</text>
+  <text x="28" y="54" font-size="12" fill="#64748b">用户-角色-菜单多对多授权 · 角色编码（super_admin）与数据范围（5 种标准枚举）· 自定义部门与可分配角色白名单</text>
 
   <!-- Connectors -->
   <!-- sys_user <-> sys_users_roles <-> sys_role -->
@@ -27,26 +27,25 @@
   <line x1="612" y1="145" x2="648" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
   <line x1="788" y1="145" x2="824" y2="145" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
   <!-- sys_user -> sys_dept -->
-  <path d="M 119 258 L 119 322" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
+  <path d="M 119 240 L 119 322" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
   <text x="128" y="294" font-size="11" fill="#0f766e">所属部门 (dept_id)</text>
   <!-- sys_role -> sys_roles_depts -> sys_dept -->
-  <path d="M 456 232 L 456 286 L 322 286 L 322 330" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
+  <path d="M 456 252 L 456 286 L 322 286 L 322 330" stroke="#0d9488" stroke-width="1.8" fill="none" marker-end="url(#arrowTeal)"/>
   <line x1="248" y1="378" x2="216" y2="378" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
   <!-- sys_role -> sys_roles_assignable_roles -->
-  <path d="M 564 232 L 564 334" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowAmber)"/>
+  <path d="M 564 252 L 564 334" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowAmber)"/>
   <text x="574" y="290" font-size="11" fill="#b45309">可分配角色白名单</text>
 
   <!-- Card 1: sys_user -->
   <g filter="url(#cardShadow)">
-    <rect x="28" y="78" width="182" height="180" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="28" y="78" width="182" height="162" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
     <path d="M 28 86 Q 28 78 36 78 L 202 78 Q 210 78 210 86 L 210 112 L 28 112 Z" fill="#1677ff"/>
     <text x="42" y="100" font-size="13" font-weight="600" fill="#ffffff">sys_user（用户表）</text>
     <text x="42" y="132" font-size="12" fill="#0f172a" font-weight="600">PK  user_id</text>
     <text x="42" y="152" font-size="12" fill="#334155">FK  dept_id</text>
     <text x="42" y="172" font-size="12" fill="#334155">username / nick_name</text>
     <text x="42" y="192" font-size="12" fill="#334155">email / phone</text>
-    <text x="42" y="212" font-size="12" fill="#334155">is_admin (超管标记)</text>
-    <text x="42" y="232" font-size="12" fill="#334155">enabled (状态)</text>
+    <text x="42" y="212" font-size="12" fill="#334155">enabled (状态)</text>
   </g>
 
   <!-- Card 2: sys_users_roles -->
@@ -60,15 +59,16 @@
 
   <!-- Card 3: sys_role -->
   <g filter="url(#cardShadow)">
-    <rect x="436" y="78" width="176" height="154" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="436" y="78" width="176" height="174" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
     <path d="M 436 86 Q 436 78 444 78 L 604 78 Q 612 78 612 86 L 612 112 L 436 112 Z" fill="#1677ff"/>
     <text x="450" y="100" font-size="13" font-weight="600" fill="#ffffff">sys_role（角色表）</text>
     <text x="450" y="132" font-size="12" fill="#0f172a" font-weight="600">PK  role_id</text>
     <text x="450" y="152" font-size="12" fill="#334155">name (角色名称)</text>
-    <text x="450" y="172" font-size="12" fill="#0f766e" font-weight="600">data_scope (数据范围)</text>
-    <text x="450" y="191" font-size="10.5" fill="#64748b">ALL / DEPT_AND_CHILD</text>
-    <text x="450" y="206" font-size="10.5" fill="#64748b">DEPT / CUSTOM / SELF</text>
-    <text x="450" y="223" font-size="12" fill="#334155">description</text>
+    <text x="450" y="172" font-size="11.5" fill="#1d4ed8" font-weight="600">code (编码 / super_admin)</text>
+    <text x="450" y="192" font-size="12" fill="#0f766e" font-weight="600">data_scope (数据范围)</text>
+    <text x="450" y="211" font-size="10.5" fill="#64748b">ALL / DEPT_AND_CHILD</text>
+    <text x="450" y="226" font-size="10.5" fill="#64748b">DEPT / CUSTOM / SELF</text>
+    <text x="450" y="243" font-size="12" fill="#334155">description</text>
   </g>
 
   <!-- Card 4: sys_roles_menus -->

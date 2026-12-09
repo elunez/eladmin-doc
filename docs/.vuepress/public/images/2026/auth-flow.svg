@@ -66,7 +66,7 @@
 
   <!-- Step 6 -->
   <line x1="360" y1="354" x2="802" y2="354" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrSolid)"/>
-  <text x="580" y="346" text-anchor="middle" font-size="12" fill="#0f172a">6. @PreAuthorize("@el.check(...)") 鉴权 + @DataScope 过滤数据范围</text>
+  <text x="580" y="346" text-anchor="middle" font-size="12" fill="#0f172a">6. @PreAuthorize("@el.check / @el.hasRole") 鉴权 + @DataScope 过滤数据范围</text>
 
   <!-- Step 7 -->
   <line x1="810" y1="382" x2="128" y2="382" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrRet)"/>
