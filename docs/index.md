@@ -2,7 +2,7 @@
 home: true
 heroImage: /logo/logo.png
 heroText: ELADMIN 在线文档
-tagline: 一个简单且易上手的 Spring Boot 后台管理框架，提供 JPA 与 MyBatis-Plus 双版本
+tagline: 一个简单且易上手的 Spring Boot 后台管理框架，提供 JPA 与 MyBatis-Plus 双版
 actionText: 快速开始 →
 actionLink: /pages/010101/
 bannerBg: none
