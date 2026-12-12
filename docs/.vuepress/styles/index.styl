@@ -239,9 +239,9 @@ body .vuepress-plugin-demo-block__wrapper
   }
 
   .bwg-ad-desc {
-    font-size: 11px;
+    font-size: 11.5px;
     color: #64748b;
-    line-height: 1.3;
+    line-height: 1.35;
     white-space: nowrap;
   }
 }
@@ -296,6 +296,11 @@ body .vuepress-plugin-demo-block__wrapper
       pointer-events: auto;
     }
   }
+}
+
+.theme-container.home-page .custom-html-window.custom-html-window-rb,
+.theme-container.support-page-view .custom-html-window.custom-html-window-rb {
+  display: none !important;
 }
 
 .bwg-ad-float-wrap {
@@ -424,7 +429,7 @@ body .vuepress-plugin-demo-block__wrapper
   align-items: center;
   gap: 14px;
   width: 100%;
-  max-width: 470px;
+  max-width: 520px;
   padding: 15px 18px 14px;
   border-radius: 12px;
   border: 1px solid rgba(15, 23, 42, 0.09);
@@ -1325,6 +1330,8 @@ body .vuepress-plugin-demo-block__wrapper
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
 
   &.is-latest {
     color: #047857;

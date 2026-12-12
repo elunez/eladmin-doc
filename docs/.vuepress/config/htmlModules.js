@@ -29,7 +29,7 @@ module.exports = {
             <span class="bwg-ad-title">搬瓦工 VPS</span>
             <span class="bwg-ad-badge">推荐</span>
           </span>
-          <span class="bwg-ad-desc">CN2 GIA · 免备案 · 支付宝</span>
+          <span class="bwg-ad-desc">CN2 GIA · 海外免备案 · 支付宝</span>
         </span>
       </a>
       <a class="bwg-ad-sidebar-guide" href="/pages/040101/">VPS 推荐与选购指南 →</a>
