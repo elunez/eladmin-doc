@@ -17,15 +17,21 @@ features:
 postList: none
 ---
 
-<div style="margin-top: -10px;padding: 0">
-    <p align="center" style="color: #999;font-size: 13px;cursor: pointer;">
-     <a href="/pages/040101">
-        🌈 服务器推荐
-     </a>
-    </p>
-    <p align="center">
-      <a href="https://bwh81.net/aff.php?aff=70876" target="_blank">
-        <img src="/images/banner/bwg.jpeg" alt="帮瓦工" style="width: 400px;border-radius: 2px;">
-      </a>
-    </p>
+<div class="bwg-ad-home-wrap">
+  <div class="bwg-ad-home-guide">
+    <a href="/pages/040101/">服务器推荐与选购指南 →</a>
+  </div>
+  <a class="bwg-ad-home" href="https://bwh81.net/aff.php?aff=70876" target="_blank" rel="noopener noreferrer">
+    <span class="bwg-ad-logo bwg-ad-logo-lg">
+      <svg class="bwg-ad-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+    </span>
+    <span class="bwg-ad-home-info">
+      <span class="bwg-ad-home-title">
+        <span>搬瓦工 BandwagonHost</span>
+        <span class="bwg-ad-badge">CN2 GIA</span>
+      </span>
+      <span class="bwg-ad-home-desc">优质优化线路 · 海外稳定建站与代理 · 支持支付宝</span>
+    </span>
+    <span class="bwg-ad-home-cta">前往查看 →</span>
+  </a>
 </div>

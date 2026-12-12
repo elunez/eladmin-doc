@@ -15,7 +15,7 @@ table
     margin-top: 0 !important;
 }
 .sidebar > .sidebar-links {
-  padding-top: 0.7rem !important;
+  padding-top: 0.5rem !important;
   padding-bottom: 1.5rem !important;
 }
 .no-sidebar .footer {
@@ -99,3 +99,411 @@ body .vuepress-plugin-demo-block__wrapper
       border-bottom-color: $accentColor !important;
     svg
       fill: $accentColor !important;
+
+// 搬瓦工 VPS 推广卡片（侧边栏 / 右下角浮窗 / 首页）
+.sidebar .sidebar-slot.sidebar-slot-top {
+  padding: 0.75rem 1rem 0 !important;
+  margin-bottom: -0.25rem !important;
+}
+
+.bwg-ad-sidebar-wrap {
+  padding: 0;
+}
+
+.bwg-ad-sidebar,
+.bwg-ad-float,
+.bwg-ad-home {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #1d8cf8 0%, #0085ad 100%);
+    opacity: 0.85;
+  }
+
+  svg.icon.outbound {
+    display: none !important;
+  }
+}
+
+.bwg-ad-logo {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #1d8cf8 0%, #0085ad 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 133, 173, 0.22);
+
+  .bwg-ad-svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &.bwg-ad-logo-sidebar {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+
+    .bwg-ad-svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  &.bwg-ad-logo-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+
+    .bwg-ad-svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &.bwg-ad-logo-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+
+    .bwg-ad-svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+}
+
+.bwg-ad-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  height: 17px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 17px;
+  color: #00779b;
+  background: rgba(0, 133, 173, 0.1);
+}
+
+.bwg-ad-sidebar {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 10px 9px !important;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: #1f2937 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: rgba(0, 133, 173, 0.36);
+    box-shadow: 0 6px 16px rgba(0, 133, 173, 0.12);
+  }
+
+  .bwg-ad-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .bwg-ad-title-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .bwg-ad-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .bwg-ad-desc {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+}
+
+.bwg-ad-sidebar-guide {
+  display: block !important;
+  margin-top: 5px;
+  text-align: center;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+
+  &:hover {
+    color: $accentColor !important;
+  }
+}
+
+.custom-html-window.custom-html-window-rb {
+  bottom: 8px !important;
+  overflow: visible !important;
+}
+
+.bwg-ad-float-wrap {
+  padding-bottom: 0;
+}
+
+.bwg-ad-float {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  width: 176px;
+  height: auto;
+  padding: 16px 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  color: #1f2937 !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 133, 173, 0.4);
+    box-shadow: 0 8px 18px rgba(0, 133, 173, 0.14);
+  }
+
+  .bwg-ad-float-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .bwg-ad-logo.bwg-ad-logo-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+
+    .bwg-ad-svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .bwg-ad-float-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .bwg-ad-float-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .bwg-ad-float-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.25;
+  }
+
+  .bwg-ad-float-desc {
+    width: 100%;
+    padding-top: 9px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.45;
+  }
+
+  .bwg-ad-float-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .bwg-ad-tag {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 17px;
+    color: #00779b;
+    background: rgba(0, 133, 173, 0.09);
+    font-weight: 500;
+  }
+
+  .bwg-ad-float-btn {
+    margin-top: 2px;
+    width: 100%;
+    height: 31px;
+    line-height: 31px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1d8cf8 0%, #0085ad 100%);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+  }
+}
+
+.bwg-ad-home-wrap {
+  margin: 0 auto 24px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bwg-ad-home-guide a {
+  font-size: 13px;
+  color: #64748b;
+  text-decoration: none;
+
+  &:hover {
+    color: $accentColor;
+  }
+}
+
+.bwg-ad-home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 470px;
+  padding: 15px 18px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  color: #1f2937 !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 133, 173, 0.42);
+    box-shadow: 0 8px 22px rgba(0, 133, 173, 0.13);
+  }
+
+  .bwg-ad-home-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bwg-ad-home-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .bwg-ad-home-desc {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+
+  .bwg-ad-home-cta {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #1d8cf8 0%, #0085ad 100%);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+// 深色模式适配
+.theme-mode-dark {
+  .bwg-ad-sidebar,
+  .bwg-ad-float,
+  .bwg-ad-home {
+    background: #232733;
+    border-color: rgba(148, 163, 184, 0.16);
+    color: #e2e8f0 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+
+    &:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+  }
+
+  .bwg-ad-sidebar .bwg-ad-title,
+  .bwg-ad-float .bwg-ad-float-name,
+  .bwg-ad-home .bwg-ad-home-title {
+    color: #f1f5f9;
+  }
+
+  .bwg-ad-sidebar .bwg-ad-desc,
+  .bwg-ad-float .bwg-ad-float-sub,
+  .bwg-ad-float .bwg-ad-float-desc,
+  .bwg-ad-home .bwg-ad-home-desc,
+  .bwg-ad-sidebar-guide,
+  .bwg-ad-home-guide a {
+    color: #94a3b8 !important;
+  }
+
+  .bwg-ad-badge,
+  .bwg-ad-float .bwg-ad-tag {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .bwg-ad-float .bwg-ad-float-desc {
+    border-top-color: rgba(148, 163, 184, 0.14);
+  }
+}
+
+// 阅读模式适配
+.theme-mode-read {
+  .bwg-ad-sidebar,
+  .bwg-ad-float,
+  .bwg-ad-home {
+    background: #fbfae8;
+    border-color: rgba(120, 113, 80, 0.2);
+  }
+
+  .bwg-ad-float .bwg-ad-float-desc {
+    border-top-color: rgba(120, 113, 80, 0.14);
+  }
+}
+
+@media (max-width: 540px) {
+  .bwg-ad-home {
+    flex-wrap: wrap;
+
+    .bwg-ad-home-cta {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
