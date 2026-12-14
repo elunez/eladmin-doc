@@ -10,7 +10,7 @@ bannerBg: none
 
 features:
 - title: 技术栈
-  details: 使用 Spring Boot、JPA / MyBatis-Plus、Spring Security、Redis、Vue 等主流技术开发。
+  details: 使用 Spring Boot、JPA / MyBatis-Plus、Spring Security、Redis、Vue 3 等主流技术开发。
 - title: 高效率
   details: 前后端完全分离，项目简单可配，内置代码生成器，配置好信息就能一键生成前后端代码。
 - title: 易用性
