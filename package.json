@@ -1,25 +1,14 @@
 {
-  "name": "eladmin",
-  "version": "1.0.0",
+  "name": "eladmin-doc",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vuepress dev docs",
-    "build": "vuepress build docs",
-    "deploy": "bash deploy.sh",
-    "updateTheme": "npm uninstall vuepress-theme-vdoing && rm -rf node_modules && npm i && npm i vuepress-theme-vdoing -D",
-    "editFm": "node utils/editFrontmatter.js"
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "dayjs": "^1.9.7",
-    "inquirer": "^7.1.0",
-    "json2yaml": "1.1.0",
-    "vuepress": "1.9.10",
-    "vuepress-plugin-demo-block": "0.7.2",
-    "vuepress-plugin-one-click-copy": "1.0.6",
-    "vuepress-plugin-thirdparty-search": "1.0.2",
-    "vuepress-theme-vdoing": "1.12.9",
-    "yamljs": "^0.3.0"
-  },
-  "dependencies": {
-    "vuepress-plugin-sitemap": "^2.3.1"
+    "vitepress": "^1.6.3"
   }
 }
