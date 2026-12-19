@@ -121,3 +121,18 @@ public ResponseEntity<PageResult<S3StorageVo>> queryS3Storage(
 - **按「账号 + 来源 IP」隔离与防枚举**：失败计数键 `CacheKey.LOGIN_SOURCE_FAIL_COUNT`（`login::src:fail:<sha256(username)>:<remoteIp>`）与限制键 `CacheKey.LOGIN_SOURCE_LOCK`（`login::src:lock:<sha256(username)>:<remoteIp>`）按直连来源 IP 隔离，防止匿名攻击者跨源锁死合法账号；达到阈值后仅对当前来源返回 HTTP 429。对不存在的用户名同样执行等量计数与 BCrypt 耗时对齐，并对所有凭据错误统一返回 `"用户名或密码错误"`（密码通过后再校验账号启用状态），消除用户名与状态枚举。
 - **入口频控与校验顺序**：`GET /auth/code` 与 `POST /auth/login` 通过 `login.rate-limit.*`（`application.yml`）按直连来源 IP 限流（超限返回 HTTP 429，次数设为 `0` 可关闭）：其中取码默认 60 秒 120 次，登录频控**仅统计失败请求**（默认 60 秒 30 次），公司共享公网出口下多员工正常集中登录不受影响。来源频控与账号来源限制均置于验证码、RSA 解密与查库之前；图形验证码错误计入单来源失败频控但不计入账号密码失败次数；登录成功后仅清理当前来源 IP 对该账号的密码失败记录，不解除其他异常来源的限制。
 - **管理员人工解锁**：在「系统监控 → 登录日志」中可直接对带有「已锁定」标记的账号一键解锁，也可点击右上角「解锁账号」输入用户名清除该账号下全部来源的限制记录（对应接口 `DELETE /api/login-logs/unlock?username=...`，权限 `loginLog:unlock`）。
+
+### 反向代理与可信来源 IP 配置
+
+`@Limit(limitType = LimitType.IP)` 与 `LoginSecurityService` 默认仅读取 `request.getRemoteAddr()`，不直接信任客户端可随意伪造的 `X-Forwarded-For` 等请求头。如果应用部署在 Nginx 等反向代理之后，请按实际拓扑配置可信转发策略，否则所有访客都会共用代理服务器的 IP 导致误锁或误限流：
+
+1. **Nginx 与后端同机或内网互通**（代理 IP 属于 `127.0.0.1`、`10.x`、`172.16-31.x`、`192.168.x`）：在生产配置或启动参数中开启 Spring Boot 原生转发头支持即可：
+   ```yaml
+   server:
+     forward-headers-strategy: native
+   ```
+2. **Nginx 与后端跨公网不同机器**：Tomcat 默认只信任标准内网段，需保留 `forward-headers-strategy: native`，并通过环境变量（推荐，避免将服务器 IP 写入仓库）把 Nginx 出口公网 IP 加入可信代理正则，同时在安全组将后端端口仅放行给该 Nginx IP：
+   ```bash
+   SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES='127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[0-1])\.\d+\.\d+|<Nginx公网IP点号转义>'
+   ```
+3. **边缘 Nginx 防客户端伪造**：若 Nginx 直接面向公网（前端未套 CDN），建议在反代配置中使用 `proxy_set_header X-Forwarded-For $remote_addr;` 覆写客户端传入的伪造头；若前面套了 CDN，则保持 `$proxy_add_x_forwarded_for` 并先在 Nginx 配置对应 CDN 网段的 `set_real_ip_from`。

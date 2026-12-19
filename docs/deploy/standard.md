@@ -50,15 +50,23 @@ server {
     listen 80;
     server_name 域名/当前服务器外网IP;
     location / {
-        proxy_pass http://127.0.0.1:8000; #这里的端口记得改成项目对应的哦
+        proxy_pass http://127.0.0.1:8000; # 这里的端口记得改成项目对应的哦
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        # 未挂 CDN 时直接用 $remote_addr 覆写防伪造；若前面挂了 CDN，改为 $proxy_add_x_forwarded_for 并配合 set_real_ip_from
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Port $server_port;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        }
     }
+}
 ```
+
+::: warning 反向代理下的真实来源 IP 配置
+登录限流、来源级登录锁定与 `@Limit(limitType = LimitType.IP)` 默认基于 `request.getRemoteAddr()`，避免被客户端伪造 `X-Forwarded-For` 绕过。经由 Nginx 反代部署时，请在后端生产配置开启 `server.forward-headers-strategy: native`；若 Nginx 与后端不在同一内网（跨公网转发），还需在后端启动环境变量中配置 `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` 将 Nginx 出口 IP 加入可信代理列表，并限制后端 `8000` 端口仅对 Nginx 放行（详见 [锁与安全防护](/pages/010216/)）。
+:::
 ## 前端部署
 打包前，在 `eladmin-web/.env.production` 中设置 `VUE_APP_BASE_API`。后端使用独立域名时，填写浏览器可访问的后端地址。同域名部署且 Nginx 已代理后端接口时，可设为 `'/'`。
 
@@ -122,22 +130,27 @@ server {
     # 后端业务接口与认证接口
     location ~ ^/(api|auth|avatar|file)/ {
         proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Port $server_port;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # 未挂 CDN 时用 $remote_addr 覆写防伪造；挂了 CDN 改为 $proxy_add_x_forwarded_for
+        proxy_set_header X-Forwarded-For $remote_addr;
     }
 
     # WebSocket（实时消息推送）
-    location /webSocket {
+    location ^~ /webSocket {
         proxy_pass http://127.0.0.1:8000/webSocket;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Port $server_port;
         proxy_read_timeout 86400s;
     }
 }

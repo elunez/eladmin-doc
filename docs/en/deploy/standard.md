@@ -51,14 +51,22 @@ server {
     server_name your-domain-or-public-ip;
     location / {
         proxy_pass http://127.0.0.1:8000; # Match your backend port
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        # Overwrite with $remote_addr when not behind a CDN; use $proxy_add_x_forwarded_for + set_real_ip_from behind a CDN
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Port $server_port;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
     }
 }
 ```
+
+::: warning Real Client IP Behind a Reverse Proxy
+Login rate limiting, per-source login throttling, and `@Limit(limitType = LimitType.IP)` rely on `request.getRemoteAddr()` by default to prevent `X-Forwarded-For` spoofing. When deploying behind Nginx, enable `server.forward-headers-strategy: native` in production; if Nginx and the backend run on separate public hosts, also add the Nginx egress IP via `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` and restrict port `8000` in your firewall to the Nginx host only (see [Locks & Security](/en/pages/010216/)).
+:::
 
 ## Frontend Deployment
 
@@ -125,22 +133,27 @@ server {
     # Backend API and auth endpoints
     location ~ ^/(api|auth|avatar|file)/ {
         proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-Port $server_port;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # Overwrite with $remote_addr when not behind a CDN; use $proxy_add_x_forwarded_for behind a CDN
+        proxy_set_header X-Forwarded-For $remote_addr;
     }
 
     # WebSocket (real-time push)
-    location /webSocket {
+    location ^~ /webSocket {
         proxy_pass http://127.0.0.1:8000/webSocket;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Port $server_port;
         proxy_read_timeout 86400s;
     }
 }

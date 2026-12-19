@@ -121,3 +121,18 @@ ELADMIN applies layered encryption across different flows. Verify each item befo
 - **Per-source isolation & anti-enumeration**: Failure counters (`CacheKey.LOGIN_SOURCE_FAIL_COUNT`, `login::src:fail:<sha256(username)>:<remoteIp>`) and lock keys (`CacheKey.LOGIN_SOURCE_LOCK`, `login::src:lock:<sha256(username)>:<remoteIp>`) are isolated per direct client IP so an anonymous caller cannot lock out legitimate users from other sources, returning HTTP 429 only to the offending source. Nonexistent usernames undergo the same failure counting and dummy BCrypt timing alignment, and all credential failures return a unified `"用户名或密码错误"` response (account disabled status is only revealed after password verification succeeds).
 - **Configurable per-source rate limits & check order**: `GET /auth/code` and `POST /auth/login` enforce direct-IP rate limits configured under `login.rate-limit.*` in `application.yml` (HTTP 429 on excess; set count to `0` to disable). Captcha issuance defaults to 120 requests / 60s per IP, while login rate limiting counts **failed attempts only** (default 30 failures / 60s per IP) so normal logins behind a shared office NAT IP are never throttled. Both rate-limit and source-lock checks run before captcha, RSA decryption, and database queries. Invalid captchas count toward per-IP login failure rate limits but not per-account password failure counts. A successful login clears only the current source IP's password failure record for that account without unlocking other offending sources.
 - **Manual admin unlock**: Under **System Monitor → Login Logs**, admins can click **Unlock** on any row marked **Locked**, or click **Unlock Account** in the top-right corner and enter a username to clear all source-level locks for that account (`DELETE /api/login-logs/unlock?username=...`, permission `loginLog:unlock`).
+
+### Reverse Proxy & Trusted Source IP
+
+`@Limit(limitType = LimitType.IP)` and `LoginSecurityService` read `request.getRemoteAddr()` by default and ignore spoofable client headers such as `X-Forwarded-For`. When deploying behind Nginx or another reverse proxy, configure trusted proxy forwarding so visitors do not all share the proxy's IP for rate limiting and login throttling:
+
+1. **Nginx and backend on the same host or private network** (`127.0.0.1`, `10.x`, `172.16-31.x`, `192.168.x`): enable Spring Boot's native forwarded-header handling:
+   ```yaml
+   server:
+     forward-headers-strategy: native
+   ```
+2. **Nginx and backend across different public hosts**: Tomcat only trusts private subnets by default. Keep `forward-headers-strategy: native` and append your Nginx egress IP via environment variable (recommended over committing server IPs into Git), while restricting the backend port in your firewall to that Nginx IP only:
+   ```bash
+   SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES='127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[0-1])\.\d+\.\d+|<escaped-nginx-public-ip>'
+   ```
+3. **Prevent spoofing at the edge Nginx**: if Nginx faces clients directly without a CDN, overwrite the header with `proxy_set_header X-Forwarded-For $remote_addr;`. If behind a CDN, keep `$proxy_add_x_forwarded_for` and configure `set_real_ip_from` for your CDN ranges.
