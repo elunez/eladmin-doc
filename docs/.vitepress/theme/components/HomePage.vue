@@ -63,10 +63,10 @@ const copy = computed(() =>
         demoCta: 'Live Demo',
         meta: ['JDK 8', 'Spring Boot 2.7', 'Vue 3.5', 'Apache 2.0'],
         previews: [
+          { label: 'Dashboard', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN dashboard overview' },
           { label: 'Monitor', src: '/images/2026/monitor-server.png', alt: 'Server Monitor dashboard' },
-          { label: 'Generator', src: '/images/2026/gen-preview.png', alt: 'Code generator preview' },
-          { label: 'RBAC', src: '/images/2026/role-menu.png', alt: 'Role and menu permissions' },
-          { label: 'Dictionary', src: '/images/2026/dict-manage.png', alt: 'Data dictionary management' }
+          { label: 'Menus', src: '/images/2026/menu-permission.png', alt: 'ELADMIN menu management' },
+          { label: 'Login', src: '/images/2026/login-page.png', alt: 'ELADMIN login interface' }
         ],
         pillars: [
           {
@@ -145,10 +145,10 @@ const copy = computed(() =>
         demoCta: '在线体验',
         meta: ['JDK 8', 'Spring Boot 2.7', 'Vue 3.5', 'Apache 2.0'],
         previews: [
+          { label: '数据工作台', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN 数据工作台界面' },
           { label: '服务监控', src: '/images/2026/monitor-server.png', alt: 'ELADMIN 服务监控界面' },
-          { label: '代码生成', src: '/images/2026/gen-preview.png', alt: 'ELADMIN 代码生成预览界面' },
-          { label: '角色权限', src: '/images/2026/role-menu.png', alt: 'ELADMIN 角色菜单权限配置' },
-          { label: '数据字典', src: '/images/2026/dict-manage.png', alt: 'ELADMIN 数据字典管理界面' }
+          { label: '菜单管理', src: '/images/2026/menu-permission.png', alt: 'ELADMIN 菜单管理界面' },
+          { label: '登录界面', src: '/images/2026/login-page.png', alt: 'ELADMIN 登录界面' }
         ],
         pillars: [
           {
