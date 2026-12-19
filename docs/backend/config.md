@@ -86,10 +86,12 @@ jwt:
 | 配置键 | 默认值 | 说明 |
 | --- | --- | --- |
 | `login.single-login` | `false` | 设为 `true` 时同一账号仅允许一处在线，新登录会自动踢掉旧会话 |
+| `login.rate-limit.code-period` / `code-count` | `60` / `120` | 单个直连来源 IP 获取图形验证码的时间窗口（秒）与次数上限；次数设为 `0` 关闭 |
+| `login.rate-limit.login-fail-period` / `login-fail-count` | `60` / `30` | 单个直连来源 IP 允许登录失败的时间窗口（秒）与次数上限（仅统计失败请求，正常登录成功不计数）；次数设为 `0` 关闭 |
 | `login.user-cache.idle-time` | `21600` | 登录用户信息缓存有效期（秒，默认 6 小时） |
-| `login.code.code-type` | `arithmetic` | 验证码类型，对应 `LoginCodeEnum`：`arithmetic`（算术）、`chinese`（中文）、`chinese_gif`（中文动图）、`gif`（字母动图）、`spec`（静态字母数字） |
+| `login.code.code-type` | `spec` | 验证码类型，对应 `LoginCodeEnum`：`spec`（静态字母数字，推荐）、`gif`（字母动图）、`arithmetic`（算术）、`chinese`（中文）、`chinese_gif`（中文动图） |
 | `login.code.expiration` | `2` | 图形验证码过期时间（分钟） |
-| `login.code.width` / `height` / `length` | `111` / `36` / `2` | 验证码图片宽高与字符长度 |
+| `login.code.width` / `height` / `length` | `111` / `36` / `4` | 验证码图片宽高与字符长度 |
 
 ### 5. 安全开关与存储路径
 
@@ -133,11 +135,11 @@ file:
 | `sys.site.title` | `ELADMIN 管理系统` | 系统名称（展示在浏览器标题、侧边栏 Logo 旁与登录页） |
 | `sys.user.initPassword` | `123456` | 新增用户及批量导入用户时使用的默认初始密码 |
 | `sys.account.captchaEnabled` | `true` | 登录图形验证码开关（`true` 开启，`false` 关闭；登录页同步隐藏验证码） |
-| `sys.account.captchaType` | `arithmetic` | 图形验证码样式（`arithmetic` / `spec` / `gif` / `chinese` / `chinese_gif`），配置无效或留空默认回退 `arithmetic` |
+| `sys.account.captchaType` | `spec` | 图形验证码样式（`spec` / `gif` / `arithmetic` / `chinese` / `chinese_gif`），配置无效或留空默认回退 `spec` |
 | `sys.account.captchaExpiration` | `2` | 图形验证码有效期（单位：分钟，须为正整数） |
 | `sys.account.singleLogin` | `false` | 账号单点登录开关（优先级高于静态 `login.single-login`，缺省时回退到静态配置） |
-| `sys.account.loginMaxFailCount` | `5` | 连续登录失败触发账号临时锁定的次数阈值（填 `0` 表示关闭锁定） |
-| `sys.account.loginLockMinutes` | `10` | 账号触发登录失败锁定后的自动解锁时长（单位：分钟，须为正整数） |
+| `sys.account.loginMaxFailCount` | `5` | 同一来源连续登录失败触发临时限制的次数阈值（填 `0` 表示关闭限制） |
+| `sys.account.loginLockMinutes` | `10` | 同一来源触发登录失败限制后的自动解锁时长（单位：分钟，须为正整数） |
 | `sys.file.maxSize` | `100` | 本地文件上传大小上限（单位：MB，优先于静态 `file.maxSize`） |
 | `sys.file.avatarMaxSize` | `5` | 用户头像上传大小上限（单位：MB，优先于静态 `file.avatarMaxSize`） |
 | `sys.site.footerTxt` | Apache 2.0 版权文案 | 页面底部版权文案（支持 HTML 链接，留空可隐藏；默认排序置于内置参数末尾） |

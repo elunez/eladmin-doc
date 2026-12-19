@@ -48,7 +48,7 @@ When combining a lock with a transaction, **always wrap the transaction boundary
 
 ## 2. Annotation-Based Rate Limiting (`@Limit`)
 
-Implemented by `vip.eladmin.common.annotation.Limit` and `vip.eladmin.common.aspect.LimitAspect`, this feature enforces fixed-window rate limiting via atomic Redis Lua scripts. When a request exceeds the limit, it throws `BadRequestException` (HTTP 400).
+Implemented by `vip.eladmin.common.annotation.Limit` and `vip.eladmin.common.aspect.LimitAspect`, this feature enforces fixed-window rate limiting via atomic Redis Lua scripts. When a request exceeds the limit, it throws `BadRequestException` (HTTP 429). Under `LimitType.IP`, the client's `request.getRemoteAddr()` is always bound into the key even when a custom `key` is specified (spoofable `X-Forwarded-For` headers are not trusted by default; behind a reverse proxy, configure Spring Boot `server.forward-headers-strategy: native` with trusted proxy rules).
 
 ### Attributes
 
@@ -116,8 +116,8 @@ ELADMIN applies layered encryption across different flows. Verify each item befo
 `vip.eladmin.system.auth.service.LoginSecurityService` provides brute-force protection backed by dynamic system parameters and atomic Redis counters, enforced automatically in `AuthController.login`:
 
 - **Parameter-driven** (editable online under **System Management → Parameters**, taking effect immediately):
-  - `sys.account.loginMaxFailCount`: Maximum consecutive failed login attempts allowed (default `5`; set to `0` to disable lockout).
-  - `sys.account.loginLockMinutes`: Temporary lockout duration in minutes once the threshold is reached (default `10`; unlocks automatically when the Redis key expires).
-- **Key space & normalization**: Both `CacheKey.LOGIN_FAIL_COUNT` (`login::fail:count:<username>`) and `CacheKey.LOGIN_LOCK` (`login::lock:<username>`) trim whitespace and lowercase the username to prevent bypassing counters via casing differences.
-- **Check order & boundaries**: The lock check runs before RSA decryption and database/BCrypt verification, rejecting locked accounts immediately. Invalid captcha submissions do not count toward password failures. A successful login immediately clears both the failure counter and lock state.
-- **Manual admin unlock**: Under **System Monitor → Login Logs**, admins can click **Unlock** on any row marked **Locked**, or click **Unlock Account** in the top-right corner and enter a username (`DELETE /api/login-logs/unlock?username=...`, permission `loginLog:unlock`).
+  - `sys.account.loginMaxFailCount`: Maximum consecutive failed login attempts allowed from the same source (default `5`; set to `0` to disable).
+  - `sys.account.loginLockMinutes`: Temporary throttle duration in minutes once the threshold is reached (default `10`; expires automatically in Redis).
+- **Per-source isolation & anti-enumeration**: Failure counters (`CacheKey.LOGIN_SOURCE_FAIL_COUNT`, `login::src:fail:<sha256(username)>:<remoteIp>`) and lock keys (`CacheKey.LOGIN_SOURCE_LOCK`, `login::src:lock:<sha256(username)>:<remoteIp>`) are isolated per direct client IP so an anonymous caller cannot lock out legitimate users from other sources, returning HTTP 429 only to the offending source. Nonexistent usernames undergo the same failure counting and dummy BCrypt timing alignment, and all credential failures return a unified `"用户名或密码错误"` response (account disabled status is only revealed after password verification succeeds).
+- **Configurable per-source rate limits & check order**: `GET /auth/code` and `POST /auth/login` enforce direct-IP rate limits configured under `login.rate-limit.*` in `application.yml` (HTTP 429 on excess; set count to `0` to disable). Captcha issuance defaults to 120 requests / 60s per IP, while login rate limiting counts **failed attempts only** (default 30 failures / 60s per IP) so normal logins behind a shared office NAT IP are never throttled. Both rate-limit and source-lock checks run before captcha, RSA decryption, and database queries. Invalid captchas count toward per-IP login failure rate limits but not per-account password failure counts. A successful login clears only the current source IP's password failure record for that account without unlocking other offending sources.
+- **Manual admin unlock**: Under **System Monitor → Login Logs**, admins can click **Unlock** on any row marked **Locked**, or click **Unlock Account** in the top-right corner and enter a username to clear all source-level locks for that account (`DELETE /api/login-logs/unlock?username=...`, permission `loginLog:unlock`).

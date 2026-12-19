@@ -87,10 +87,12 @@ jwt:
 | Key | Default | Description |
 | --- | --- | --- |
 | `login.single-login` | `false` | When `true`, allows only one active session per account; a new login automatically evicts the previous session |
+| `login.rate-limit.code-period` / `code-count` | `60` / `120` | Per-source-IP window (seconds) and max requests for `GET /auth/code`; set count to `0` to disable |
+| `login.rate-limit.login-fail-period` / `login-fail-count` | `60` / `30` | Per-source-IP window (seconds) and max failed login attempts (counts failures only; successful logins do not consume quota); set count to `0` to disable |
 | `login.user-cache.idle-time` | `21600` | TTL for cached logged-in user details (seconds, default 6 hours) |
-| `login.code.code-type` | `arithmetic` | Captcha type matching `LoginCodeEnum`: `arithmetic`, `chinese`, `chinese_gif`, `gif` (animated alphanumeric), `spec` (static alphanumeric) |
+| `login.code.code-type` | `spec` | Captcha type matching `LoginCodeEnum`: `spec` (static alphanumeric, recommended), `gif` (animated alphanumeric), `arithmetic`, `chinese`, `chinese_gif` |
 | `login.code.expiration` | `2` | Captcha expiration time (minutes) |
-| `login.code.width` / `height` / `length` | `111` / `36` / `2` | Captcha image dimensions and character length |
+| `login.code.width` / `height` / `length` | `111` / `36` / `4` | Captcha image dimensions and character length |
 
 ### 5. Security Switches and Storage Paths
 
@@ -134,11 +136,11 @@ Starting from JPA `v3.1` / MP `v2.1`, ELADMIN includes a built-in **Parameter Co
 | `sys.site.title` | `ELADMIN 管理系统` | Site title displayed in the browser tab, next to the sidebar logo, and on the login page |
 | `sys.user.initPassword` | `123456` | Default initial password assigned when creating or batch-importing users |
 | `sys.account.captchaEnabled` | `true` | Login captcha toggle (`true` enabled, `false` disabled; hides the captcha on the login page accordingly) |
-| `sys.account.captchaType` | `arithmetic` | Captcha style (`arithmetic` / `spec` / `gif` / `chinese` / `chinese_gif`); falls back to `arithmetic` if invalid or blank |
+| `sys.account.captchaType` | `spec` | Captcha style (`spec` / `gif` / `arithmetic` / `chinese` / `chinese_gif`); falls back to `spec` if invalid or blank |
 | `sys.account.captchaExpiration` | `2` | Captcha TTL in minutes (must be a positive integer) |
 | `sys.account.singleLogin` | `false` | Single-session login toggle (takes precedence over static `login.single-login`; falls back to static config if unset) |
-| `sys.account.loginMaxFailCount` | `5` | Consecutive failed login attempts before temporarily locking an account (set `0` to disable locking) |
-| `sys.account.loginLockMinutes` | `10` | Auto-unlock duration in minutes after an account is locked (must be a positive integer) |
+| `sys.account.loginMaxFailCount` | `5` | Consecutive failed login attempts from the same source before temporarily throttling it (set `0` to disable) |
+| `sys.account.loginLockMinutes` | `10` | Auto-unlock duration in minutes for a throttled source (must be a positive integer) |
 | `sys.file.maxSize` | `100` | Maximum local file upload size in MB (takes precedence over static `file.maxSize`) |
 | `sys.file.avatarMaxSize` | `5` | Maximum user avatar upload size in MB (takes precedence over static `file.avatarMaxSize`) |
 | `sys.site.footerTxt` | Apache 2.0 copyright text | Footer copyright text (supports HTML links; leave blank to hide; sorted at the end of built-in parameters by default) |

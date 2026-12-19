@@ -48,7 +48,7 @@ public class OrderServiceImpl {
 
 ## 2. 注解式接口限流（`@Limit`）
 
-源码位于 `vip.eladmin.common.annotation.Limit` 与 `vip.eladmin.common.aspect.LimitAspect`，底层通过 Redis Lua 脚本原子计数实现固定时间窗口限流，超限时自动抛出 `BadRequestException`（返回 HTTP 400）。
+源码位于 `vip.eladmin.common.annotation.Limit` 与 `vip.eladmin.common.aspect.LimitAspect`，底层通过 Redis Lua 脚本原子计数实现固定时间窗口限流，超限时自动抛出 `BadRequestException`（返回 HTTP 429）。`LimitType.IP` 模式下无论是否显式配置 `key`，均会绑定 `request.getRemoteAddr()`（默认不信任客户端可伪造的 `X-Forwarded-For` 等转发头；反向代理部署请通过 Spring Boot `server.forward-headers-strategy: native` 配合可信代理配置传递真实来源 IP）。
 
 ### 注解属性说明
 
@@ -116,8 +116,8 @@ public ResponseEntity<PageResult<S3StorageVo>> queryS3Storage(
 `vip.eladmin.system.auth.service.LoginSecurityService` 基于动态系统参数和 Redis 原子计数提供防暴力破解保护，并在 `AuthController.login` 中自动生效：
 
 - **系统参数驱动**（可在「系统管理 → 参数配置」在线修改并实时生效）：
-  - `sys.account.loginMaxFailCount`：连续登录失败允许的最大次数（默认 `5` 次；设为 `0` 可关闭账号锁定功能）；
-  - `sys.account.loginLockMinutes`：达到阈值后的临时锁定时长（单位：分钟，默认 `10` 分钟，到期后 Redis 键自动过期解锁）。
-- **键空间与归一化**：失败计数键 `CacheKey.LOGIN_FAIL_COUNT`（`login::fail:count:<username>`）与锁定标记键 `CacheKey.LOGIN_LOCK`（`login::lock:<username>`）均对用户名做去空格和小写归一化，防止通过大小写变化绕过计数。
-- **校验顺序与安全边界**：锁定检查置于 RSA 解密与数据库/BCrypt 校验之前，被锁定账号直接拒绝登录；图形验证码校验错误不计入密码失败次数；登录成功后立即清理失败计数与锁定状态。
-- **管理员人工解锁**：在「系统监控 → 登录日志」中可直接对带有「已锁定」标记的账号一键解锁，也可点击右上角「解锁账号」输入用户名解除锁定（对应接口 `DELETE /api/login-logs/unlock?username=...`，权限 `loginLog:unlock`）。
+  - `sys.account.loginMaxFailCount`：同一来源连续登录失败允许的最大次数（默认 `5` 次；设为 `0` 可关闭限制功能）；
+  - `sys.account.loginLockMinutes`：达到阈值后的临时限制时长（单位：分钟，默认 `10` 分钟，到期后 Redis 键自动过期解锁）。
+- **按「账号 + 来源 IP」隔离与防枚举**：失败计数键 `CacheKey.LOGIN_SOURCE_FAIL_COUNT`（`login::src:fail:<sha256(username)>:<remoteIp>`）与限制键 `CacheKey.LOGIN_SOURCE_LOCK`（`login::src:lock:<sha256(username)>:<remoteIp>`）按直连来源 IP 隔离，防止匿名攻击者跨源锁死合法账号；达到阈值后仅对当前来源返回 HTTP 429。对不存在的用户名同样执行等量计数与 BCrypt 耗时对齐，并对所有凭据错误统一返回 `"用户名或密码错误"`（密码通过后再校验账号启用状态），消除用户名与状态枚举。
+- **入口频控与校验顺序**：`GET /auth/code` 与 `POST /auth/login` 通过 `login.rate-limit.*`（`application.yml`）按直连来源 IP 限流（超限返回 HTTP 429，次数设为 `0` 可关闭）：其中取码默认 60 秒 120 次，登录频控**仅统计失败请求**（默认 60 秒 30 次），公司共享公网出口下多员工正常集中登录不受影响。来源频控与账号来源限制均置于验证码、RSA 解密与查库之前；图形验证码错误计入单来源失败频控但不计入账号密码失败次数；登录成功后仅清理当前来源 IP 对该账号的密码失败记录，不解除其他异常来源的限制。
+- **管理员人工解锁**：在「系统监控 → 登录日志」中可直接对带有「已锁定」标记的账号一键解锁，也可点击右上角「解锁账号」输入用户名清除该账号下全部来源的限制记录（对应接口 `DELETE /api/login-logs/unlock?username=...`，权限 `loginLog:unlock`）。
