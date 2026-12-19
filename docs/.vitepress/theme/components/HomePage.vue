@@ -125,6 +125,10 @@ const copy = computed(() =>
           }
         ],
         releaseLabel: 'Release notes',
+        editionAriaLabel: 'Select edition',
+        copyAriaLabel: 'Copy clone command',
+        copiedAriaLabel: 'Copied',
+        previewAriaLabel: 'Feature previews',
         branchNote: {
           before: 'The ',
           main: 'master',
@@ -203,6 +207,10 @@ const copy = computed(() =>
           }
         ],
         releaseLabel: '发行说明',
+        editionAriaLabel: '切换项目版本',
+        copyAriaLabel: '复制克隆命令',
+        copiedAriaLabel: '已复制',
+        previewAriaLabel: '界面预览切换',
         branchNote: {
           before: '默认 ',
           main: 'master',
@@ -241,7 +249,7 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
           </div>
 
           <div class="eh-clone-box">
-            <div class="eh-clone-switch" role="tablist" aria-label="Select edition">
+            <div class="eh-clone-switch" role="tablist" :aria-label="copy.editionAriaLabel">
               <button
                 type="button"
                 role="tab"
@@ -268,7 +276,8 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
               type="button"
               class="eh-cmd-copy"
               :class="{ 'is-copied': copiedKey === 'hero' }"
-              :aria-label="copiedKey === 'hero' ? 'Copied' : 'Copy command'"
+              :aria-label="copiedKey === 'hero' ? copy.copiedAriaLabel : copy.copyAriaLabel"
+              :title="copiedKey === 'hero' ? copy.copiedAriaLabel : copy.copyAriaLabel"
               @click="copyCmd('hero', cloneCmd)"
             >
               <svg v-if="copiedKey === 'hero'" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -296,7 +305,7 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
                 <span class="is-yellow"></span>
                 <span class="is-green"></span>
               </div>
-              <div class="eh-window-tabs" role="tablist">
+              <div class="eh-window-tabs" role="tablist" :aria-label="copy.previewAriaLabel">
                 <button
                   v-for="(item, idx) in copy.previews"
                   :key="item.label"

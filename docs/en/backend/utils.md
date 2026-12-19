@@ -67,7 +67,7 @@ return PageUtil.noData();
 ```java
 // Strongly typed Excel export (Apache Fesod @ExcelProperty, with formula-injection protection & auto column width)
 ExcelUtil.exportExcel(voList, JobExportVo.class, response);
-ExcelUtil.exportExcel(voList, JobExportVo.class, "岗位列表", "岗位数据", response);
+ExcelUtil.exportExcel(voList, JobExportVo.class, "Jobs", "Job Data", response);
 
 // Synchronous import (small/medium files) and streaming batched import (large files, avoids OOM)
 List<JobImportVo> rows = ExcelUtil.readExcel(multipartFile, JobImportVo.class);

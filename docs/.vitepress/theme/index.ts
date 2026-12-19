@@ -114,7 +114,9 @@ export default {
         'click',
         (event) => {
           const target = event.target as HTMLElement | null
-          const link = target?.closest('.VPNavBarTranslations a, .VPNavScreenTranslations a') as HTMLAnchorElement | null
+          const link = target?.closest(
+            '.VPNavBarTranslations a, .VPNavScreenTranslations a, .VPNavBarExtra .group.translations a'
+          ) as HTMLAnchorElement | null
           if (!link) return
           try {
             const href = link.getAttribute('href') || ''

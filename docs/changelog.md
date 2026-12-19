@@ -1,6 +1,6 @@
 ---
 title: 更新日志
-outline: [2, 4]
+outline: false
 pageClass: changelog-page
 prev: false
 next: false

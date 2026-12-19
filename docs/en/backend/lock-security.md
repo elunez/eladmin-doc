@@ -26,12 +26,12 @@ public class OrderServiceImpl {
             // Wait up to 3s to acquire; omitting leaseTime enables the Watchdog to auto-renew before expiry
             locked = lock.tryLock(3, TimeUnit.SECONDS);
             if (!locked) {
-                throw new BadRequestException("系统繁忙，请稍后重试");
+                throw new BadRequestException("System busy, please try again later");
             }
             // Core business logic...
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new BadRequestException("操作被中断，请重试");
+            throw new BadRequestException("Operation interrupted, please retry");
         } finally {
             // Release only if held by the current thread to avoid unlocking another thread's lock
             if (locked && lock.isHeldByCurrentThread()) {
@@ -65,14 +65,14 @@ Implemented by `vip.eladmin.common.annotation.Limit` and `vip.eladmin.common.asp
 
 ```java
 // Allow at most 20 captcha requests per IP every 60 seconds
-@Limit(key = "captcha", period = 60, count = 20, name = "获取验证码", prefix = "limit", limitType = LimitType.IP)
+@Limit(key = "captcha", period = 60, count = 20, name = "Fetch captcha", prefix = "limit", limitType = LimitType.IP)
 @AnonymousGetMapping(value = "/code")
 public ResponseEntity<Object> getCode() {
     // ...
 }
 
 // Allow at most 5 expensive exports globally every 10 seconds
-@Limit(key = "export_report", period = 10, count = 5, name = "导出报表", prefix = "limit", limitType = LimitType.CUSTOMER)
+@Limit(key = "export_report", period = 10, count = 5, name = "Export report", prefix = "limit", limitType = LimitType.CUSTOMER)
 @GetMapping("/download")
 public void exportReport(HttpServletResponse response) {
     // ...

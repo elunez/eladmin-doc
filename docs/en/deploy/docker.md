@@ -8,7 +8,7 @@ If you are already comfortable with Docker, containerized deployment is simpler 
 
 The examples below use `/home` as the working directory and store all mounted Docker volumes there.
 
-### Install Docker
+## Install Docker
 
 ```bash
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun && systemctl start docker && systemctl enable docker
@@ -28,7 +28,7 @@ If pulling official images is slow, configure a registry mirror in `/etc/docker/
 systemctl daemon-reload && systemctl restart docker
 ```
 
-### Install MySQL & Redis
+## Install MySQL & Redis
 
 This example uses the `mariadb` image and mounts database files to `/home/mysql/` on the host:
 
@@ -44,11 +44,11 @@ Install Redis:
 docker run -itd --name redis --restart=always -p 6379:6379 redis
 ```
 
-### Build & Run the Java Container
+## Build & Run the Java Container
 
 Package the backend from the root of your chosen repository, copy the executable JAR from `eladmin/eladmin-server/target/` into your server's build directory, and rename it to `eladmin-server.jar` (for JPA v2.9 / MP v1.3 and earlier: `eladmin/eladmin-system/target/`, named `eladmin-system.jar`). [Backend Packaging & Production Secrets](/en/pages/010401/#backend-deployment)
 
-#### Build the Image
+### Build the Image
 
 Create a `Dockerfile` alongside the JAR using a Java 8 runtime. [Eclipse Temurin Official Image](https://hub.docker.com/_/eclipse-temurin)
 
@@ -63,7 +63,7 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 docker build -t eladmin .
 ```
 
-#### Start the Java Container
+### Start the Java Container
 
 Save your deployment environment variables to `/etc/eladmin/eladmin.env` on the host and restrict its file permissions. Below is an example file—ensure the database and Redis hosts are reachable from inside the Java container, and match `DB_NAME` to your initialized database.
 
@@ -94,9 +94,9 @@ docker run -d \
   eladmin
 ```
 
-### Install & Configure the Nginx Container
+## Install & Configure the Nginx Container
 
-#### Install Nginx
+### Install Nginx
 
 ::: tip
 - `/home/nginx/conf.d` — site configuration files
@@ -154,7 +154,7 @@ docker run -d \
 nginx:alpine
 ```
 
-#### Configure Nginx
+### Configure Nginx
 
 Nginx reverse-proxies requests to the backend service. For container-to-host communication, use the Docker bridge IP `172.17.0.1`.
 
@@ -227,7 +227,7 @@ server
 
 Note: `/usr/share/nginx/html/eladmin/dist` inside the container maps to `/home/nginx/html/eladmin/dist` on the host, so upload files to the host path.
 
-### Build & Upload the Frontend
+## Build & Upload the Frontend
 
 When Nginx proxies `/api`, `/auth`, and other routes under the same domain, set `VUE_APP_BASE_API` to `'/'` in `eladmin-web/.env.production`, then run from the repository root:
 

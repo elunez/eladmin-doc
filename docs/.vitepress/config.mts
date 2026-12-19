@@ -1,6 +1,68 @@
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
+
+const DOCS_DIR_URL = new URL('../', import.meta.url)
+const R_CONTROL = /[\u0000-\u001f]/g
+const R_SPECIAL = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
+const R_COMBINING = /[\u0300-\u036F]/g
+
+/** 与 VitePress（@mdit-vue/shared）保持一致的标题锚点生成规则 */
+function slugifyHeading(str: string): string {
+  return str
+    .normalize('NFKD')
+    .replace(R_COMBINING, '')
+    .replace(R_CONTROL, '')
+    .replace(R_SPECIAL, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+}
+
+/** 从 Markdown 自动提取全部 ## 二级标题生成单页侧边栏，避免新增版本或改标题时手工同步 */
+function h2SidebarFromMarkdown(
+  relMdPath: string,
+  pageUrl: string,
+  groupTitle: string
+): DefaultTheme.SidebarItem[] {
+  const raw = readFileSync(new URL(relMdPath, DOCS_DIR_URL), 'utf-8')
+  const lines = raw.split(/\r?\n/)
+  const seen = new Map<string, number>()
+  const items: DefaultTheme.SidebarItem[] = []
+  let inFence = false
+
+  for (const line of lines) {
+    if (/^\s*(`{3,}|~{3,})/.test(line)) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence) continue
+    const match = line.match(/^##\s+(.+?)\s*$/)
+    if (!match) continue
+
+    let title = match[1].replace(/\s+#+\s*$/, '').trim()
+    let customSlug = ''
+    const customMatch = title.match(/\s*\{#([^}\s]+)\}\s*$/)
+    if (customMatch) {
+      customSlug = customMatch[1]
+      title = title.slice(0, customMatch.index).trim()
+    }
+    const displayText = title.replace(/`([^`]+)`/g, '$1')
+    const baseSlug = customSlug || slugifyHeading(displayText)
+    const count = seen.get(baseSlug) || 0
+    seen.set(baseSlug, count + 1)
+    const finalSlug = count === 0 ? baseSlug : `${baseSlug}-${count}`
+
+    items.push({
+      text: displayText,
+      link: `${pageUrl}#${finalSlug}`
+    })
+  }
+
+  return [{ text: groupTitle, items }]
+}
 
 /**
  * 源文件（语义化目录）与线上路由（保留原 /pages/xxxxxx/）的双向映射
@@ -209,10 +271,14 @@ export default defineConfig({
     [
       'script',
       {},
-      `(function(){try{var k='eladmin-doc-lang';if(localStorage.getItem(k))return;if(/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent))return;var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0)return;if(p!=='/'&&p!=='/index.html'&&p.indexOf('/pages/')!==0)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(l&&l.indexOf('zh')!==0){localStorage.setItem(k,'en');location.replace((p==='/index.html'?'/en/':'/en'+p)+location.search+location.hash);}}catch(e){}})();`
+      `(function(){try{var k='eladmin-doc-lang';if(localStorage.getItem(k))return;if(/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent))return;var p=location.pathname;if(p==='/en'||p.indexOf('/en/')===0)return;if(p!=='/'&&p!=='/index.html'&&p.indexOf('/pages/')!==0)return;var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];var hasZh=false;for(var i=0;i<langs.length;i++){if(String(langs[i]||'').toLowerCase().indexOf('zh')===0){hasZh=true;break;}}if(!hasZh&&langs[0]){localStorage.setItem(k,'en');var h=location.hash||'';if(/[^\\x00-\\x7F]/.test(decodeURIComponent(h)))h='';location.replace((p==='/index.html'?'/en/':'/en'+p)+location.search+h);}}catch(e){}})();`
+    ],
+    [
+      'script',
+      {},
+      `(function(){try{var m=localStorage.getItem('eladmin-doc-theme-mode');var h=document.documentElement;if(m==='read'){h.classList.remove('dark');h.classList.add('el-read-mode');}else if(m==='dark'){h.classList.remove('el-read-mode');h.classList.add('dark');}else if(m==='light'){h.classList.remove('el-read-mode');h.classList.remove('dark');}}catch(e){}})();`
     ],
     ['link', { rel: 'icon', href: '/logo/small.png' }],
-    ['meta', { name: 'keywords', content: 'eladmin,el-admin,eladmin官网,eladmin在线文档,Spring Boot,Vue 3,后台管理系统' }],
     ['meta', { name: 'theme-color', content: '#0284c7' }],
     ['meta', { name: 'baidu-site-verification', content: 'code-kdORRzs7wW' }],
     ['meta', { name: 'sogou_site_verification', content: 'M7FZGnsiqa' }],
@@ -223,7 +289,7 @@ export default defineConfig({
       `var _hmt = _hmt || [];
 (function() {
   var hm = document.createElement("script");
-  hm.src = "//hm.baidu.com/hm.js?a8cc029036ab1e31acc5e8c8a519fe45";
+  hm.src = "https://hm.baidu.com/hm.js?a8cc029036ab1e31acc5e8c8a519fe45";
   var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();`
@@ -245,12 +311,18 @@ export default defineConfig({
                 buttonAriaLabel: '搜索文档'
               },
               modal: {
+                displayDetails: '显示详细列表',
                 noResultsText: '无法找到相关结果',
                 resetButtonTitle: '清除查询条件',
+                backButtonTitle: '关闭搜索',
                 footer: {
                   selectText: '选择',
+                  selectKeyAriaLabel: '回车选择',
                   navigateText: '切换',
-                  closeText: '关闭'
+                  navigateUpKeyAriaLabel: '向上切换',
+                  navigateDownKeyAriaLabel: '向下切换',
+                  closeText: '关闭',
+                  closeKeyAriaLabel: '关闭搜索弹窗'
                 }
               }
             }
@@ -271,6 +343,9 @@ export default defineConfig({
       lang: 'zh-CN',
       title: 'ELADMIN 在线文档',
       description: '一个简单且易上手的 Spring Boot 后台管理框架',
+      head: [
+        ['meta', { name: 'keywords', content: 'eladmin,el-admin,eladmin官网,eladmin在线文档,Spring Boot,Vue 3,后台管理系统' }]
+      ],
       themeConfig: {
         nav: [
           {
@@ -291,44 +366,9 @@ export default defineConfig({
         ],
         sidebar: {
           '/pages/01': guideSidebar('', false),
-          '/pages/02': [
-            {
-              text: '问题分类',
-              items: [
-                { text: '环境与启动', link: '/pages/020101/#环境与启动' },
-                { text: '权限与登录', link: '/pages/020101/#权限与登录' },
-                { text: '开发与接口', link: '/pages/020101/#开发与接口' },
-                { text: '升级与部署', link: '/pages/020101/#升级与部署' },
-                { text: '问题反馈', link: '/pages/020101/#问题反馈' }
-              ]
-            }
-          ],
-          '/pages/06': [
-            {
-              text: '版本记录',
-              items: [
-                { text: 'JPA v3.2 / MP v2.2', link: '/pages/060101/#jpa-v3-2-mp-v2-2' },
-                { text: 'JPA v3.1 / MP v2.1', link: '/pages/060101/#jpa-v3-1-mp-v2-1' },
-                { text: 'JPA v3.0 / MP v2.0', link: '/pages/060101/#jpa-v3-0-mp-v2-0' },
-                { text: 'JPA v2.9', link: '/pages/060101/#jpa-v2-9' },
-                { text: 'MP v1.3', link: '/pages/060101/#mp-v1-3' },
-                { text: 'JPA v2.8', link: '/pages/060101/#jpa-v2-8' },
-                { text: 'MP v1.2', link: '/pages/060101/#mp-v1-2' },
-                { text: '早期历史版本', link: '/pages/060101/#早期历史版本' }
-              ]
-            }
-          ],
-          '/pages/04': [
-            {
-              text: '本页目录',
-              items: [
-                { text: '按用途选择', link: '/pages/040101/#按用途选择' },
-                { text: '主力系列对比', link: '/pages/040101/#主力系列对比' },
-                { text: '常见机房特点', link: '/pages/040101/#常见机房特点' },
-                { text: '选购与使用贴士', link: '/pages/040101/#选购与使用贴士' }
-              ]
-            }
-          ]
+          '/pages/02': h2SidebarFromMarkdown('faq.md', '/pages/020101/', '问题分类'),
+          '/pages/06': h2SidebarFromMarkdown('changelog.md', '/pages/060101/', '版本记录'),
+          '/pages/04': h2SidebarFromMarkdown('vps.md', '/pages/040101/', '本页目录')
         },
         editLink: {
           pattern: ({ filePath }) => `https://github.com/elunez/eladmin-doc/edit/master/docs/${filePath}`,
@@ -373,6 +413,9 @@ export default defineConfig({
       lang: 'en-US',
       title: 'ELADMIN Docs',
       description: 'A clean, practical Spring Boot & Vue 3 admin framework with JPA and MyBatis-Plus editions',
+      head: [
+        ['meta', { name: 'keywords', content: 'eladmin,Spring Boot admin,Vue 3 admin,RBAC,Spring Data JPA,MyBatis-Plus,open source admin framework' }]
+      ],
       themeConfig: {
         nav: [
           {
@@ -393,44 +436,9 @@ export default defineConfig({
         ],
         sidebar: {
           '/en/pages/01': guideSidebar('/en', true),
-          '/en/pages/02': [
-            {
-              text: 'Categories',
-              items: [
-                { text: 'Env & Startup', link: '/en/pages/020101/#environment-startup' },
-                { text: 'Permissions & Login', link: '/en/pages/020101/#permissions-login' },
-                { text: 'Dev & APIs', link: '/en/pages/020101/#development-apis' },
-                { text: 'Upgrade & Deploy', link: '/en/pages/020101/#upgrade-deployment' },
-                { text: 'Feedback', link: '/en/pages/020101/#feedback' }
-              ]
-            }
-          ],
-          '/en/pages/06': [
-            {
-              text: 'Releases',
-              items: [
-                { text: 'JPA v3.2 / MP v2.2', link: '/en/pages/060101/#jpa-v3-2-mp-v2-2' },
-                { text: 'JPA v3.1 / MP v2.1', link: '/en/pages/060101/#jpa-v3-1-mp-v2-1' },
-                { text: 'JPA v3.0 / MP v2.0', link: '/en/pages/060101/#jpa-v3-0-mp-v2-0' },
-                { text: 'JPA v2.9', link: '/en/pages/060101/#jpa-v2-9' },
-                { text: 'MP v1.3', link: '/en/pages/060101/#mp-v1-3' },
-                { text: 'JPA v2.8', link: '/en/pages/060101/#jpa-v2-8' },
-                { text: 'MP v1.2', link: '/en/pages/060101/#mp-v1-2' },
-                { text: 'Earlier Releases', link: '/en/pages/060101/#earlier-releases' }
-              ]
-            }
-          ],
-          '/en/pages/04': [
-            {
-              text: 'On This Page',
-              items: [
-                { text: 'Choosing by Use Case', link: '/en/pages/040101/#choosing-by-use-case' },
-                { text: 'Plan Series Comparison', link: '/en/pages/040101/#plan-series-comparison' },
-                { text: 'Popular Datacenters', link: '/en/pages/040101/#popular-datacenters' },
-                { text: 'Buying & Usage Tips', link: '/en/pages/040101/#buying-usage-tips' }
-              ]
-            }
-          ]
+          '/en/pages/02': h2SidebarFromMarkdown('en/faq.md', '/en/pages/020101/', 'Categories'),
+          '/en/pages/06': h2SidebarFromMarkdown('en/changelog.md', '/en/pages/060101/', 'Releases'),
+          '/en/pages/04': h2SidebarFromMarkdown('en/vps.md', '/en/pages/040101/', 'On This Page')
         },
         editLink: {
           pattern: ({ filePath }) => `https://github.com/elunez/eladmin-doc/edit/master/docs/${filePath}`,
@@ -443,9 +451,25 @@ export default defineConfig({
             timeStyle: 'short'
           }
         },
+        docFooter: {
+          prev: 'Previous page',
+          next: 'Next page'
+        },
         outline: {
           level: [2, 3],
           label: 'On this page'
+        },
+        returnToTopLabel: 'Return to top',
+        sidebarMenuLabel: 'Menu',
+        darkModeSwitchLabel: 'Appearance',
+        lightModeSwitchTitle: 'Switch to light theme',
+        darkModeSwitchTitle: 'Switch to dark theme',
+        langMenuLabel: 'Change language',
+        notFound: {
+          title: 'Page Not Found',
+          quote: 'Nothing here—the link may have moved or been removed.',
+          linkLabel: 'Go to home',
+          linkText: 'Take me home'
         },
         footer: {
           message: 'Released under the Apache 2.0 License',

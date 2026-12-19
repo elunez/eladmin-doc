@@ -87,8 +87,8 @@ Not every page belongs in the database. Public authenticated pages accessible to
     {
       path: 'center',
       component: () => import('@/views/system/user/center.vue'),
-      name: '个人中心',
-      meta: { title: '个人中心', icon: 'user' }
+      name: 'User Center',
+      meta: { title: 'User Center', icon: 'user' }
     }
   ]
 }

@@ -80,7 +80,7 @@ public class EntityNotFoundException extends RuntimeException {
 
     private static String generateMessage(String entity, String field, String val) {
         return StringUtils.capitalize(entity)
-                + " 不存在（" + field + "=" + val + "）";
+                + " not found (" + field + "=" + val + ")";
     }
 }
 ```
@@ -106,7 +106,7 @@ public class EntityExistException extends RuntimeException {
 
     private static String generateMessage(String entity, String field, String val) {
         return StringUtils.capitalize(entity)
-                + " 的 " + field + "（" + val + "）已存在";
+                + " " + field + " (" + val + ") already exists";
     }
 }
 ```

@@ -17,11 +17,11 @@ The backend integrates Swagger2 with the enhanced **Knife4j** UI, configured in 
 ```java
 @RestController
 @RequiredArgsConstructor
-@Api(tags = "系统：岗位管理")
+@Api(tags = "System: Job Management")
 @RequestMapping("/api/job")
 public class JobController {
 
-    @ApiOperation("查询岗位")
+    @ApiOperation("Query jobs")
     @GetMapping
     @PreAuthorize("@el.check('job:list')")
     public ResponseEntity<PageResult<JobDto>> queryJob(JobQueryCriteria criteria, Pageable pageable) {
@@ -33,10 +33,10 @@ public class JobController {
 Document entity/DTO fields with `@ApiModelProperty`. Set `hidden = true` on internal audit fields you do not want exposed in request-body docs:
 
 ```java
-@ApiModelProperty(value = "岗位名称", required = true)
+@ApiModelProperty(value = "Job name", required = true)
 private String name;
 
-@ApiModelProperty(value = "创建时间", hidden = true)
+@ApiModelProperty(value = "Created time", hidden = true)
 private Timestamp createTime;
 ```
 
@@ -67,13 +67,13 @@ import vip.eladmin.common.websocket.SocketMsg;
 import vip.eladmin.common.websocket.WebSocketServer;
 
 // 1) Broadcast to all authenticated online clients
-WebSocketServer.sendToAll(new SocketMsg("系统升级公告", MsgType.NOTICE, payload));
+WebSocketServer.sendToAll(new SocketMsg("System upgrade notice", MsgType.NOTICE, payload));
 
 // 2) Target specific users by server-bound user ID (recommended for inbox/approval alerts)
-WebSocketServer.sendToUserIds(new SocketMsg("您有新的待办提醒", MsgType.NOTICE, payload), targetUserIds);
+WebSocketServer.sendToUserIds(new SocketMsg("You have a new pending task", MsgType.NOTICE, payload), targetUserIds);
 
 // 3) Target a specific channel sid (e.g., offline/async log stream)
-WebSocketServer.sendInfo(new SocketMsg("任务执行完成，共处理 120 条记录", MsgType.INFO), sid);
+WebSocketServer.sendInfo(new SocketMsg("Task completed: 120 records processed", MsgType.INFO), sid);
 ```
 
 ### 3. Built-In Example: Notices & Inbox

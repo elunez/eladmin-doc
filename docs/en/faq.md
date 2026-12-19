@@ -207,7 +207,7 @@ server {
 
 <div class="faq-feedback">
   <div class="faq-feedback-title">Didn't find your answer?</div>
-  <p class="faq-feedback-desc">Open an issue in the corresponding GitHub repository with reproduction steps and key logs, or join the QQ community groups <code>891137268</code>, <code>947578238</code>, or <code>659622532</code>.</p>
+  <p class="faq-feedback-desc">Open an issue in the corresponding GitHub repository with reproduction steps and key logs so maintainers and the community can help investigate.</p>
   <div class="faq-feedback-actions">
     <a class="faq-feedback-btn" href="https://github.com/elunez/eladmin/issues" target="_blank" rel="noopener noreferrer">Open JPA Issue →</a>
     <a class="faq-feedback-btn" href="https://github.com/elunez/eladmin-mp/issues" target="_blank" rel="noopener noreferrer">Open MP Issue →</a>

@@ -20,15 +20,15 @@ Since JPA v2.8 and MyBatis-Plus v1.2, for security hardening, the Quartz schedul
 public class TestTask {
 
     public void run() {
-        log.info("run 执行成功");
+        log.info("run succeeded");
     }
 
     public void run1(String str) {
-        log.info("run1 执行成功，参数为：{}", str);
+        log.info("run1 succeeded with arg: {}", str);
     }
 
     public void run2() {
-        log.info("run2 执行成功");
+        log.info("run2 succeeded");
     }
 }
 ```

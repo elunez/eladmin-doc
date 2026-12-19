@@ -19,8 +19,8 @@ Annotating any Controller method with `@Log("operation description")` automatica
 ## Example
 
 ```java
-@Log("新增用户")
-@ApiOperation("新增用户")
+@Log("Create user")
+@ApiOperation("Create user")
 @PostMapping
 @PreAuthorize("@el.check('user:add')")
 public ResponseEntity<Object> createUser(@Validated @RequestBody User resources) {

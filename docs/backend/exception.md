@@ -4,6 +4,8 @@ title: 异常处理
 
 # 异常处理
 
+## 简介
+
 我们开发项目的时候，数据在请求过程中发生错误是非常常见的事情。
 
 如：权限不足、数据唯一异常、数据不能为空异常、业务异常等。
@@ -36,7 +38,7 @@ class ApiError {
 ```
 ### 自定义异常
 #### 1、通用异常
-封装了 ```BadRequestException```，用于处理通用的异常
+封装了 `BadRequestException`，用于处理通用的异常：
 ```java
 @Getter
 public class BadRequestException extends RuntimeException{
@@ -54,7 +56,7 @@ public class BadRequestException extends RuntimeException{
 }
 ```
 #### 2、实体相关异常
-(1) 实体不存在： ``` EntityNotFoundException```
+(1) 实体不存在：`EntityNotFoundException`
 ```java
 import org.springframework.util.StringUtils;
 
@@ -78,7 +80,7 @@ public class EntityNotFoundException extends RuntimeException {
     }
 }
 ```
-(2) 实体已存在：```EntityExistException```
+(2) 实体已存在：`EntityExistException`
 ```java
 import org.springframework.util.StringUtils;
 
@@ -110,7 +112,7 @@ public class EntityExistException extends RuntimeException {
 ### 全局异常拦截
 
 
-使用全局异常处理器 ```@RestControllerAdvice``` 处理请求发送的异常
+使用全局异常处理器 `@RestControllerAdvice` 处理请求发送的异常：
 
 -  @RestControllerAdvice：默认会扫描指定包中所有@RequestMapping注解
 

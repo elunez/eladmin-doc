@@ -1,13 +1,19 @@
+<script lang="ts">
+import { ref } from 'vue'
+
+// 模块级状态：在当前 SPA 会话内切换菜单保持隐藏，刷新页面后自动重置为显示
+const floatDismissed = ref(false)
+</script>
+
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useData } from 'vitepress'
 
 defineProps<{
-  variant: 'sidebar' | 'aside' | 'float'
+  variant: 'sidebar' | 'float'
 }>()
 
 const { lang } = useData()
-const dismissed = ref(false)
 
 const isEn = computed(() => lang.value.startsWith('en'))
 const guideHref = computed(() => (isEn.value ? '/en/pages/040101/' : '/pages/040101/'))
@@ -16,7 +22,6 @@ const affUrl = 'https://bwh81.net/aff.php?aff=70876'
 const copy = computed(() =>
   isEn.value
     ? {
-        sponsorLabel: 'Recommended',
         sidebarTag: 'Pick',
         sidebarTitle: 'BandwagonHost',
         sidebarDesc: 'CN2 GIA · KVM · Alipay',
@@ -29,7 +34,6 @@ const copy = computed(() =>
         floatClose: 'Dismiss'
       }
     : {
-        sponsorLabel: '推荐',
         sidebarTag: '推荐',
         sidebarTitle: '搬瓦工 VPS',
         sidebarDesc: 'CN2 GIA · 免备案 · 支付宝',
@@ -65,12 +69,13 @@ const copy = computed(() =>
     <a class="bwg-ad-sidebar-guide" :href="guideHref">{{ copy.sidebarGuide }} →</a>
   </div>
 
-  <div v-else-if="(variant === 'float' || variant === 'aside') && !dismissed" :class="variant === 'aside' ? 'bwg-ad-aside-wrap' : 'bwg-ad-float-wrap'">
+  <div v-else-if="variant === 'float' && !floatDismissed" class="bwg-ad-float-wrap">
     <button
       type="button"
       class="bwg-ad-float-close"
       :aria-label="copy.floatClose"
-      @click="dismissed = true"
+      :title="copy.floatClose"
+      @click="floatDismissed = true"
     >
       ×
     </button>

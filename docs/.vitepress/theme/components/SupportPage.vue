@@ -15,7 +15,8 @@ const copy = computed(() =>
         lead: 'ELADMIN is free and open-source under Apache 2.0. If it saved you time, starring the repository or buying the author a drink goes a long way toward keeping it maintained.',
         jpaRepo: 'GitHub · JPA',
         mpRepo: 'GitHub · MP',
-        giteeRepo: 'Gitee',
+        giteeJpaRepo: 'Gitee · JPA',
+        giteeMpRepo: 'Gitee · MP',
         wechatTitle: 'WeChat Pay',
         wechatSub: 'Scan with WeChat',
         wechatAlt: 'WeChat Pay QR code',
@@ -35,7 +36,8 @@ const copy = computed(() =>
         lead: 'ELADMIN 长期以 Apache 2.0 协议免费开源维护。如果这个项目为你节省了开发时间，欢迎前往仓库点个 Star，或扫码请作者喝杯咖啡。',
         jpaRepo: 'GitHub · JPA 版',
         mpRepo: 'GitHub · MP 版',
-        giteeRepo: 'Gitee 仓库',
+        giteeJpaRepo: 'Gitee · JPA 版',
+        giteeMpRepo: 'Gitee · MP 版',
         wechatTitle: '微信赞赏',
         wechatSub: '使用微信扫一扫',
         wechatAlt: '微信赞赏码',
@@ -98,7 +100,8 @@ onBeforeUnmount(() => {
       <div class="support-links">
         <a class="support-link" href="https://github.com/elunez/eladmin" target="_blank" rel="noopener noreferrer">{{ copy.jpaRepo }} ↗</a>
         <a class="support-link" href="https://github.com/elunez/eladmin-mp" target="_blank" rel="noopener noreferrer">{{ copy.mpRepo }} ↗</a>
-        <a class="support-link" href="https://gitee.com/elunez/eladmin" target="_blank" rel="noopener noreferrer">{{ copy.giteeRepo }} ↗</a>
+        <a class="support-link" href="https://gitee.com/elunez/eladmin" target="_blank" rel="noopener noreferrer">{{ copy.giteeJpaRepo }} ↗</a>
+        <a class="support-link" href="https://gitee.com/elunez/eladmin-mp" target="_blank" rel="noopener noreferrer">{{ copy.giteeMpRepo }} ↗</a>
       </div>
     </div>
 

@@ -59,7 +59,7 @@ service.interceptors.response.use(
       reader.readAsText(error.response.data, 'utf-8')
       reader.onload = function() {
         const errorMsg = JSON.parse(reader.result).message
-        Notification.error({ title: errorMsg, duration: 5000 })
+        ElNotification.error({ title: errorMsg, duration: 5000 })
       }
     } else {
       let code = 0
@@ -67,7 +67,7 @@ service.interceptors.response.use(
         code = error.response.data.status
       } catch (e) {
         if (error.toString().indexOf('Error: timeout') !== -1) {
-          Notification.error({ title: '网络请求超时', duration: 5000 })
+          ElNotification.error({ title: 'Request timed out', duration: 5000 })
           return Promise.reject(error)
         }
       }
@@ -84,7 +84,7 @@ service.interceptors.response.use(
           ElNotification.error({ title: errorMsg, duration: 5000 })
         }
       } else {
-        ElNotification.error({ title: '接口请求失败', duration: 5000 })
+        ElNotification.error({ title: 'Request failed', duration: 5000 })
       }
     }
     return Promise.reject(error)

@@ -56,6 +56,24 @@ const isGroupActive = computed(() => {
   }
   return links.value.some((child) => isChildActive(child.link))
 })
+
+function onFocusOut(event: FocusEvent) {
+  const container = event.currentTarget as HTMLElement | null
+  const next = event.relatedTarget as Node | null
+  if (!container || !next || !container.contains(next)) {
+    open.value = false
+  }
+}
+
+function onTriggerClick(event: MouseEvent) {
+  // 触屏设备无法先悬停展开，首次点击先展开下拉菜单供选择，再次点击才直达首项
+  if (!open.value && typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
+    event.preventDefault()
+    open.value = true
+    return
+  }
+  open.value = false
+}
 </script>
 
 <template>
@@ -64,14 +82,16 @@ const isGroupActive = computed(() => {
     :class="{ active: isGroupActive, 'is-open': open }"
     @mouseenter="open = true"
     @mouseleave="open = false"
-    @focusout="open = false"
+    @focusin="open = true"
+    @focusout="onFocusOut"
+    @keydown.escape="open = false"
   >
     <a
       class="button"
       :href="firstLink"
       aria-haspopup="true"
       :aria-expanded="open"
-      @click="open = false"
+      @click="onTriggerClick"
     >
       <span class="text">
         <span class="label" v-html="item.text"></span>
@@ -80,7 +100,7 @@ const isGroupActive = computed(() => {
     </a>
 
     <div class="menu">
-      <div class="VPMenu el-simple-menu">
+      <div class="VPMenu">
         <div class="items">
           <div v-for="child in links" :key="child.link" class="VPMenuLink">
             <a

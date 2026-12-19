@@ -142,7 +142,7 @@ onlineUserService.save(jwtUser, token, request);
 
 1. **核对增量 SQL**：确认已执行 `sql/upgrade/20261208_角色新增编码并移除用户超管字段.sql`，将原超管账号迁移绑定至 `code = 'super_admin'` 的角色（不能仅删除 `is_admin` 字段而不绑定角色）。
 2. **清理 Redis 旧缓存并重新登录**：旧版登录缓存（JPA `user-login-cache:*`、MP `user_login_cache:*`）以及 `role::*`、`menu::*`、`user::*` 数据与新版权限结构不一致，执行完升级脚本后务必清理相关 Redis 缓存，重启后端并退出重新登录。
-3. **前后端版本同步**：确认 `eladmin-web` 已同步更新至对应 `v3.0` / `v2.0` 版本（由 `store.getters.permissions` 与 `roles` 共同控制权限与角色鉴权），避免新后端配旧前端。
+3. **前后端版本同步**：确认 `eladmin-web` 已同步更新至对应 `v3.0` / `v2.0` 及以上版本（Vue 3 版由 `useUserStore()` 的 `permissions` 与 `roles` 共同控制权限与角色鉴权），避免新后端配旧前端。
 
 ### 为什么 v3.0 / v2.0 移除了「运维管理」模块？
 
