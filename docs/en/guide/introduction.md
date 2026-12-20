@@ -31,7 +31,7 @@ Pick a backend edition matching your preferred data-access framework. Each backe
 | --- | --- | --- | --- |
 | Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v3.2 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v3.2) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v3.2) |
 | MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v2.2 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v2.2) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2) |
-| Mobile (uni-app) | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | - | Vue 3 + TypeScript · [Mobile Docs](/en/pages/050101/) |
+| Mobile (uni-app) | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | [elunez/eladmin-app](https://gitee.com/elunez/eladmin-app) | Vue 3 + TypeScript · [Mobile Docs](/en/pages/050101/) |
 
 ::: tip Branch Policy
 The default `master` branch in both repositories targets **JDK 8 + Vue 3 (Vite + Element Plus + Pinia)**. The legacy **JDK 8 + Vue 2** codebase is frozen and archived on the `jdk8-vue2` branch ([JPA `jdk8-vue2`](https://github.com/elunez/eladmin/tree/jdk8-vue2) · [MP `jdk8-vue2`](https://github.com/elunez/eladmin-mp/tree/jdk8-vue2)) for reference and essential security fixes only.

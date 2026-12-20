@@ -6,7 +6,7 @@ title: 快速上手
 
 `eladmin-app` 是 ELADMIN 的官方移动端跨平台控制台，基于 **uni-app（Vue 3 + TypeScript + Vite + Pinia）** 构建，一套源码覆盖 **H5、iOS & Android App 与微信小程序**。默认对接 `eladmin-mp`（1-based 分页），并可通过环境变量切换兼容 `eladmin-jpa`（0-based 分页）。
 
-- 源码仓库：[GitHub · elunez/eladmin-app](https://github.com/elunez/eladmin-app)（默认主分支 `master`）
+- 源码仓库：[GitHub · elunez/eladmin-app](https://github.com/elunez/eladmin-app) · [Gitee · elunez/eladmin-app](https://gitee.com/elunez/eladmin-app)（默认主分支 `master`）
 - 在线演示：[移动控制台体验](https://eladmin.vip/app-demo)（测试账号 `admin / 123456` 或 `test / 123456`）
 
 ## 界面预览
@@ -63,7 +63,7 @@ title: 快速上手
 ## 拉取与启动
 
 ```bash
-# 克隆移动端仓库
+# 克隆移动端仓库（国内也可替换为 Gitee：https://gitee.com/elunez/eladmin-app.git）
 git clone https://github.com/elunez/eladmin-app.git
 cd eladmin-app
 
