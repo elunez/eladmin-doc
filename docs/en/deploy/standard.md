@@ -198,6 +198,10 @@ Expected directory structure:
     └── static/
 ```
 
+## Mobile Deployment
+
+To deploy the companion mobile console `eladmin-app` alongside the backend (including H5 subdirectory `/app-demo` Nginx rules, WeChat Mini Program release, and App packaging), see [Mobile Build & Deployment](/en/pages/050104/).
+
 ## Restart Nginx
 
 ```bash

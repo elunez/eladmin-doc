@@ -102,6 +102,11 @@ const PAGE_ROUTES: Record<string, string> = {
   // 部署项目
   'deploy/standard.md': 'pages/010401/index.md',
   'deploy/docker.md': 'pages/010402/index.md',
+  // 移动端版（eladmin-app）
+  'mobile/quick-start.md': 'pages/050101/index.md',
+  'mobile/structure.md': 'pages/050102/index.md',
+  'mobile/development.md': 'pages/050103/index.md',
+  'mobile/deploy.md': 'pages/050104/index.md',
   // 独立页面
   'faq.md': 'pages/020101/index.md',
   'support.md': 'pages/030101/index.md',
@@ -223,6 +228,34 @@ function guideSidebar(prefix = '', isEn = false): DefaultTheme.SidebarItem[] {
       items: [
         { text: '常规部署', link: '/pages/010401/' },
         { text: '容器部署', link: '/pages/010402/' }
+      ]
+    }
+  ]
+}
+
+function mobileSidebar(prefix = '', isEn = false): DefaultTheme.SidebarItem[] {
+  if (isEn) {
+    return [
+      {
+        text: 'Mobile Edition',
+        items: [
+          { text: 'Quick Start', link: `${prefix}/pages/050101/` },
+          { text: 'Structure & Config', link: `${prefix}/pages/050102/` },
+          { text: 'Development & Extensions', link: `${prefix}/pages/050103/` },
+          { text: 'Build & Deployment', link: `${prefix}/pages/050104/` }
+        ]
+      }
+    ]
+  }
+
+  return [
+    {
+      text: '移动端版',
+      items: [
+        { text: '快速上手', link: '/pages/050101/' },
+        { text: '结构与配置', link: '/pages/050102/' },
+        { text: '开发与扩展', link: '/pages/050103/' },
+        { text: '打包与部署', link: '/pages/050104/' }
       ]
     }
   ]
@@ -358,14 +391,22 @@ export default defineConfig({
               { text: '部署项目', link: '/pages/010401/' }
             ]
           },
+          { text: '移动端版', link: '/pages/050101/', activeMatch: '^/pages/05' },
           { text: '常见问题', link: '/pages/020101/' },
           { text: '更新日志', link: '/pages/060101/' },
           { text: '支持项目', link: '/pages/030101/' },
           { text: 'VPS 推荐', link: '/pages/040101/' },
-          { text: '在线体验', link: 'https://eladmin.vip/demo/', noIcon: true }
+          {
+            text: '在线体验',
+            items: [
+              { text: '桌面端', link: 'https://eladmin.vip/demo/' },
+              { text: '移动端', link: 'https://eladmin.vip/app-demo' }
+            ]
+          }
         ],
         sidebar: {
           '/pages/01': guideSidebar('', false),
+          '/pages/05': mobileSidebar('', false),
           '/pages/02': h2SidebarFromMarkdown('faq.md', '/pages/020101/', '问题分类'),
           '/pages/06': h2SidebarFromMarkdown('changelog.md', '/pages/060101/', '版本记录'),
           '/pages/04': h2SidebarFromMarkdown('vps.md', '/pages/040101/', '本页目录')
@@ -428,14 +469,22 @@ export default defineConfig({
               { text: 'Deployment', link: '/en/pages/010401/' }
             ]
           },
+          { text: 'Mobile', link: '/en/pages/050101/', activeMatch: '^/en/pages/05' },
           { text: 'FAQ', link: '/en/pages/020101/' },
           { text: 'Changelog', link: '/en/pages/060101/' },
           { text: 'Sponsor', link: '/en/pages/030101/' },
           { text: 'VPS Guide', link: '/en/pages/040101/' },
-          { text: 'Live Demo', link: 'https://eladmin.vip/demo/', noIcon: true }
+          {
+            text: 'Live Demo',
+            items: [
+              { text: 'Desktop', link: 'https://eladmin.vip/demo/' },
+              { text: 'Mobile', link: 'https://eladmin.vip/app-demo' }
+            ]
+          }
         ],
         sidebar: {
           '/en/pages/01': guideSidebar('/en', true),
+          '/en/pages/05': mobileSidebar('/en', true),
           '/en/pages/02': h2SidebarFromMarkdown('en/faq.md', '/en/pages/020101/', 'Categories'),
           '/en/pages/06': h2SidebarFromMarkdown('en/changelog.md', '/en/pages/060101/', 'Releases'),
           '/en/pages/04': h2SidebarFromMarkdown('en/vps.md', '/en/pages/040101/', 'On This Page')

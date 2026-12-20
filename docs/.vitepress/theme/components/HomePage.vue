@@ -7,15 +7,15 @@ const isEn = computed(() => lang.value.startsWith('en'))
 const prefix = computed(() => (isEn.value ? '/en' : ''))
 
 const activeTab = ref(0)
-const cloneEdition = ref<'jpa' | 'mp'>('jpa')
+const cloneEdition = ref<'jpa' | 'mp' | 'app'>('jpa')
 const copiedKey = ref<string | null>(null)
 let timer: ReturnType<typeof setTimeout> | null = null
 
-const cloneCmd = computed(() =>
-  cloneEdition.value === 'jpa'
-    ? 'git clone https://github.com/elunez/eladmin.git'
-    : 'git clone https://github.com/elunez/eladmin-mp.git'
-)
+const cloneCmd = computed(() => {
+  if (cloneEdition.value === 'mp') return 'git clone https://github.com/elunez/eladmin-mp.git'
+  if (cloneEdition.value === 'app') return 'git clone https://github.com/elunez/eladmin-app.git'
+  return 'git clone https://github.com/elunez/eladmin.git'
+})
 
 function copyCmd(key: string, text: string) {
   const done = () => {
@@ -125,6 +125,16 @@ const copy = computed(() =>
           }
         ],
         releaseLabel: 'Release notes',
+        mobileCard: {
+          name: 'Mobile Console · eladmin-app',
+          tag: 'uni-app · Vue 3',
+          desc: 'One codebase for H5, iOS/Android App, and WeChat Mini Program. Connects to MP by default and switches to JPA via environment config.',
+          demoLabel: 'Mobile Demo',
+          docsLabel: 'Mobile Docs',
+          demoUrl: 'https://eladmin.vip/app-demo',
+          docsLink: '/en/pages/050101/',
+          github: 'https://github.com/elunez/eladmin-app'
+        },
         editionAriaLabel: 'Select edition',
         copyAriaLabel: 'Copy clone command',
         copiedAriaLabel: 'Copied',
@@ -207,6 +217,16 @@ const copy = computed(() =>
           }
         ],
         releaseLabel: '发行说明',
+        mobileCard: {
+          name: '移动端控制台 · eladmin-app',
+          tag: 'uni-app · Vue 3',
+          desc: '一套代码覆盖 H5、iOS/Android App 与微信小程序，默认对接 MP 版，并通过环境变量兼容 JPA 版。',
+          demoLabel: '移动体验',
+          docsLabel: '移动端文档',
+          demoUrl: 'https://eladmin.vip/app-demo',
+          docsLink: '/pages/050101/',
+          github: 'https://github.com/elunez/eladmin-app'
+        },
         editionAriaLabel: '切换项目版本',
         copyAriaLabel: '复制克隆命令',
         copiedAriaLabel: '已复制',
@@ -269,6 +289,16 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
                 @click="cloneEdition = 'mp'"
               >
                 MP
+              </button>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="cloneEdition === 'app'"
+                class="eh-clone-tab"
+                :class="{ 'is-active': cloneEdition === 'app' }"
+                @click="cloneEdition = 'app'"
+              >
+                APP
               </button>
             </div>
             <code class="eh-clone-code">{{ cloneCmd }}</code>
@@ -417,6 +447,34 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
           </div>
         </article>
       </div>
+
+      <!-- 移动端伴侣横幅卡 -->
+      <article class="eh-mobile-card">
+        <div class="eh-mobile-info">
+          <div class="eh-edition-title-row eh-mobile-title-row">
+            <h3 class="eh-edition-name">{{ copy.mobileCard.name }}</h3>
+            <span class="eh-edition-ver">{{ copy.mobileCard.tag }}</span>
+          </div>
+          <p class="eh-edition-desc">{{ copy.mobileCard.desc }}</p>
+        </div>
+        <div class="eh-mobile-actions">
+          <a class="eh-edition-btn is-primary" :href="copy.mobileCard.demoUrl" target="_blank" rel="noopener noreferrer">
+            {{ copy.mobileCard.demoLabel }}
+            <svg class="eh-btn-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.5 3.5h7v7M12.5 3.5 4 12" />
+            </svg>
+          </a>
+          <a class="eh-edition-btn" :href="copy.mobileCard.docsLink">
+            {{ copy.mobileCard.docsLabel }}
+          </a>
+          <a class="eh-edition-btn" :href="copy.mobileCard.github" target="_blank" rel="noopener noreferrer">
+            <svg class="eh-edition-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </article>
 
       <div class="eh-branch-note">
         <svg class="eh-branch-note-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

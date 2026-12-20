@@ -89,6 +89,8 @@ function onTriggerClick(event: MouseEvent) {
     <a
       class="button"
       :href="firstLink"
+      :target="isExternal(firstLink) ? '_blank' : undefined"
+      :rel="isExternal(firstLink) ? 'noopener noreferrer' : undefined"
       aria-haspopup="true"
       :aria-expanded="open"
       @click="onTriggerClick"

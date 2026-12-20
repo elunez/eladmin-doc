@@ -193,6 +193,10 @@ server {
     └── static/
 ```
 
+## 移动端部署
+
+如需同时部署移动端控制台 `eladmin-app`（含 H5 子路径 `/app-demo` Nginx 配置、微信小程序发布与 App 打包说明），详见 [移动端打包与部署](/pages/050104/)。
+
 ## 重启 Nginx
 
 ```bash

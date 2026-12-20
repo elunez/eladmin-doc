@@ -18,16 +18,20 @@ ELADMIN originally launched with Spring Data JPA for data access. A MyBatis-Plus
 
 ## Live Demo
 
-The online demo runs the MyBatis-Plus (MP) edition. You can sign in with `admin / 123456` or `test / 123456`. Both editions share closely matching interfaces and core capabilities. [Live Demo](https://eladmin.vip/demo/)
+The online demo runs the MyBatis-Plus (MP) edition. You can sign in with `admin / 123456` or `test / 123456`. Both backend editions share closely matching APIs and core capabilities.
+
+- Desktop: [Live Demo](https://eladmin.vip/demo/)
+- Mobile (`eladmin-app`): [Live Demo](https://eladmin.vip/app-demo)
 
 ## Source Code
 
-Pick the edition that matches your preferred data-access framework. Each repository contains the backend (`eladmin/`), frontend (`eladmin-web/`), and SQL initialization scripts (`sql/`). Release pages include ZIP and tar.gz archives. [Project Structure](/en/pages/010102/#project-structure) · [Quick Start](/en/pages/010103/) · [Changelog](/en/pages/060101/)
+Pick a backend edition matching your preferred data-access framework. Each backend repository contains `eladmin/`, `eladmin-web/`, and SQL scripts (`sql/`). The mobile client `eladmin-app` lives in its own repository and works with both JPA and MP backends. [Project Structure](/en/pages/010102/#project-structure) · [Quick Start](/en/pages/010103/) · [Mobile Edition](/en/pages/050101/) · [Changelog](/en/pages/060101/)
 
-| Edition | GitHub | Gitee | Latest Release |
+| Edition | GitHub | Gitee | Latest Release / Notes |
 | --- | --- | --- | --- |
 | Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v3.2 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v3.2) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v3.2) |
 | MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v2.2 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v2.2) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2) |
+| Mobile (uni-app) | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | - | Vue 3 + TypeScript · [Mobile Docs](/en/pages/050101/) |
 
 ::: tip Branch Policy
 The default `master` branch in both repositories targets **JDK 8 + Vue 3 (Vite + Element Plus + Pinia)**. The legacy **JDK 8 + Vue 2** codebase is frozen and archived on the `jdk8-vue2` branch ([JPA `jdk8-vue2`](https://github.com/elunez/eladmin/tree/jdk8-vue2) · [MP `jdk8-vue2`](https://github.com/elunez/eladmin-mp/tree/jdk8-vue2)) for reference and essential security fixes only.
