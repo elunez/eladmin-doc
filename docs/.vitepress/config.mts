@@ -399,8 +399,8 @@ export default defineConfig({
           {
             text: '在线体验',
             items: [
-              { text: '桌面端', link: 'https://eladmin.vip/demo/' },
-              { text: '移动端', link: 'https://eladmin.vip/app-demo' }
+              { text: '桌面端演示', link: 'https://eladmin.vip/demo/' },
+              { text: '移动端演示', link: 'https://eladmin.vip/app-demo/' }
             ]
           }
         ],
@@ -477,8 +477,8 @@ export default defineConfig({
           {
             text: 'Live Demo',
             items: [
-              { text: 'Desktop', link: 'https://eladmin.vip/demo/' },
-              { text: 'Mobile', link: 'https://eladmin.vip/app-demo' }
+              { text: 'Desktop Demo', link: 'https://eladmin.vip/demo/' },
+              { text: 'Mobile Demo', link: 'https://eladmin.vip/app-demo/' }
             ]
           }
         ],
