@@ -89,7 +89,7 @@ jwt:
 | `login.rate-limit.code-period` / `code-count` | `60` / `120` | 单个直连来源 IP 获取图形验证码的时间窗口（秒）与次数上限；次数设为 `0` 关闭 |
 | `login.rate-limit.login-fail-period` / `login-fail-count` | `60` / `30` | 单个直连来源 IP 允许登录失败的时间窗口（秒）与次数上限（仅统计失败请求，正常登录成功不计数）；次数设为 `0` 关闭 |
 | `login.user-cache.idle-time` | `21600` | 登录用户信息缓存有效期（秒，默认 6 小时） |
-| `login.code.code-type` | `spec` | 验证码类型，对应 `LoginCodeEnum`：`spec`（静态字母数字，推荐）、`gif`（字母动图）、`arithmetic`（算术）、`chinese`（中文）、`chinese_gif`（中文动图） |
+| `login.code.code-type` | `spec` | 验证码类型，对应 `LoginCodeEnum`：`spec`（静态纯字母，推荐）、`gif`（字母动图）、`arithmetic`（算术）、`chinese`（中文）、`chinese_gif`（中文动图） |
 | `login.code.expiration` | `2` | 图形验证码过期时间（分钟） |
 | `login.code.width` / `height` / `length` | `111` / `36` / `4` | 验证码图片宽高与字符长度 |
 

@@ -90,7 +90,7 @@ jwt:
 | `login.rate-limit.code-period` / `code-count` | `60` / `120` | Per-source-IP window (seconds) and max requests for `GET /auth/code`; set count to `0` to disable |
 | `login.rate-limit.login-fail-period` / `login-fail-count` | `60` / `30` | Per-source-IP window (seconds) and max failed login attempts (counts failures only; successful logins do not consume quota); set count to `0` to disable |
 | `login.user-cache.idle-time` | `21600` | TTL for cached logged-in user details (seconds, default 6 hours) |
-| `login.code.code-type` | `spec` | Captcha type matching `LoginCodeEnum`: `spec` (static alphanumeric, recommended), `gif` (animated alphanumeric), `arithmetic`, `chinese`, `chinese_gif` |
+| `login.code.code-type` | `spec` | Captcha type matching `LoginCodeEnum`: `spec` (static letters, recommended), `gif` (animated alphanumeric), `arithmetic`, `chinese`, `chinese_gif` |
 | `login.code.expiration` | `2` | Captcha expiration time (minutes) |
 | `login.code.width` / `height` / `length` | `111` / `36` / `4` | Captcha image dimensions and character length |
 
