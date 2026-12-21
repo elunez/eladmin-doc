@@ -63,7 +63,7 @@ The frontend runs on port `8013` by default. Once both services are up, visit [h
 
 ### Incremental Database Upgrades {#incremental-upgrades}
 
-When upgrading from JPA v3.2 / MP v2.2 (or JPA v3.1 / MP v2.1) to JPA v3.2.1 / MP v2.2.1, run `20261219_升级登录验证码默认类型.sql` and clear Redis `config::*` caches (if upgrading from v3.1 / v2.1, also reinstall frontend dependencies with Node.js 20+ and rebuild `eladmin-web`).
+When upgrading from JPA v3.2 / MP v2.2 (or JPA v3.1 / MP v2.1) to JPA v3.2.1 / MP v2.2.1, run `20261219_升级登录验证码默认类型.sql` and clear Redis `config::*` caches. SQL scripts and cache cleanup only cover the data layer; you still need to replace and restart the new backend and rebuild and deploy `eladmin-web` (no new frontend dependencies when upgrading from v3.2 / v2.2; if upgrading from v3.1 / v2.1, reinstall frontend dependencies with Node.js 20+ first).
 
 Before upgrading from JPA v2.8 / MP v1.2 or JPA v2.9 / MP v1.3 to JPA v3.2.1 / MP v2.2.1, back up your database and execute any unapplied scripts below in order. Legacy instances using Quartz JDBC storage should also follow [Upgrading an Existing JDBC Job Store](/en/pages/010208/#upgrading-jdbc-store).
 
@@ -88,7 +88,7 @@ When upgrading from JPA v3.0 / MP v2.0 to JPA v3.2.1 / MP v2.2.1, run the `20261
 | `20261212_优化支付宝配置表结构.sql` (JPA v3.1 / MP v2.1) | Updates `tool_alipay_config` comments, normalizes charset casing, and removes legacy hardcoded demo rows. |
 | `20261219_升级登录验证码默认类型.sql` (JPA v3.2.1 / MP v2.2.1) | Idempotently upgrades `sys.account.captchaType` from legacy `arithmetic` default to `spec`, and updates login lockout parameter descriptions. |
 
-Clear Redis caches as noted in the scripts: login caches (`user-login-cache:*` for JPA, `user_login_cache:*` for MP), plus `role::*`, `menu::*`, `user::*`, and `config::*`. Restart the new backend, sign in again, and review data scopes, assignable roles, and newly added permissions.
+Clear Redis caches as noted in the scripts: login caches (`user-login-cache:*` for JPA, `user_login_cache:*` for MP), plus `role::*`, `menu::*`, `user::*`, and `config::*`. Restart the new backend, rebuild and deploy `eladmin-web`, sign in again, and review data scopes, assignable roles, and newly added permissions.
 
 If you have custom modules, migrate Java packages and Maven `groupId` from `me.zhengjie` to `vip.eladmin`, and align with the 4-layer layout: shared classes under `vip.eladmin.common.*`, core system under `vip.eladmin.system.*`, extensions under `eladmin-modules/`, and entry point/config under `eladmin-server` (`vip.eladmin.EladminApplication`). On MP, also update Mapper XML namespaces and class names.
 

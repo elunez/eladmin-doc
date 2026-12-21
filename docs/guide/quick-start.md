@@ -63,7 +63,7 @@ npm run dev
 
 ### 存量库增量升级
 
-从 JPA v3.2 / MP v2.2（或 JPA v3.1 / MP v2.1）升级至 JPA v3.2.1 / MP v2.2.1 时，执行 `20261219_升级登录验证码默认类型.sql` 并清理 Redis 中的 `config::*` 缓存即可（从 v3.1 / v2.1 升级前端仍需使用 Node.js 20+ 重新安装依赖并构建）。
+从 JPA v3.2 / MP v2.2（或 JPA v3.1 / MP v2.1）升级至 JPA v3.2.1 / MP v2.2.1 时，执行 `20261219_升级登录验证码默认类型.sql` 并清理 Redis 中的 `config::*` 缓存。SQL 和缓存清理仅是数据侧步骤；还需替换并重启新版后端，重新构建并发布 `eladmin-web`（从 v3.2 / v2.2 升级无新增前端依赖；从 v3.1 / v2.1 升级需先使用 Node.js 20+ 重新安装依赖）。
 
 从 JPA v2.8 / MP v1.2 或 JPA v2.9 / MP v1.3 升级至 JPA v3.2.1 / MP v2.2.1 前，先备份数据库，再按下表核对并执行对应仓库中尚未应用的脚本。使用 Quartz JDBC 存储的旧版实例还需处理持久化调度记录。 [Quartz 升级说明](/pages/010208/#升级已有的-jdbc-调度库)
 
@@ -88,7 +88,7 @@ npm run dev
 | `20261212_优化支付宝配置表结构.sql`（JPA v3.1 / MP v2.1） | 修正 `tool_alipay_config` 字段注释、规范编码大小写并清理早期硬编码废弃演示记录。 |
 | `20261219_升级登录验证码默认类型.sql`（JPA v3.2.1 / MP v2.2.1） | 幂等将仍停留在旧默认 `arithmetic` 的 `sys.account.captchaType` 升级为 `spec`，并同步登录失败锁定次数与锁定时长参数说明。 |
 
-按脚本注释清理本实例的 Redis 缓存。登录缓存前缀为 JPA `user-login-cache:*`、MP `user_login_cache:*`，其他相关缓存包括 `role::*`、`menu::*`、`user::*` 和 `config::*`。清理后启动新版后端并重新登录。复核业务角色的数据范围、可分配角色，以及分配角色、重置密码和缓存监控权限。
+按脚本注释清理本实例的 Redis 缓存。登录缓存前缀为 JPA `user-login-cache:*`、MP `user_login_cache:*`，其他相关缓存包括 `role::*`、`menu::*`、`user::*` 和 `config::*`。清理后启动新版后端，重新构建并发布 `eladmin-web`，再重新登录。复核业务角色的数据范围、可分配角色，以及分配角色、重置密码和缓存监控权限。
 
 有自定义模块时，除将 Java 基础包名和 Maven `groupId` 从 `me.zhengjie` 迁移至 `vip.eladmin` 外，新架构拆分出四层模块：公共类归入 `vip.eladmin.common.*`，核心系统归入 `vip.eladmin.system.*`，业务扩展模块放入 `eladmin-modules/`，启动类与配置文件迁至 `eladmin-server` 的 `vip.eladmin.EladminApplication`；同步更新配置中的包扫描路径与类名。MP 版还需检查 Mapper XML 的命名空间和类名。
 
