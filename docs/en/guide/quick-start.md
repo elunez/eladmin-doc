@@ -6,8 +6,9 @@ title: Quick Start
 
 Choose JPA or MyBatis-Plus based on your preferred persistence layer. Release archives include backend, frontend, and SQL initialization scripts. [Changelog](/en/pages/060101/)
 
-- JPA v3.2: [GitHub Release](https://github.com/elunez/eladmin/releases/tag/v3.2) · [Gitee Release](https://gitee.com/elunez/eladmin/releases/tag/v3.2)
-- MyBatis-Plus v2.2: [GitHub Release](https://github.com/elunez/eladmin-mp/releases/tag/v2.2) · [Gitee Release](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2)
+- JPA v3.2.1: [GitHub Release](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
+- MyBatis-Plus v2.2.1: [GitHub Release](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
+- Mobile v1.0.0: [GitHub Release](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Mobile Docs](/en/pages/050101/)
 
 ## Prerequisites
 
@@ -17,7 +18,7 @@ Choose JPA or MyBatis-Plus based on your preferred persistence layer. Release ar
 | MySQL & Redis | Initialize the database and run the cache/session store |
 | Node.js 20+ (22 LTS recommended) & npm 10+ | Install frontend dependencies and start the Vite dev server |
 
-Node.js 22 LTS is recommended. [JPA Frontend README](https://github.com/elunez/eladmin/tree/v3.2/eladmin-web) · [MP Frontend README](https://github.com/elunez/eladmin-mp/tree/v2.2/eladmin-web)
+Node.js 22 LTS is recommended. [JPA Frontend README](https://github.com/elunez/eladmin/tree/v3.2.1/eladmin-web) · [MP Frontend README](https://github.com/elunez/eladmin-mp/tree/v2.2.1/eladmin-web)
 
 ## Setup
 
@@ -31,7 +32,7 @@ git clone https://github.com/elunez/eladmin.git
 git clone https://github.com/elunez/eladmin-mp.git
 ```
 
-> If you need the legacy JDK 8 + Vue 2 edition, pass `--branch jdk8-vue2` to check out the frozen archive branch (no new features; essential security fixes only). To clone a specific release tag, use `--branch v3.2` or `--branch v2.2`.
+> If you need the legacy JDK 8 + Vue 2 edition, pass `--branch jdk8-vue2` to check out the frozen archive branch (no new features; essential security fixes only). To clone a specific release tag, use `--branch v3.2.1` or `--branch v2.2.1`.
 
 Open `eladmin/pom.xml` in IntelliJ IDEA (or import via **File → Import → Maven → Existing Maven Projects** in Eclipse). If your IDE does not recognize Lombok or fails to generate MapStruct implementations (JPA), enable Annotation Processing. [Lombok Guide](https://www.ydyno.com/archives/1147.html) · [MapStruct IDE Support](https://mapstruct.org/documentation/ide-support/)
 
@@ -62,11 +63,11 @@ The frontend runs on port `8013` by default. Once both services are up, visit [h
 
 ### Incremental Database Upgrades {#incremental-upgrades}
 
-Upgrading from JPA v3.1 / MP v2.1 to JPA v3.2 / MP v2.2 involves **no schema changes** — no incremental SQL is needed. Simply replace backend/frontend code, reinstall dependencies in `eladmin-web`, and rebuild.
+When upgrading from JPA v3.2 / MP v2.2 (or JPA v3.1 / MP v2.1) to JPA v3.2.1 / MP v2.2.1, run `20261219_升级登录验证码默认类型.sql` and clear Redis `config::*` caches (if upgrading from v3.1 / v2.1, also reinstall frontend dependencies with Node.js 20+ and rebuild `eladmin-web`).
 
-Before upgrading from JPA v2.8 / MP v1.2 or JPA v2.9 / MP v1.3 to JPA v3.2 / MP v2.2, back up your database and execute any unapplied scripts below in order. Legacy instances using Quartz JDBC storage should also follow [Upgrading an Existing JDBC Job Store](/en/pages/010208/#upgrading-jdbc-store).
+Before upgrading from JPA v2.8 / MP v1.2 or JPA v2.9 / MP v1.3 to JPA v3.2.1 / MP v2.2.1, back up your database and execute any unapplied scripts below in order. Legacy instances using Quartz JDBC storage should also follow [Upgrading an Existing JDBC Job Store](/en/pages/010208/#upgrading-jdbc-store).
 
-When upgrading from JPA v3.0 / MP v2.0 to JPA v3.2 / MP v2.2, run the `20261211_*` and `20261212_*` scripts in order. `sql/eladmin.sql` drops and recreates tables and is only for fresh installations. [JPA v3.2 Upgrade Scripts](https://github.com/elunez/eladmin/tree/v3.2/sql/upgrade) · [MP v2.2 Upgrade Scripts](https://github.com/elunez/eladmin-mp/tree/v2.2/sql/upgrade)
+When upgrading from JPA v3.0 / MP v2.0 to JPA v3.2.1 / MP v2.2.1, run the `20261211_*`, `20261212_*`, and `20261219_*` scripts in order. `sql/eladmin.sql` drops and recreates tables and is only for fresh installations. [JPA v3.2.1 Upgrade Scripts](https://github.com/elunez/eladmin/tree/v3.2.1/sql/upgrade) · [MP v2.2.1 Upgrade Scripts](https://github.com/elunez/eladmin-mp/tree/v2.2.1/sql/upgrade)
 
 | Script | Changes & Conditions |
 | --- | --- |
@@ -85,6 +86,7 @@ When upgrading from JPA v3.0 / MP v2.0 to JPA v3.2 / MP v2.2, run the `20261211_
 | `20261212_优化本地存储与S3存储表结构.sql` (JPA v3.1 / MP v2.1) | Refines `tool_local_storage` and `tool_s3_storage` (adds `bucket`, keeps domain info, unified filename/download/rename support). |
 | `20261212_优化邮件配置表结构.sql` (JPA v3.1 / MP v2.1) | Updates `tool_email_config` comments and adds optional `auth_user` and `security_type`. |
 | `20261212_优化支付宝配置表结构.sql` (JPA v3.1 / MP v2.1) | Updates `tool_alipay_config` comments, normalizes charset casing, and removes legacy hardcoded demo rows. |
+| `20261219_升级登录验证码默认类型.sql` (JPA v3.2.1 / MP v2.2.1) | Idempotently upgrades `sys.account.captchaType` from legacy `arithmetic` default to `spec`, and updates login lockout parameter descriptions. |
 
 Clear Redis caches as noted in the scripts: login caches (`user-login-cache:*` for JPA, `user_login_cache:*` for MP), plus `role::*`, `menu::*`, `user::*`, and `config::*`. Restart the new backend, sign in again, and review data scopes, assignable roles, and newly added permissions.
 

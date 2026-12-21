@@ -8,10 +8,46 @@ next: false
 
 # Changelog
 
-## JPA v3.2 / MP v2.2
+## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
 
 <div class="cl-meta">
   <span class="cl-badge is-latest">Latest</span>
+  <span class="cl-badge is-sync">Synced</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">MP v2.2.1 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">MP v2.2.1 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-app/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">App v1.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">App v1.0.0 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2...v3.2.1" target="_blank" rel="noopener noreferrer">JPA Full Diff</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2...v2.2.1" target="_blank" rel="noopener noreferrer">MP Full Diff</a>
+</div>
+
+#### Mobile Console First Release
+
+- **Official cross-platform mobile console `eladmin-app v1.0.0`**: Built with **uni-app (Vue 3 + TypeScript + Vite + Pinia)** targeting **H5, iOS & Android App, and WeChat Mini Program** from one codebase, covering dynamic RBAC login, workbench & pinned apps, ops monitoring (server/Redis/sessions/logs/jobs), user management, WebSocket inbox & notices, and light/dark profile center. Connects to `eladmin-mp` (1-based) by default and switches to `eladmin-jpa` (0-based) via `VITE_APP_BACKEND_MODE=jpa`, with Sass deprecation warnings cleaned up and bilingual docs/screenshots included. [Mobile Docs](/en/pages/050101/) · [Mobile Demo](https://eladmin.vip/app-demo) · [Init](https://github.com/elunez/eladmin-app/commit/97a7d64) · [Sass cleanup](https://github.com/elunez/eladmin-app/commit/f00f4b3)
+
+#### Security & Fixes
+
+- **Login captcha, IP rate limiting & username enumeration protection**: Upgraded default captcha to 4-letter `spec` (hardened arithmetic fallback to two-digit ops with `SecureRandom`), added per-IP captcha and login-failure rate limits (`login.rate-limit.*`), isolated login lockouts by source IP, and unified error messages to prevent username enumeration, accompanied by `sql/upgrade/20261219_升级登录验证码默认类型.sql`. [JPA Security](https://github.com/elunez/eladmin/commit/62e43219) · [JPA Letters](https://github.com/elunez/eladmin/commit/647c2fc3) · [MP Security](https://github.com/elunez/eladmin-mp/commit/b652019) · [MP Letters](https://github.com/elunez/eladmin-mp/commit/1e87926)
+- **Backend utility edge-case fixes**: Fixed integer overflow and out-of-bounds slicing in `PageUtil` in-memory pagination, and added IPv6 loopback (`::1` / `0:0:0:0:0:0:0:1`) and null-safe handling in `StringUtils.getIp` with unit tests. [JPA PageUtil](https://github.com/elunez/eladmin/commit/60665a24) · [MP PageUtil](https://github.com/elunez/eladmin-mp/commit/2af83c5) · [IPv6 Loopback](https://github.com/elunez/eladmin-mp/commit/4de199a)
+
+#### UX & Documentation
+
+- **Three-tier UI density & navbar controls**: Refactored compact / default / comfortable density themes with standard size enabled by default; fixed size-selector dropdown dead zone and refined navbar interaction and labels. [UI Density](https://github.com/elunez/eladmin-mp/commit/775701e) · [Dropdown Fix](https://github.com/elunez/eladmin-mp/commit/8230360)
+- **Sticky horizontal table scrollbar & column widths**: Added sticky bottom horizontal scrollbars for wide tables and tuned column widths on Role and Login Log views. [Sticky Scrollbar](https://github.com/elunez/eladmin-mp/commit/1b648a3) · [Login Log Widths](https://github.com/elunez/eladmin-mp/commit/5dc461f)
+- **Bilingual READMEs & release metadata**: Added root/backend/frontend English READMEs and language switchers (including JPA PR #952), added mobile repo/demo links, and bumped release metadata to JPA `3.2.1` and MP `2.2.1`. [JPA Docs](https://github.com/elunez/eladmin/commit/37d4382f) · [MP Docs](https://github.com/elunez/eladmin-mp/commit/1bf00b9) · [JPA Metadata](https://github.com/elunez/eladmin/commit/3930839e) · [MP Metadata](https://github.com/elunez/eladmin-mp/commit/a18a9e2)
+
+<div class="cl-upgrade">
+<div class="cl-upgrade-title">Upgrade Notes (v3.2 / v2.2 → v3.2.1 / v2.2.1)</div>
+
+Run `sql/upgrade/20261219_升级登录验证码默认类型.sql` and clear Redis `config::*` caches. If running behind Nginx or another reverse proxy, verify trusted source-IP forwarding and edge header sanitization before restarting the backend and rebuilding `eladmin-web` (no new frontend dependencies). From earlier versions, apply prior incremental scripts in order first. [Incremental upgrades](/en/pages/010103/#incremental-upgrades) · [Login Security & Lockout](/en/pages/010216/)
+
+</div>
+
+## JPA v3.2 / MP v2.2
+
+<div class="cl-meta">
   <span class="cl-badge is-sync">Synced</span>
   <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2" target="_blank" rel="noopener noreferrer">JPA v3.2 GitHub</a>
   <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2" target="_blank" rel="noopener noreferrer">JPA v3.2 Gitee</a>

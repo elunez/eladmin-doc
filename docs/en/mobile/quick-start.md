@@ -7,6 +7,7 @@ title: Quick Start
 `eladmin-app` is the official cross-platform mobile console for ELADMIN, built with **uni-app (Vue 3 + TypeScript + Vite + Pinia)**. One codebase targets **H5, iOS & Android App, and WeChat Mini Program**. It connects to `eladmin-mp` (1-based pagination) by default and can switch to `eladmin-jpa` (0-based pagination) via environment variables.
 
 - Repository: [GitHub · elunez/eladmin-app](https://github.com/elunez/eladmin-app) · [Gitee · elunez/eladmin-app](https://gitee.com/elunez/eladmin-app) (default branch `master`)
+- Latest Release: `v1.0.0` · [GitHub Release](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0)
 - Live Demo: [Mobile Console Demo](https://eladmin.vip/app-demo) (demo accounts: `admin / 123456` or `test / 123456`)
 
 ## Screenshots

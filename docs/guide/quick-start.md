@@ -6,8 +6,9 @@ title: 快速开始
 
 按数据访问框架选择 JPA 或 MyBatis-Plus。两版的源码包均包含前端、后端和数据库初始化脚本。 [更新日志](/pages/060101/)
 
-- JPA v3.2：[GitHub 正式版](https://github.com/elunez/eladmin/releases/tag/v3.2) · [Gitee 正式版](https://gitee.com/elunez/eladmin/releases/tag/v3.2)
-- MyBatis-Plus v2.2：[GitHub 正式版](https://github.com/elunez/eladmin-mp/releases/tag/v2.2) · [Gitee 正式版](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2)
+- JPA v3.2.1：[GitHub 正式版](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
+- MyBatis-Plus v2.2.1：[GitHub 正式版](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
+- 移动端 v1.0.0：[GitHub 正式版](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee 正式版](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [移动端文档](/pages/050101/)
 
 ## 所需环境
 
@@ -17,7 +18,7 @@ title: 快速开始
 | MySQL 和 Redis | 初始化业务数据库和运行缓存服务 |
 | Node.js 20+（推荐 22 LTS）和 npm 10+ | 安装前端依赖并启动 Vue 开发服务 |
 
-Node.js 建议使用 22 LTS。 [JPA 前端说明](https://github.com/elunez/eladmin/tree/v3.2/eladmin-web) · [MP 前端说明](https://github.com/elunez/eladmin-mp/tree/v2.2/eladmin-web)
+Node.js 建议使用 22 LTS。 [JPA 前端说明](https://github.com/elunez/eladmin/tree/v3.2.1/eladmin-web) · [MP 前端说明](https://github.com/elunez/eladmin-mp/tree/v2.2.1/eladmin-web)
 
 ## 开发准备
 
@@ -31,7 +32,7 @@ git clone https://github.com/elunez/eladmin.git
 git clone https://github.com/elunez/eladmin-mp.git
 ```
 
-> 如需旧版 JDK 8 + Vue 2，可在克隆时通过 `--branch jdk8-vue2` 检出已冻结归档的 `jdk8-vue2` 分支（停止新功能迭代，仅保留历史查阅与必要安全修复）；如需指定发行版标签，可使用 `--branch v3.2` / `--branch v2.2`。
+> 如需旧版 JDK 8 + Vue 2，可在克隆时通过 `--branch jdk8-vue2` 检出已冻结归档的 `jdk8-vue2` 分支（停止新功能迭代，仅保留历史查阅与必要安全修复）；如需指定发行版标签，可使用 `--branch v3.2.1` / `--branch v2.2.1`。
 
 在 IntelliJ IDEA 中打开 `eladmin/pom.xml`。使用 Eclipse 时，从 **File → Import → Maven → Existing Maven Projects** 导入 `eladmin/`。如果 IDE 无法识别 Lombok 或未生成 JPA 版的 MapStruct 实现，请检查注解处理设置。 [Lombok 指南](https://www.ydyno.com/archives/1147.html) · [MapStruct IDE 配置](https://mapstruct.org/documentation/ide-support/)
 
@@ -62,11 +63,11 @@ npm run dev
 
 ### 存量库增量升级
 
-从 JPA v3.1 / MP v2.1 升级至 JPA v3.2 / MP v2.2 **无新增数据库结构变更**，无需执行增量 SQL（直接替换前后端代码、在 `eladmin-web` 重新安装依赖并构建即可）。
+从 JPA v3.2 / MP v2.2（或 JPA v3.1 / MP v2.1）升级至 JPA v3.2.1 / MP v2.2.1 时，执行 `20261219_升级登录验证码默认类型.sql` 并清理 Redis 中的 `config::*` 缓存即可（从 v3.1 / v2.1 升级前端仍需使用 Node.js 20+ 重新安装依赖并构建）。
 
-从 JPA v2.8 / MP v1.2 或 JPA v2.9 / MP v1.3 升级至 JPA v3.2 / MP v2.2 前，先备份数据库，再按下表核对并执行对应仓库中尚未应用的脚本。使用 Quartz JDBC 存储的旧版实例还需处理持久化调度记录。 [Quartz 升级说明](/pages/010208/#升级已有的-jdbc-调度库)
+从 JPA v2.8 / MP v1.2 或 JPA v2.9 / MP v1.3 升级至 JPA v3.2.1 / MP v2.2.1 前，先备份数据库，再按下表核对并执行对应仓库中尚未应用的脚本。使用 Quartz JDBC 存储的旧版实例还需处理持久化调度记录。 [Quartz 升级说明](/pages/010208/#升级已有的-jdbc-调度库)
 
-从 JPA v3.0 / MP v2.0 升级至 JPA v3.2 / MP v2.2 时，按顺序执行 `20261211_*` 与 `20261212_*` 系列脚本。`sql/eladmin.sql` 会删除并重建表，仅用于初始化新库。 [JPA v3.2 增量脚本](https://github.com/elunez/eladmin/tree/v3.2/sql/upgrade) · [MP v2.2 增量脚本](https://github.com/elunez/eladmin-mp/tree/v2.2/sql/upgrade)
+从 JPA v3.0 / MP v2.0 升级至 JPA v3.2.1 / MP v2.2.1 时，按顺序执行 `20261211_*`、`20261212_*` 与 `20261219_*` 系列脚本。`sql/eladmin.sql` 会删除并重建表，仅用于初始化新库。 [JPA v3.2.1 增量脚本](https://github.com/elunez/eladmin/tree/v3.2.1/sql/upgrade) · [MP v2.2.1 增量脚本](https://github.com/elunez/eladmin-mp/tree/v2.2.1/sql/upgrade)
 
 | 脚本 | 变更及执行条件 |
 | --- | --- |
@@ -85,6 +86,7 @@ npm run dev
 | `20261212_优化本地存储与S3存储表结构.sql`（JPA v3.1 / MP v2.1） | 优化 `tool_local_storage` 与 `tool_s3_storage` 字段结构（`tool_s3_storage` 新增 `bucket` 列并保留原访问域信息与统一文件名、下载/改名支持）。 |
 | `20261212_优化邮件配置表结构.sql`（JPA v3.1 / MP v2.1） | 修正 `tool_email_config` 字段注释，并幂等补充可选独立 SMTP 登录账号 `auth_user` 与加密方式 `security_type`。 |
 | `20261212_优化支付宝配置表结构.sql`（JPA v3.1 / MP v2.1） | 修正 `tool_alipay_config` 字段注释、规范编码大小写并清理早期硬编码废弃演示记录。 |
+| `20261219_升级登录验证码默认类型.sql`（JPA v3.2.1 / MP v2.2.1） | 幂等将仍停留在旧默认 `arithmetic` 的 `sys.account.captchaType` 升级为 `spec`，并同步登录失败锁定次数与锁定时长参数说明。 |
 
 按脚本注释清理本实例的 Redis 缓存。登录缓存前缀为 JPA `user-login-cache:*`、MP `user_login_cache:*`，其他相关缓存包括 `role::*`、`menu::*`、`user::*` 和 `config::*`。清理后启动新版后端并重新登录。复核业务角色的数据范围、可分配角色，以及分配角色、重置密码和缓存监控权限。
 

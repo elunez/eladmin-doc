@@ -8,10 +8,46 @@ next: false
 
 # 更新日志
 
-## JPA v3.2 / MP v2.2
+## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
 
 <div class="cl-meta">
   <span class="cl-badge is-latest">最新版本</span>
+  <span class="cl-badge is-sync">三版同步</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">MP v2.2.1 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">MP v2.2.1 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-app/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">App v1.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">App v1.0.0 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2...v3.2.1" target="_blank" rel="noopener noreferrer">JPA 完整对比</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2...v2.2.1" target="_blank" rel="noopener noreferrer">MP 完整对比</a>
+</div>
+
+#### 移动端首个正式版
+
+- **官方移动端跨平台控制台 `eladmin-app v1.0.0` 发布**：基于 **uni-app（Vue 3 + TypeScript + Vite + Pinia）** 构建，一套代码覆盖 **H5、iOS & Android App 与微信小程序**，涵盖登录与动态权限、工作台与应用中心、运维监控（服务/Redis/在线用户/异常与登录日志/定时任务）、用户管理、消息中心（WebSocket 实时推送）与个人中心（浅色/深色主题）；默认对接 `eladmin-mp`（1-based），可通过 `VITE_APP_BACKEND_MODE=jpa` 兼容 `eladmin-jpa`（0-based），并已消除构建期 Sass 弃用警告及补齐双语文档与预览截图。 [移动端文档](/pages/050101/) · [移动端演示](https://eladmin.vip/app-demo) · [初始化](https://github.com/elunez/eladmin-app/commit/97a7d64) · [构建清理](https://github.com/elunez/eladmin-app/commit/f00f4b3)
+
+#### 安全加固与修复
+
+- **登录验证码、来源频控与用户名枚举防护**：默认图形验证码升级为 4 位纯字母 `spec`（算术回退升级为两位数加减与 `SecureRandom`）；新增单来源 IP 验证码与登录失败限流（`login.rate-limit.*`），登录失败锁定改为按来源隔离并统一错误提示以消除用户名枚举风险，配套增量脚本 `sql/upgrade/20261219_升级登录验证码默认类型.sql`。 [JPA 安全加固](https://github.com/elunez/eladmin/commit/62e43219) · [JPA 纯字母](https://github.com/elunez/eladmin/commit/647c2fc3) · [MP 安全加固](https://github.com/elunez/eladmin-mp/commit/b652019) · [MP 纯字母](https://github.com/elunez/eladmin-mp/commit/1e87926)
+- **后端基础工具边界修复**：修复 `PageUtil` 内存分页越界与整数溢出问题，兼容 `StringUtils.getIp` 对 IPv6 本机回环地址（`::1` / `0:0:0:0:0:0:0:1`）的解析与空值兜底，并补充单元测试。 [JPA PageUtil](https://github.com/elunez/eladmin/commit/60665a24) · [MP PageUtil](https://github.com/elunez/eladmin-mp/commit/2af83c5) · [IPv6 兼容](https://github.com/elunez/eladmin-mp/commit/4de199a)
+
+#### 体验优化与文档
+
+- **三档全局界面密度与导航交互**：重构前端紧凑 / 标准 / 宽松三档全局界面密度样式并默认启用标准尺寸；修复组件尺寸下拉交互死区并优化导航右侧栏防误选与文案。 [界面密度](https://github.com/elunez/eladmin-mp/commit/775701e) · [尺寸下拉修复](https://github.com/elunez/eladmin-mp/commit/8230360)
+- **表格横向滚动条吸底与列宽优化**：为后台宽表格新增横向滚动条吸底体验，调整角色管理与登录日志表格列宽分配。 [滚动条吸底](https://github.com/elunez/eladmin-mp/commit/1b648a3) · [登录日志列宽](https://github.com/elunez/eladmin-mp/commit/5dc461f)
+- **中英双语 README 与版本元数据**：补齐项目根及前后端中英文 README 与切换导航（JPA 含 PR #952），补充移动端仓库与演示入口；同步正式版元数据至 JPA `3.2.1`、MP `2.2.1`。 [JPA 双语文档](https://github.com/elunez/eladmin/commit/37d4382f) · [MP 双语文档](https://github.com/elunez/eladmin-mp/commit/1bf00b9) · [JPA 元数据](https://github.com/elunez/eladmin/commit/3930839e) · [MP 元数据](https://github.com/elunez/eladmin-mp/commit/a18a9e2)
+
+<div class="cl-upgrade">
+<div class="cl-upgrade-title">存量升级说明（v3.2 / v2.2 → v3.2.1 / v2.2.1）</div>
+
+执行增量脚本 `sql/upgrade/20261219_升级登录验证码默认类型.sql` 并清理 Redis 中的 `config::*` 缓存；若部署在 Nginx 等反向代理之后，请核对可信来源 IP 转发与边缘防伪造配置后再重启后端并重新构建前端产物（无新增前端依赖）。从更早版本升级请按顺序执行对应增量脚本。 [存量库增量升级](/pages/010103/#存量库增量升级) · [登录安全与锁定](/pages/010216/)
+
+</div>
+
+## JPA v3.2 / MP v2.2
+
+<div class="cl-meta">
   <span class="cl-badge is-sync">双版同步</span>
   <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2" target="_blank" rel="noopener noreferrer">JPA v3.2 GitHub</a>
   <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2" target="_blank" rel="noopener noreferrer">JPA v3.2 Gitee</a>

@@ -29,9 +29,9 @@ ELADMIN 最初以 Spring Data JPA 为数据访问方案，后来在保留相同�
 
 | 版本 | GitHub | Gitee | 正式版 / 说明 |
 | --- | --- | --- | --- |
-| Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v3.2 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v3.2) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v3.2) |
-| MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v2.2 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v2.2) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2) |
-| 移动端（uni-app） | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | [elunez/eladmin-app](https://gitee.com/elunez/eladmin-app) | Vue 3 + TypeScript · [移动端文档](/pages/050101/) |
+| Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v3.2.1 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1) |
+| MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v2.2.1 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1) |
+| 移动端（uni-app） | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | [elunez/eladmin-app](https://gitee.com/elunez/eladmin-app) | v1.0.0 · [GitHub](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [移动端文档](/pages/050101/) |
 
 ::: tip 分支说明
 两个仓库的默认分支 `master` 为 **JDK 8 + Vue 3（Vite + Element Plus + Pinia）**；旧版 **JDK 8 + Vue 2** 代码已冻结归档至各自仓库的 `jdk8-vue2` 分支（[JPA `jdk8-vue2`](https://github.com/elunez/eladmin/tree/jdk8-vue2) · [MP `jdk8-vue2`](https://github.com/elunez/eladmin-mp/tree/jdk8-vue2)），停止新功能迭代，仅保留历史查阅与必要安全修复。

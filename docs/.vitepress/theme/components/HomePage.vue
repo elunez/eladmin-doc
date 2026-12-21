@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
 const copy = computed(() =>
   isEn.value
     ? {
-        versionLink: 'JPA v3.2 / MP v2.2',
+        versionLink: 'JPA v3.2.1 / MP v2.2.1 / App v1.0.0',
         subtitle: 'Spring Boot & Vue 3 Admin',
         desc: 'A clean, modular full-stack starter built on Spring Boot 2.7.18, Spring Security, Redis, and Vue 3 — available in both JPA and MyBatis-Plus editions.',
         primaryCta: 'Get Started',
@@ -99,7 +99,7 @@ const copy = computed(() =>
         editions: [
           {
             name: 'Spring Data JPA',
-            ver: 'v3.2',
+            ver: 'v3.2.1',
             desc: 'Annotation-driven repositories and clean domain mapping with MapStruct.',
             specs: [
               { k: 'Persistence', v: 'Spring Data JPA + MapStruct' },
@@ -108,11 +108,11 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
-            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2'
+            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1'
           },
           {
             name: 'MyBatis-Plus',
-            ver: 'v2.2',
+            ver: 'v2.2.1',
             desc: 'Identical admin features backed by MyBatis-Plus and transparent Mapper XML.',
             specs: [
               { k: 'Persistence', v: 'MyBatis-Plus + Mapper XML' },
@@ -121,13 +121,13 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
-            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2'
+            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1'
           }
         ],
         releaseLabel: 'Release notes',
         mobileCard: {
           name: 'Mobile Console · eladmin-app',
-          tag: 'uni-app · Vue 3',
+          tag: 'v1.0.0 · uni-app',
           desc: 'One codebase for H5, iOS/Android App, and WeChat Mini Program. Connects to MP by default and switches to JPA via environment config.',
           demoLabel: 'Mobile Demo',
           docsLabel: 'Mobile Docs',
@@ -149,7 +149,7 @@ const copy = computed(() =>
         }
       }
     : {
-        versionLink: 'JPA v3.2 / MP v2.2',
+        versionLink: 'JPA v3.2.1 / MP v2.2.1 / App v1.0.0',
         subtitle: '开箱即用的 Spring Boot 后台框架',
         desc: '基于 Spring Boot 2.7.18、Spring Security、Redis 与 Vue 3，内置完善权限体系与代码生成器，提供 JPA 与 MyBatis-Plus 双版本。',
         primaryCta: '快速开始',
@@ -192,7 +192,7 @@ const copy = computed(() =>
         editions: [
           {
             name: 'Spring Data JPA 版',
-            ver: 'v3.2',
+            ver: 'v3.2.1',
             desc: '官方原版，侧重注解驱动的仓储接口与简洁的领域对象映射。',
             specs: [
               { k: '数据访问', v: 'Spring Data JPA + MapStruct' },
@@ -201,11 +201,11 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
-            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2'
+            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1'
           },
           {
             name: 'MyBatis-Plus 版',
-            ver: 'v2.2',
+            ver: 'v2.2.1',
             desc: '保留完全一致的管理端功能，SQL 与 Mapper XML 直观可控。',
             specs: [
               { k: '数据访问', v: 'MyBatis-Plus + Mapper XML' },
@@ -214,13 +214,13 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
-            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2'
+            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1'
           }
         ],
         releaseLabel: '发行说明',
         mobileCard: {
           name: '移动端控制台 · eladmin-app',
-          tag: 'uni-app · Vue 3',
+          tag: 'v1.0.0 · uni-app',
           desc: '一套代码覆盖 H5、iOS/Android App 与微信小程序，默认对接 MP 版，并通过环境变量兼容 JPA 版。',
           demoLabel: '移动体验',
           docsLabel: '移动端文档',
