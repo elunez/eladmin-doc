@@ -25,7 +25,10 @@ Unlike purely stateless JWTs, ELADMIN manages token lifetimes through Redis onli
 1. **Instant server-side logout**: On logout or when an admin forces a user offline in **System Monitor → Online Users**, the Redis session key is deleted directly and the old token becomes invalid immediately.
 2. **Sliding auto-renewal**: After `TokenFilter` verifies the token signature, it checks the remaining Redis session TTL. If it is below `jwt.detect` (default 30 minutes), the session is extended by `jwt.renew` (default 1 hour) so active users are not logged out abruptly.
 3. **Single-session enforcement**: Enabling `login.single-login: true` in `application-dev.yml` / `application-prod.yml` automatically invalidates prior online sessions when the same account signs in from a new device.
-4. **User details caching**: `UserCacheManager` caches loaded `JwtUserDto` objects to avoid repeated database queries on frequent authorization checks. Modifying a user's roles or menu permissions automatically evicts the affected cache entries.
+4. **Login cache**. Sign-in verifies the password against the cached hash when the username and authorization revision match. The username check ignores surrounding whitespace and case and rejects accent or width variants that match only under the database collation. On a cache miss, the server reads the account ID and revision before loading the profile and permissions. It checks the revision before caching and again after saving the session.
+5. **Password changes**. After a password change or reset commits, the server advances the authorization revision, clears user caches and signs out active sessions for that username. Role assignments refresh permissions without forcing a sign-out.
+
+If a password change returns HTTP 503 with a message that the password was updated, the database commit succeeded but Redis cleanup was incomplete. The server still attempts the remaining steps for all affected accounts. Check the logs and verify that the old cache entries and sessions are gone. If a bulk reset did not return the new passwords, repeat the reset once Redis has recovered.
 
 ## Endpoint Permission Annotations
 
