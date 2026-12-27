@@ -10,7 +10,7 @@ title: Introduction
 [![GitHub stars](https://img.shields.io/github/stars/elunez/eladmin.svg?style=social&label=Stars)](https://github.com/elunez/eladmin)
 [![GitHub forks](https://img.shields.io/github/forks/elunez/eladmin.svg?style=social&label=Fork)](https://github.com/elunez/eladmin)
 
-ELADMIN is a decoupled full-stack admin system built with Spring Boot 2.7.18 (JDK 8) on the stable release and Spring Boot 4.1.4 (JDK 17+) in preview on `develop`, together with Spring Security, JWT, Redis, Vue 3, Element Plus, Pinia, and Vite. The backend is available in Spring Data JPA, MyBatis-Plus, and Spring Cloud microservices (`eladmin-cloud`) editions.
+ELADMIN is a decoupled full-stack admin system built with Spring Boot 4.1.4 (JDK 17+), together with Spring Security, JWT, Redis, Vue 3, Element Plus, Pinia, and Vite. The backend is available in Spring Data JPA, MyBatis-Plus, and Spring Cloud microservices (`eladmin-cloud`) editions.
 
 ## Background
 
@@ -18,7 +18,7 @@ ELADMIN originally launched with Spring Data JPA for data access. A MyBatis-Plus
 
 ## Live Demo
 
-The online demo currently runs MyBatis-Plus (MP) `v3.0 Beta` (`develop` branch, JDK 17+ / Spring Boot 4.1.4). You can sign in with `admin / 123456` or `test / 123456`. Both backend editions share closely matching APIs and core capabilities.
+The online demo currently runs MyBatis-Plus (MP) `v3.0.0` (JDK 17+ / Spring Boot 4.1.4). You can sign in with `admin / 123456` or `test / 123456`. Both backend editions share closely matching APIs and core capabilities.
 
 - Desktop: [Live Demo](https://eladmin.vip/demo/)
 - Mobile (`eladmin-app`): [Live Demo](https://eladmin.vip/app-demo)
@@ -29,14 +29,14 @@ Pick JPA or MyBatis-Plus for a modular monolith, or `eladmin-cloud` for Spring C
 
 | Edition | GitHub | Gitee | Latest Release / Notes |
 | --- | --- | --- | --- |
-| Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v3.2.1 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1) |
-| MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v2.2.1 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1) |
+| Spring Data JPA | [elunez/eladmin](https://github.com/elunez/eladmin) | [elunez/eladmin](https://gitee.com/elunez/eladmin) | v4.0.0 · [GitHub](https://github.com/elunez/eladmin/releases/tag/v4.0.0) · [Gitee](https://gitee.com/elunez/eladmin/releases/tag/v4.0.0) |
+| MyBatis-Plus | [elunez/eladmin-mp](https://github.com/elunez/eladmin-mp) | [elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp) | v3.0.0 · [GitHub](https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0) · [Gitee](https://gitee.com/elunez/eladmin-mp/releases/tag/v3.0.0) |
 | Microservices (Spring Cloud) | [elunez/eladmin-cloud](https://github.com/elunez/eladmin-cloud) | [elunez/eladmin-cloud](https://gitee.com/elunez/eladmin-cloud) | 1.0.0 Preview (JDK 17+ / Spring Boot 4) · [Cloud Docs](/en/pages/070101/) |
 | Mobile (uni-app) | [elunez/eladmin-app](https://github.com/elunez/eladmin-app) | [elunez/eladmin-app](https://gitee.com/elunez/eladmin-app) | v1.0.0 · [GitHub](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Mobile Docs](/en/pages/050101/) |
 
 ::: tip Branch Policy
-- `master` (default stable): **JDK 8 + Spring Boot 2.7 + Vue 3** (Vite + Element Plus + Pinia).
-- `develop` (preview): **JDK 17+ + Spring Boot 4.1.4 + Jakarta EE 11 + Jackson 3 + OpenAPI 3 / Knife4j Boot 4 + Vue 3** (JPA `4.0-beta`: [GitHub](https://github.com/elunez/eladmin/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin/tree/develop) / MP `3.0-beta`: [GitHub](https://github.com/elunez/eladmin-mp/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin-mp/tree/develop)). Early testing and feedback via Issues are welcome.
+- `master` runs on JDK 17+, Spring Boot 4.1.4 and Vue 3.
+- `jdk8-vue3` maintains Spring Boot 2.7.18 and Vue 3 for JDK 8 projects. [JPA v3.2.2](https://github.com/elunez/eladmin/releases/tag/v3.2.2) · [MP v2.2.2](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.2) · [Version Differences](/en/pages/010103/#jdk-edition-diff)
 - `jdk8-vue2` (archived): legacy **JDK 8 + Vue 2** codebase ([JPA `jdk8-vue2`](https://github.com/elunez/eladmin/tree/jdk8-vue2) · [MP `jdk8-vue2`](https://github.com/elunez/eladmin-mp/tree/jdk8-vue2)), frozen for reference and essential security fixes only.
 :::
 

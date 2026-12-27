@@ -93,9 +93,31 @@ npm run build:prod
 
 ### 编写后端 Dockerfile
 
-创建 `/home/eladmin/app/Dockerfile`，使用 Java 8 运行时，并预装时区数据与图形验证码所需基础字体支持： [Eclipse Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)
+创建 `/home/eladmin/app/Dockerfile`，预装时区数据与图形验证码所需基础字体支持，按所用分支选择对应基础镜像： [Eclipse Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)
 
-```dockerfile
+::: code-group
+
+```dockerfile [JDK 17+ (master)]
+FROM eclipse-temurin:21-jre-noble
+
+# 安装时区数据与 EasyCaptcha 图形验证码所需基础字体（若启用中文验证码，可追加 fonts-wqy-zenhei）
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata fontconfig fonts-dejavu-core \
+    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Xms256m -Xmx512m -Duser.timezone=Asia/Shanghai -Djava.security.egd=file:/dev/./urandom"
+
+WORKDIR /app
+COPY eladmin-server.jar /app/app.jar
+
+EXPOSE 8000
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
+```
+
+```dockerfile [JDK 8 (jdk8-vue3)]
 FROM eclipse-temurin:8-jre-noble
 
 # 安装时区数据与 EasyCaptcha 图形验证码所需基础字体（若启用中文验证码，可追加 fonts-wqy-zenhei）
@@ -114,6 +136,8 @@ COPY eladmin-server.jar /app/app.jar
 EXPOSE 8000
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
 ```
+
+:::
 
 ### 准备环境变量与生产密钥
 
@@ -135,6 +159,8 @@ MARIADB_ROOT_PASSWORD=替换为高强度Root密码
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=替换为高强度数据库密码
+# 仅 JPA 版配合下方 MariaDB 11.4 容器时取消注释（MP 版无需设置）
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 
 # Redis 配置（JPA 默认 REDIS_DB=0，MP 默认 REDIS_DB=1）
 REDIS_DB=0
@@ -313,6 +339,8 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PWD: ${DB_PWD}
+      # 仅 JPA 版使用 MariaDB 10.6+ 时，先在 .env 中取消注释对应变量，再取消下方注释
+      # SPRING_JPA_DATABASE_PLATFORM: ${SPRING_JPA_DATABASE_PLATFORM}
       REDIS_HOST: redis
       REDIS_PORT: 6379
       REDIS_DB: ${REDIS_DB:-0}
@@ -442,6 +470,8 @@ DB_PORT=3306
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=替换为高强度数据库密码
+# 仅 JPA 版使用 MariaDB 10.6+ 时取消注释
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 REDIS_HOST=redis
 REDIS_PORT=6379
 REDIS_DB=0

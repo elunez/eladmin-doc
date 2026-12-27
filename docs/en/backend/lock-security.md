@@ -8,7 +8,7 @@ ELADMIN bundles distributed locking, endpoint rate limiting, sort-field whitelis
 
 ## 1. Redisson Distributed Lock
 
-The project depends only on the plain `org.redisson:redisson` client. `vip.eladmin.common.config.RedissonConfiguration` reuses Spring Boot's `spring.redis.*` properties to configure a standalone `RedissonClient` bean without taking over Spring Data Redis's Lettuce pool. It natively supports standalone, sentinel, cluster, and TLS topologies, as well as passwords, ACL usernames, and `Duration` timeouts. Inject `RedissonClient` directly into any service bean. If you do not need distributed locks, disable auto-configuration with `redisson.enabled: false`, or define your own `RedissonClient` bean to override the default.
+The project depends only on the plain `org.redisson:redisson` client. `vip.eladmin.common.config.RedissonConfiguration` reuses Spring Boot's `spring.data.redis.*` properties to configure a standalone `RedissonClient` bean without taking over Spring Data Redis's Lettuce pool. It natively supports standalone, sentinel, cluster, and TLS topologies, as well as passwords, ACL usernames, and `Duration` timeouts. Inject `RedissonClient` directly into any service bean. If you do not need distributed locks, disable auto-configuration with `redisson.enabled: false`, or define your own `RedissonClient` bean to override the default (on `jdk8-vue3`, it reuses `spring.redis.*`).
 
 ### Recommended Locking Pattern
 

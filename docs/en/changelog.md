@@ -8,10 +8,44 @@ next: false
 
 # Changelog
 
-## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
+## JPA v4.0.0 / MP v3.0.0 (JDK 17+)
 
 <div class="cl-meta">
   <span class="cl-badge is-latest">Latest</span>
+  <span class="cl-badge is-sync">JDK 17+ / Vue 3</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer">JPA v4.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer">JPA v4.0.0 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">MP v3.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">MP v3.0.0 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2.2...v4.0.0" target="_blank" rel="noopener noreferrer">JPA Full Diff</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2.2...v3.0.0" target="_blank" rel="noopener noreferrer">MP Full Diff</a>
+</div>
+
+- The backend now requires JDK 17+ and uses Spring Boot 4.1.4, Jakarta, Jackson 3 and OpenAPI 3. The frontend stays on Vue 3.
+- MP uses MyBatis-Plus 3.5.19. JPA defaults to MySQL 8.0+ and supports MariaDB 10.6+ with an explicit dialect.
+- Menu links now use `iFrame` consistently. Session keys no longer include `v2:`. Users must sign in again.
+- No additional SQL is needed from JPA v3.2.2 or MP v2.2.2. [Review the Redis and database settings](/en/pages/010103/) before upgrading.
+
+## JPA v3.2.2 / MP v2.2.2 (JDK 8)
+
+<div class="cl-meta">
+  <span class="cl-badge is-sync">JDK 8 / Vue 3</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.2" target="_blank" rel="noopener noreferrer">JPA v3.2.2 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.2" target="_blank" rel="noopener noreferrer">JPA v3.2.2 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v2.2.2" target="_blank" rel="noopener noreferrer">MP v2.2.2 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.2" target="_blank" rel="noopener noreferrer">MP v2.2.2 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2.1...v3.2.2" target="_blank" rel="noopener noreferrer">JPA Full Diff</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2.1...v2.2.2" target="_blank" rel="noopener noreferrer">MP Full Diff</a>
+</div>
+
+- Login, caching and account locking now use consistent username matching. Concurrent password changes invalidate stale login data and sessions.
+- After switching accounts, users return to the dashboard if they cannot open the previous page. Authorized redirects preserve query parameters and fragments.
+- Fixed permission checks on confirmation popovers, textarea row types, upload alignment and delete URLs for dictionaries and local files.
+- Upgrading from JPA v3.2.1 or MP v2.2.1 requires no additional SQL. Update the backend and rebuild the web client.
+
+## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
+
+<div class="cl-meta">
   <span class="cl-badge is-sync">Synced</span>
   <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 GitHub</a>
   <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 Gitee</a>

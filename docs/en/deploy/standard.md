@@ -4,7 +4,7 @@ title: Standard Deployment
 
 # Standard Deployment
 
-This guide covers deploying the backend JAR, built frontend assets, and Nginx directly on a Linux host (see [Container Deployment](/en/pages/010402/) for Docker). Ensure **JDK 8**, **MySQL / MariaDB** (`utf8mb4`), **Redis**, and **Nginx** are installed and the database is initialized or migrated beforehand. [Database Initialization](/en/pages/010103/#start-the-backend) · [Incremental Database Upgrades](/en/pages/010103/#incremental-upgrades)
+This guide covers deploying the backend JAR, built frontend assets, and Nginx directly on a Linux host (see [Container Deployment](/en/pages/010402/) for Docker). Ensure **JDK 17+** (**JDK 8** for the `jdk8-vue3` branch), **MySQL / MariaDB** (`utf8mb4`), **Redis**, and **Nginx** are installed and the database is initialized or migrated beforehand. [Database Initialization](/en/pages/010103/#start-the-backend) · [Incremental Database Upgrades](/en/pages/010103/#incremental-upgrades)
 
 ## Backend Deployment
 
@@ -62,6 +62,9 @@ DB_PORT=3306
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=<database-password>
+
+# JPA master with MariaDB 10.6+ only (not needed on jdk8-vue3)
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 
 # Redis (default REDIS_DB: 0 for JPA, 1 for MP)
 REDIS_HOST=127.0.0.1

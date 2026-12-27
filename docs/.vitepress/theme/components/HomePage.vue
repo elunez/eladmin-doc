@@ -57,12 +57,12 @@ onBeforeUnmount(() => {
 const copy = computed(() =>
   isEn.value
     ? {
-        versionLink: 'JPA v3.2.1 / MP v2.2.1 / Cloud 1.0 / App v1.0.0',
+        versionLink: 'JPA v4.0.0 / MP v3.0.0 / Cloud 1.0 / App v1.0.0',
         subtitle: 'Spring Boot & Vue 3 Admin',
-        desc: 'A clean, modular full-stack starter built on Spring Boot 2.7.18 (JDK 8) with a Spring Boot 4.1.4 (JDK 17+) preview on develop, Spring Security, Redis, and Vue 3 — available in JPA, MyBatis-Plus, and Spring Cloud microservices editions.',
+        desc: 'A clean, modular full-stack starter built on Spring Boot 4.1.4 (JDK 17+), Spring Security, Redis, and Vue 3 — available in JPA, MyBatis-Plus, and Spring Cloud microservices editions.',
         primaryCta: 'Get Started',
         demoCta: 'Live Demo',
-        meta: ['JDK 8 / 17+', 'Spring Boot 2.7 / 4.1', 'Vue 3.5', 'Apache 2.0'],
+        meta: ['JDK 17+', 'Spring Boot 4.1', 'Vue 3.5', 'Apache 2.0'],
         previews: [
           { label: 'Dashboard', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN dashboard overview' },
           { label: 'Monitor', src: '/images/2026/monitor-server.png', alt: 'Server Monitor dashboard' },
@@ -100,7 +100,7 @@ const copy = computed(() =>
         editions: [
           {
             name: 'Spring Data JPA',
-            ver: 'v3.2.1',
+            ver: 'v4.0.0',
             desc: 'Annotation-driven repositories and clean domain mapping with MapStruct.',
             specs: [
               { k: 'Persistence', v: 'Spring Data JPA + MapStruct' },
@@ -110,12 +110,12 @@ const copy = computed(() =>
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
             ctaLabel: 'Release notes',
-            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1',
+            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v4.0.0',
             ctaExternal: true
           },
           {
             name: 'MyBatis-Plus',
-            ver: 'v2.2.1',
+            ver: 'v3.0.0',
             desc: 'Identical admin features backed by MyBatis-Plus and transparent Mapper XML.',
             specs: [
               { k: 'Persistence', v: 'MyBatis-Plus + Mapper XML' },
@@ -125,7 +125,7 @@ const copy = computed(() =>
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
             ctaLabel: 'Release notes',
-            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1',
+            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0',
             ctaExternal: true
           },
           {
@@ -162,25 +162,25 @@ const copy = computed(() =>
         branchNote: {
           before: 'The ',
           main: 'master',
-          middleDevelop: ' branch targets JDK 8 + Spring Boot 2.7 + Vue 3; the ',
-          develop: 'develop',
-          developDesc: ' branch previews JDK 17+ + Spring Boot 4.1 (',
-          jpaDevelopLabel: 'JPA 4.0-beta',
-          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/develop',
-          mpDevelopLabel: 'MP 3.0-beta',
-          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/develop',
-          middleLegacy: '); legacy Vue 2 code is archived on ',
+          middleDevelop: ' branch targets JDK 17+, Spring Boot 4.1 and Vue 3. The ',
+          develop: 'jdk8-vue3',
+          developDesc: ' branch supports JDK 8 and Vue 3 (',
+          jpaDevelopLabel: 'JPA',
+          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/jdk8-vue3',
+          mpDevelopLabel: 'MP',
+          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/jdk8-vue3',
+          middleLegacy: '). Legacy Vue 2 code is archived on ',
           legacy: 'jdk8-vue2',
           after: '.'
         }
       }
     : {
-        versionLink: 'JPA v3.2.1 / MP v2.2.1 / Cloud 1.0 / App v1.0.0',
+        versionLink: 'JPA v4.0.0 / MP v3.0.0 / Cloud 1.0 / App v1.0.0',
         subtitle: '开箱即用的 Spring Boot 后台框架',
-        desc: '正式版基于 Spring Boot 2.7.18（JDK 8），并在 develop 分支提供 Spring Boot 4.1.4（JDK 17+）公测版，配套 Spring Security、Redis 与 Vue 3，提供 JPA、MyBatis-Plus 与微服务（Spring Cloud）版本。',
+        desc: '正式版基于 Spring Boot 4.1.4（JDK 17+），配套 Spring Security、Redis 与 Vue 3，提供 JPA、MyBatis-Plus 与微服务（Spring Cloud）版本。',
         primaryCta: '快速开始',
         demoCta: '在线体验',
-        meta: ['JDK 8 / 17+', 'Spring Boot 2.7 / 4.1', 'Vue 3.5', 'Apache 2.0'],
+        meta: ['JDK 17+', 'Spring Boot 4.1', 'Vue 3.5', 'Apache 2.0'],
         previews: [
           { label: '数据工作台', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN 数据工作台界面' },
           { label: '服务监控', src: '/images/2026/monitor-server.png', alt: 'ELADMIN 服务监控界面' },
@@ -218,7 +218,7 @@ const copy = computed(() =>
         editions: [
           {
             name: 'Spring Data JPA 版',
-            ver: 'v3.2.1',
+            ver: 'v4.0.0',
             desc: '官方原版，侧重注解驱动的仓储接口与简洁的领域对象映射。',
             specs: [
               { k: '数据访问', v: 'Spring Data JPA + MapStruct' },
@@ -228,12 +228,12 @@ const copy = computed(() =>
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
             ctaLabel: '发行说明',
-            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1',
+            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v4.0.0',
             ctaExternal: true
           },
           {
             name: 'MyBatis-Plus 版',
-            ver: 'v2.2.1',
+            ver: 'v3.0.0',
             desc: '保留完全一致的管理端功能，SQL 与 Mapper XML 直观可控。',
             specs: [
               { k: '数据访问', v: 'MyBatis-Plus + Mapper XML' },
@@ -243,7 +243,7 @@ const copy = computed(() =>
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
             ctaLabel: '发行说明',
-            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1',
+            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0',
             ctaExternal: true
           },
           {
@@ -280,14 +280,14 @@ const copy = computed(() =>
         branchNote: {
           before: '默认 ',
           main: 'master',
-          middleDevelop: ' 分支为 JDK 8 + Spring Boot 2.7 + Vue 3；',
-          develop: 'develop',
-          developDesc: ' 分支提供 JDK 17+ + Spring Boot 4.1 公测版（',
-          jpaDevelopLabel: 'JPA 4.0-beta',
-          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/develop',
-          mpDevelopLabel: 'MP 3.0-beta',
-          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/develop',
-          middleLegacy: '）；旧版 Vue 2 已冻结归档至各仓库 ',
+          middleDevelop: ' 分支使用 JDK 17+、Spring Boot 4.1 和 Vue 3。',
+          develop: 'jdk8-vue3',
+          developDesc: ' 分支维护 JDK 8 和 Vue 3 版本（',
+          jpaDevelopLabel: 'JPA',
+          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/jdk8-vue3',
+          mpDevelopLabel: 'MP',
+          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/jdk8-vue3',
+          middleLegacy: '）。旧版 Vue 2 归档至 ',
           legacy: 'jdk8-vue2',
           after: ' 分支。'
         }

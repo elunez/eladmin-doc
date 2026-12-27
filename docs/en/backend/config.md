@@ -45,7 +45,8 @@ java -jar eladmin-server.jar --spring.profiles.active=prod,quartz
 | `server.port` | `8000` | Backend HTTP listening port |
 | `server.http2.enabled` | `true` | Enables HTTP/2 support |
 | `server.compression.enabled` | `true` | Enables GZIP compression for text and JSON responses |
-| `spring.redis.*` | `127.0.0.1:6379 / DB 0` | Supports injection via `REDIS_HOST`, `REDIS_PORT`, `REDIS_PWD`, and `REDIS_DB`; shared by both `RedisTemplate` and `RedissonClient` |
+| `spring.data.redis.*` | `127.0.0.1:6379 / JPA DB 0 / MP DB 1` | Supports injection via `REDIS_HOST`, `REDIS_PORT`, `REDIS_PWD`, and `REDIS_DB`; shared by both `RedisTemplate` and `RedissonClient` (`spring.redis.*` on `jdk8-vue3`) |
+| `spring.jpa.database-platform` | `org.hibernate.dialect.MySQLDialect` | JPA `master` only (not needed on `jdk8-vue3`). For MariaDB 10.6+, set `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect` |
 | `redisson.enabled` | `true` | Toggle for the standalone Redisson distributed-lock client (enabled by default; set to `false` to disable auto-configuration and save connection pool resources) |
 | `task.pool.*` | `core=10, max=30, queue=50` | Parameters for the custom default async thread pool (`AsyncExecutor`) |
 | `code.expiration` | `300` | Email verification code TTL (seconds) |
@@ -101,7 +102,7 @@ jwt:
 generator:
   enabled: false
 
-# Knife4j / Swagger docs switch: recommended to keep false in production
+# OpenAPI 3 / Knife4j docs switch (controls both springdoc and knife4j): recommended to keep false in production
 swagger:
   enabled: false
 
@@ -123,7 +124,7 @@ For S3-compatible object storage (`amz.s3.*`) and email settings, see [Storage &
 - **CORS filter (`CorsFilter`)**: Allows cross-origin preflight requests and credentials by default; restrict `addAllowedOriginPattern` to explicit frontend origins in production as needed.
 - **Static resource mapping**: Maps `/avatar/**` and `/file/**` to the local `file.*.avatar` and `file.*.path` directories.
 - **Sort parameter interceptor**: Globally registers `SortParameterInterceptor` to validate pagination sort fields together with `@AllowedSortFields`.
-- **Fastjson2 message converter**: Configures the date format `yyyy-MM-dd HH:mm:ss` and enables `ReferenceDetection` to prevent serialization errors on circular references.
+- **Jackson 3 customization (`JsonMapperBuilderCustomizer`)**: Delegates to `JsonUtils::applyDefaults` to configure unified date/time formatting (`yyyy-MM-dd HH:mm:ss`) and default serialization rules (the JDK 8 maintenance branch `jdk8-vue3` uses a Fastjson2 message converter).
 
 ## Dynamic System Configuration (`sys_config` / `ConfigApi`)
 

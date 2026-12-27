@@ -20,7 +20,7 @@ ELADMIN 通过 **Spring AOP + 事件驱动** 实现了跨模块无侵入的用�
 
 ```java
 @Log("新增用户")
-@ApiOperation("新增用户")
+@Operation(summary = "新增用户")
 @PostMapping
 @PreAuthorize("@el.check('user:add')")
 public ResponseEntity<Object> createUser(@Validated @RequestBody User resources) {

@@ -48,7 +48,7 @@ Use `BaseEntity.Update` to distinguish create and update validation (for instanc
 
 ```java
 @Log("Create job")
-@ApiOperation("Create job")
+@Operation(summary = "Create job")
 @PostMapping
 @PreAuthorize("@el.check('job:add')")
 public ResponseEntity<Object> createJob(@Validated @RequestBody Job resources) {
@@ -60,7 +60,7 @@ public ResponseEntity<Object> createJob(@Validated @RequestBody Job resources) {
 }
 
 @Log("Update job")
-@ApiOperation("Update job")
+@Operation(summary = "Update job")
 @PutMapping
 @PreAuthorize("@el.check('job:edit')")
 public ResponseEntity<Object> updateJob(@Validated(Job.Update.class) @RequestBody Job resources) {
@@ -147,7 +147,7 @@ public class JobExportVo {
 }
 
 // 2. Controller
-@ApiOperation("Export job data")
+@Operation(summary = "Export job data")
 @GetMapping(value = "/download")
 @PreAuthorize("@el.check('job:list')")
 public void exportJob(HttpServletResponse response, JobQueryCriteria criteria) throws IOException {

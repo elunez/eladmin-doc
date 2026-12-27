@@ -6,9 +6,9 @@ title: 快速开始
 
 按数据访问框架选择 JPA 或 MyBatis-Plus。两版的源码包均包含前端、后端和数据库初始化脚本。 [更新日志](/pages/060101/)
 
-- JPA v3.2.1：[GitHub 正式版](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
-- MyBatis-Plus v2.2.1：[GitHub 正式版](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
-- JDK 17+ / Spring Boot 4 公测版（`develop`）：JPA `4.0-beta`（[GitHub](https://github.com/elunez/eladmin/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin/tree/develop)）· MP `3.0-beta`（[GitHub](https://github.com/elunez/eladmin-mp/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin-mp/tree/develop)）
+- JPA v4.0.0：[GitHub 正式版](https://github.com/elunez/eladmin/releases/tag/v4.0.0) · [Gitee 正式版](https://gitee.com/elunez/eladmin/releases/tag/v4.0.0)
+- MyBatis-Plus v3.0.0：[GitHub 正式版](https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0) · [Gitee 正式版](https://gitee.com/elunez/eladmin-mp/releases/tag/v3.0.0)
+- JDK 8 / Vue 3 · [JPA v3.2.2](https://github.com/elunez/eladmin/releases/tag/v3.2.2) · [MP v2.2.2](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.2)
 - 微服务版（`eladmin-cloud`，1.0.0 预览版）：[GitHub](https://github.com/elunez/eladmin-cloud) · [Gitee](https://gitee.com/elunez/eladmin-cloud) · [微服务文档](/pages/070101/)
 - 移动端 v1.0.0：[GitHub 正式版](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee 正式版](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [移动端文档](/pages/050101/)
 
@@ -16,35 +16,57 @@ title: 快速开始
 
 | 工具 | 用途 |
 | --- | --- |
-| JDK 8（`master` 正式版）或 JDK 17+（`develop` 公测版，推荐 JDK 21 LTS）和 Maven | 导入后端 Maven 项目并运行 Spring Boot |
+| JDK 17+（推荐 21 LTS；`jdk8-vue3` 分支用 JDK 8）和 Maven | 编译和运行后端 |
 | MySQL 和 Redis | 初始化业务数据库和运行缓存服务 |
 | Node.js 20+（推荐 22 LTS）和 npm 10+ | 安装前端依赖并启动 Vue 开发服务 |
 
-Node.js 建议使用 22 LTS。 [JPA 前端说明](https://github.com/elunez/eladmin/tree/v3.2.1/eladmin-web) · [MP 前端说明](https://github.com/elunez/eladmin-mp/tree/v2.2.1/eladmin-web)
+Node.js 建议使用 22 LTS。 [JPA 前端说明](https://github.com/elunez/eladmin/tree/v4.0.0/eladmin-web) · [MP 前端说明](https://github.com/elunez/eladmin-mp/tree/v3.0.0/eladmin-web)
 
 ## 开发准备
 
 从对应正式版页面下载源码 ZIP 或 tar.gz 并解压，也可以用 Git 克隆该标签。后续命令均从所选源码目录的根目录开始。
 
-```bash
-# JPA 版（默认 master 分支为 JDK 8 + Vue 3）
-git clone https://github.com/elunez/eladmin.git
+::: code-group
 
-# MyBatis-Plus 版（默认 master 分支为 JDK 8 + Vue 3）
-git clone https://github.com/elunez/eladmin-mp.git
+```bash [JDK 17+ (master)]
+# JPA (v4.0.0)
+git clone --branch v4.0.0 https://github.com/elunez/eladmin.git
 
-# 如需试用 JDK 17+ / Spring Boot 4.1.4 公测版，检出 develop 分支
-git clone --branch develop https://github.com/elunez/eladmin.git
-git clone --branch develop https://github.com/elunez/eladmin-mp.git
+# MyBatis-Plus (v3.0.0)
+git clone --branch v3.0.0 https://github.com/elunez/eladmin-mp.git
 ```
 
-::: tip 试用 `develop`（JDK 17+ / Spring Boot 4）注意点
-- 数据库结构与 `v3.2.1` / `v2.2.1` 保持一致，无需额外执行 SQL 升级脚本。
-- Redis 配置键与启动覆盖参数已迁至 `spring.data.redis.*`（如 `--spring.data.redis.database=5`）；接口文档已切换至 OpenAPI 3 / Knife4j Boot 4（访问 `/doc.html`）。
-- 若沿用旧版 Redis 数据，后端会自动清理无法按 Jackson 3 反序列化的历史缓存键并回源重建。
+```bash [JDK 8 (jdk8-vue3)]
+# JPA (v3.2.2；如需维护分支最新提交可改用 --branch jdk8-vue3)
+git clone --branch v3.2.2 https://github.com/elunez/eladmin.git
+
+# MyBatis-Plus (v2.2.2；如需维护分支最新提交可改用 --branch jdk8-vue3)
+git clone --branch v2.2.2 https://github.com/elunez/eladmin-mp.git
+```
+
 :::
 
-> 如需旧版 JDK 8 + Vue 2，可在克隆时通过 `--branch jdk8-vue2` 检出已冻结归档的 `jdk8-vue2` 分支（停止新功能迭代，仅保留历史查阅与必要安全修复）；如需指定发行版标签，可使用 `--branch v3.2.1` / `--branch v2.2.1`。
+::: tip 从 JPA v3.2.2 或 MP v2.2.2 升级
+- 构建机和服务器均需 JDK 17+。自定义模块请核对 Jakarta 包名、Jackson 3 配置和 OpenAPI 3 注解。开发环境通过 `/doc.html` 访问 Knife4j。
+- JPA 默认使用 MySQL 8.0+ 方言。使用 MariaDB 10.6+ 时，核对 JDBC 地址并在启动前设置 `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect`。
+- 将配置文件和启动参数中的 `spring.redis.*` 改为 `spring.data.redis.*`。JPA 默认使用 Redis 0 号库，MP 使用 1 号库。
+- 统一切换所有后端实例，避免新旧版本共用同一 Redis 库。用户需重新登录，旧会话会自然过期。
+:::
+
+> 旧版 Vue 2 项目可检出归档分支 `--branch jdk8-vue2`（仅保留历史查阅与必要安全修复）。
+
+### `master`（JDK 17+）与 `jdk8-vue3`（JDK 8）主要差异 {#jdk-edition-diff}
+
+两版的前端（Vue 3）、数据库表结构、权限模型与业务功能完全一致。本站点教程默认以 `master` 为准，使用 `jdk8-vue3` 维护分支时只需对照下表差异：
+
+| 对比项 | `master`（JPA v4.0+ / MP v3.0+） | `jdk8-vue3`（JPA v3.2.x / MP v2.2.x） |
+| --- | --- | --- |
+| 运行环境与镜像 | JDK 17+（推荐 21 LTS） / `eclipse-temurin:21-jre-noble` | JDK 8 / `eclipse-temurin:8-jre-noble` |
+| 基础框架与安全写法 | Spring Boot 4.1+、`jakarta.*`、Spring Security 7 Lambda DSL | Spring Boot 2.7、`javax.*`、`authorizeRequests().antMatchers()` |
+| Redis 配置前缀 | `spring.data.redis.*` | `spring.redis.*` |
+| JSON 与缓存序列化 | Jackson 3（`BasicPolymorphicTypeValidator`、`JsonMapperBuilderCustomizer`） | Fastjson2（`WHITELIST_STR`、Fastjson2 消息转换器） |
+| 接口文档注解 | OpenAPI 3 / Knife4j 5（`@Tag`、`@Operation`、`@Schema`） | Swagger 2 / Knife4j（`@Api`、`@ApiOperation`、`@ApiModelProperty`） |
+| JPA + MariaDB 方言 | MariaDB 10.6+ 需设置 `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect` | 无需额外配置 |
 
 在 IntelliJ IDEA 中打开 `eladmin/pom.xml`。使用 Eclipse 时，从 **File → Import → Maven → Existing Maven Projects** 导入 `eladmin/`。如果 IDE 无法识别 Lombok 或未生成 JPA 版的 MapStruct 实现，请检查注解处理设置。 [Lombok 指南](https://www.ydyno.com/archives/1147.html) · [MapStruct IDE 配置](https://mapstruct.org/documentation/ide-support/)
 
@@ -74,6 +96,10 @@ npm run dev
 - 前端页面可打开但 API 请求失败时，检查后端是否启动，并核对 `eladmin-web/.env.development` 的 `VUE_APP_BASE_API` 与后端地址和端口是否一致。
 
 ### 存量库增量升级
+
+从 JPA v3.2.2 升级到 v4.0.0，或从 MP v2.2.2 升级到 v3.0.0，均无需新增 SQL。请勿向存量库导入 `sql/eladmin.sql`。
+
+从 JPA v3.2.1 升级到 v3.2.2，或从 MP v2.2.1 升级到 v2.2.2，均无需新增 SQL 脚本。更新后端并重新构建前端即可。
 
 从 JPA v3.2 / MP v2.2（或 JPA v3.1 / MP v2.1）升级至 JPA v3.2.1 / MP v2.2.1 时，执行 `20261219_升级登录验证码默认类型.sql` 并清理 Redis 中的 `config::*` 缓存。SQL 和缓存清理仅是数据侧步骤；还需替换并重启新版后端，重新构建并发布 `eladmin-web`（从 v3.2 / v2.2 升级无新增前端依赖；从 v3.1 / v2.1 升级需先使用 Node.js 20+ 重新安装依赖）。
 

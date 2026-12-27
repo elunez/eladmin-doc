@@ -31,11 +31,15 @@ public interface CacheKey {
 
 缓存配置位于 `eladmin-common` 模块的 `vip.eladmin.common.config.RedisConfiguration`：
 
-- 序列化器采用 **Fastjson2**，默认全局缓存 TTL 统一管理并禁用空值异常；
-- 为防止反序列化安全风险，Fastjson2 开启了 AutoType 白名单 `WHITELIST_STR`（默认放行 `vip.eladmin.` 等前缀）。
+- 序列化器采用 **Jackson 3（`GenericJacksonJsonRedisSerializer`）**，默认全局缓存 TTL 为 2 小时，并通过 `JsonUtils::applyDefaults` 统一序列化行为；
+- 为防止反序列化安全风险，`createJsonRedisSerializer()` 通过 `BasicPolymorphicTypeValidator` 开启了多态类型白名单（默认放行 `vip.eladmin.` 及标准集合/时间/安全权限等包前缀）。
 
 ::: warning 修改基础包名必看
-如果二次开发修改了项目的基础包名（不再以 `vip.eladmin.` 开头），必须同步把新包名前缀加入 `RedisConfiguration` 的 `WHITELIST_STR` 中，否则读取缓存或登录时会触发反序列化异常。详见 [修改包名后出现登录失败或反序列化异常](/pages/020101/#修改包名后出现登录失败或反序列化异常)。
+如果二次开发修改了项目的基础包名（不再以 `vip.eladmin.` 开头），必须同步在 `RedisConfiguration.createJsonRedisSerializer()` 的 `BasicPolymorphicTypeValidator` 中追加新包名前缀，否则读取缓存或登录时会触发反序列化异常。详见 [修改包名后出现登录失败或反序列化异常](/pages/020101/#修改包名后出现登录失败或反序列化异常)。
+:::
+
+::: details JDK 8（jdk8-vue3）序列化与白名单说明
+`jdk8-vue3` 分支仍采用 **Fastjson2** 序列化并开启 AutoType 白名单 `WHITELIST_STR`；修改基础包名时，将新包名前缀加入 `RedisConfiguration` 的 `WHITELIST_STR` 即可。
 :::
 
 ## 方式一：Spring Cache 注解用法

@@ -18,7 +18,7 @@ Follow these conventions when creating tables so generated code needs minimal ma
 
 1. **Clear primary key**: Use an auto-increment integer (`BIGINT`) or string primary key with an explicit `PRIMARY KEY` constraint.
 2. **Explicit constraints**: Set `NOT NULL` where appropriate; the generator automatically derives required-field validation rules for both frontend forms and backend entities.
-3. **Table and column comments**: Frontend table headers, form labels, and backend `@ApiModelProperty` descriptions are read directly from SQL comments.
+3. **Table and column comments**: Frontend table headers, form labels, and backend `@Schema` descriptions are read directly from SQL comments.
 4. **Standard audit columns**: Keep `create_by`, `update_by`, `create_time`, and `update_time` to align with `BaseEntity`.
 
 Open **System Tools → Code Generator** to see all tables in the current database. The list displays each table's **Configuration Status** (`Configured`, `Configured (Overwrite)`, or `Default`). For new tables, you can click **Preview** or **Download** right away using defaults, or click **Configure** to customize query filters, dictionary bindings, and column visibility. When `generator.enabled` is disabled, the **Generate** button is automatically disabled with a prompt to use preview or download instead.

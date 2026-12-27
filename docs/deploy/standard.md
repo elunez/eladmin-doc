@@ -4,7 +4,7 @@ title: 常规部署
 
 # 常规部署
 
-本文介绍在 Linux 服务器上直接部署后端 JAR、前端静态产物与 Nginx 的标准生产流程（容器化方案见 [容器部署](/pages/010402/)）。部署前请确保服务器已安装 **JDK 8**、**MySQL / MariaDB**（`utf8mb4` 编码）、**Redis** 与 **Nginx**，并已完成数据库初始化或增量升级。 [数据库初始化](/pages/010103/#启动后端) · [存量库增量升级](/pages/010103/#存量库增量升级)
+本文介绍在 Linux 服务器上直接部署后端 JAR、前端静态产物与 Nginx 的标准生产流程（容器化方案见 [容器部署](/pages/010402/)）。部署前请确保服务器已安装 **JDK 17+**（`jdk8-vue3` 维护分支使用 **JDK 8**）、**MySQL / MariaDB**（`utf8mb4` 编码）、**Redis** 与 **Nginx**，并已完成数据库初始化或增量升级。 [数据库初始化](/pages/010103/#启动后端) · [存量库增量升级](/pages/010103/#存量库增量升级)
 
 ## 后端部署
 
@@ -62,6 +62,9 @@ DB_PORT=3306
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=替换为数据库密码
+
+# 仅 JPA master 版使用 MariaDB 10.6+ 时取消下一行注释（jdk8-vue3 无需设置）
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 
 # Redis 配置（JPA 默认 REDIS_DB=0，MP 默认 REDIS_DB=1）
 REDIS_HOST=127.0.0.1

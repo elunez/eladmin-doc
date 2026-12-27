@@ -44,7 +44,8 @@ java -jar eladmin-server.jar --spring.profiles.active=prod,quartz
 | `server.port` | `8000` | 后端监听端口 |
 | `server.http2.enabled` | `true` | 开启 HTTP/2 |
 | `server.compression.enabled` | `true` | 开启文本/JSON 响应 GZIP 压缩 |
-| `spring.redis.*` | `127.0.0.1:6379 / DB 0` | 支持通过环境变量 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PWD`、`REDIS_DB` 注入，同时复用于 `RedisTemplate` 与 `RedissonClient` |
+| `spring.data.redis.*` | `127.0.0.1:6379 / JPA DB 0 / MP DB 1` | 支持通过环境变量 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PWD`、`REDIS_DB` 注入，同时复用于 `RedisTemplate` 与 `RedissonClient`（`jdk8-vue3` 分支为 `spring.redis.*`） |
+| `spring.jpa.database-platform` | `org.hibernate.dialect.MySQLDialect` | 仅 JPA `master` 版（`jdk8-vue3` 无需设置）。使用 MariaDB 10.6+ 时设置 `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect` |
 | `redisson.enabled` | `true` | Redisson 分布式锁独立客户端开关（默认开启，设为 `false` 可关闭装配以节省连接池资源） |
 | `task.pool.*` | `core=10, max=30, queue=50` | 自定义默认异步线程池（`AsyncExecutor`）参数 |
 | `code.expiration` | `300` | 邮箱验证码有效期（秒） |
@@ -100,7 +101,7 @@ jwt:
 generator:
   enabled: false
 
-# Knife4j / Swagger 文档开关：生产环境建议保持 false
+# OpenAPI 3 / Knife4j 文档开关（统一联动 springdoc 与 knife4j）：生产环境建议保持 false
 swagger:
   enabled: false
 
@@ -122,7 +123,7 @@ file:
 - **跨域过滤（`CorsFilter`）**：默认放行跨域预检与携带凭据，生产可按需收紧 `addAllowedOriginPattern` 为固定前端域名；
 - **静态资源映射**：将 `/avatar/**` 与 `/file/**` 映射到本地 `file.*.avatar` / `file.*.path` 目录；
 - **排序参数拦截器**：全局注册 `SortParameterInterceptor`，配合 `@AllowedSortFields` 校验分页排序字段；
-- **Fastjson2 消息转换器**：统一设置日期格式 `yyyy-MM-dd HH:mm:ss` 并开启 `ReferenceDetection` 引用检测，防止循环引用序列化报错。
+- **Jackson 3 序列化定制（`JsonMapperBuilderCustomizer`）**：委托 `JsonUtils::applyDefaults` 统一配置日期时间格式（`yyyy-MM-dd HH:mm:ss`）与默认序列化规则（JDK 8 维护分支 `jdk8-vue3` 使用 Fastjson2 消息转换器）。
 
 ## 动态系统参数配置（`sys_config` / `ConfigApi`）
 

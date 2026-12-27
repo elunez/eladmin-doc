@@ -93,9 +93,31 @@ npm run build:prod
 
 ### Create the Backend Dockerfile
 
-Create `/home/eladmin/app/Dockerfile` based on Java 8 JRE with timezone data and base fonts required by graphical CAPTCHAs: [Eclipse Temurin Official Image](https://hub.docker.com/_/eclipse-temurin)
+Create `/home/eladmin/app/Dockerfile` with timezone data and base fonts required by graphical CAPTCHAs, selecting the base image for your branch: [Eclipse Temurin Official Image](https://hub.docker.com/_/eclipse-temurin)
 
-```dockerfile
+::: code-group
+
+```dockerfile [JDK 17+ (master)]
+FROM eclipse-temurin:21-jre-noble
+
+# Install timezone data and base fonts required by EasyCaptcha (add fonts-wqy-zenhei for Chinese CAPTCHAs)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata fontconfig fonts-dejavu-core \
+    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Xms256m -Xmx512m -Duser.timezone=Asia/Shanghai -Djava.security.egd=file:/dev/./urandom"
+
+WORKDIR /app
+COPY eladmin-server.jar /app/app.jar
+
+EXPOSE 8000
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
+```
+
+```dockerfile [JDK 8 (jdk8-vue3)]
 FROM eclipse-temurin:8-jre-noble
 
 # Install timezone data and base fonts required by EasyCaptcha (add fonts-wqy-zenhei for Chinese CAPTCHAs)
@@ -114,6 +136,8 @@ COPY eladmin-server.jar /app/app.jar
 EXPOSE 8000
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
 ```
+
+:::
 
 ### Configure Environment Variables & Secrets
 
@@ -135,6 +159,8 @@ MARIADB_ROOT_PASSWORD=<strong-root-password>
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=<strong-db-password>
+# JPA with MariaDB 10.6+ (including mariadb:11.4 below) only; not needed for MP
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 
 # Redis (default REDIS_DB: 0 for JPA, 1 for MP)
 REDIS_DB=0
@@ -313,6 +339,8 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PWD: ${DB_PWD}
+      # Uncomment for JPA with MariaDB 10.6+ after enabling it in .env
+      # SPRING_JPA_DATABASE_PLATFORM: ${SPRING_JPA_DATABASE_PLATFORM}
       REDIS_HOST: redis
       REDIS_PORT: 6379
       REDIS_DB: ${REDIS_DB:-0}
@@ -442,6 +470,8 @@ DB_PORT=3306
 DB_NAME=eladmin
 DB_USER=eladmin
 DB_PWD=<strong-db-password>
+# JPA with MariaDB 10.6+ only
+# SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect
 REDIS_HOST=redis
 REDIS_PORT=6379
 REDIS_DB=0

@@ -6,9 +6,9 @@ title: Quick Start
 
 Choose JPA or MyBatis-Plus based on your preferred persistence layer. Release archives include backend, frontend, and SQL initialization scripts. [Changelog](/en/pages/060101/)
 
-- JPA v3.2.1: [GitHub Release](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
-- MyBatis-Plus v2.2.1: [GitHub Release](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
-- JDK 17+ / Spring Boot 4 Preview (`develop`): JPA `4.0-beta` ([GitHub](https://github.com/elunez/eladmin/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin/tree/develop)) · MP `3.0-beta` ([GitHub](https://github.com/elunez/eladmin-mp/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin-mp/tree/develop))
+- JPA v4.0.0: [GitHub Release](https://github.com/elunez/eladmin/releases/tag/v4.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin/releases/tag/v4.0.0)
+- MyBatis-Plus v3.0.0: [GitHub Release](https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin-mp/releases/tag/v3.0.0)
+- JDK 8 / Vue 3 · [JPA v3.2.2](https://github.com/elunez/eladmin/releases/tag/v3.2.2) · [MP v2.2.2](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.2)
 - Microservices (`eladmin-cloud`, 1.0.0 Preview): [GitHub](https://github.com/elunez/eladmin-cloud) · [Gitee](https://gitee.com/elunez/eladmin-cloud) · [Cloud Docs](/en/pages/070101/)
 - Mobile v1.0.0: [GitHub Release](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Mobile Docs](/en/pages/050101/)
 
@@ -16,35 +16,57 @@ Choose JPA or MyBatis-Plus based on your preferred persistence layer. Release ar
 
 | Tool | Purpose |
 | --- | --- |
-| JDK 8 (`master` stable) or JDK 17+ (`develop` preview, 21 LTS recommended) & Maven | Import the backend Maven project and run Spring Boot |
+| JDK 17+ (21 LTS recommended; JDK 8 for `jdk8-vue3`) and Maven | Build and run the backend |
 | MySQL & Redis | Initialize the database and run the cache/session store |
 | Node.js 20+ (22 LTS recommended) & npm 10+ | Install frontend dependencies and start the Vite dev server |
 
-Node.js 22 LTS is recommended. [JPA Frontend README](https://github.com/elunez/eladmin/tree/v3.2.1/eladmin-web) · [MP Frontend README](https://github.com/elunez/eladmin-mp/tree/v2.2.1/eladmin-web)
+Node.js 22 LTS is recommended. [JPA Frontend README](https://github.com/elunez/eladmin/tree/v4.0.0/eladmin-web) · [MP Frontend README](https://github.com/elunez/eladmin-mp/tree/v3.0.0/eladmin-web)
 
 ## Setup
 
 Download and extract the ZIP or tar.gz archive from the release page, or clone the repository with Git. Run all subsequent commands from the repository root.
 
-```bash
-# JPA edition (default master branch is JDK 8 + Vue 3)
-git clone https://github.com/elunez/eladmin.git
+::: code-group
 
-# MyBatis-Plus edition (default master branch is JDK 8 + Vue 3)
-git clone https://github.com/elunez/eladmin-mp.git
+```bash [JDK 17+ (master)]
+# JPA (v4.0.0)
+git clone --branch v4.0.0 https://github.com/elunez/eladmin.git
 
-# To try the JDK 17+ / Spring Boot 4.1.4 preview, check out the develop branch
-git clone --branch develop https://github.com/elunez/eladmin.git
-git clone --branch develop https://github.com/elunez/eladmin-mp.git
+# MyBatis-Plus (v3.0.0)
+git clone --branch v3.0.0 https://github.com/elunez/eladmin-mp.git
 ```
 
-::: tip Notes for Trying `develop` (JDK 17+ / Spring Boot 4)
-- Database schema is identical to `v3.2.1` / `v2.2.1`; no extra SQL upgrade scripts are required.
-- Redis configuration keys and CLI overrides moved to `spring.data.redis.*` (for example, `--spring.data.redis.database=5`), and API docs migrated to OpenAPI 3 / Knife4j Boot 4 (`/doc.html`).
-- If reusing an existing Redis database, legacy cached entries incompatible with Jackson 3 are automatically evicted and rebuilt on read.
+```bash [JDK 8 (jdk8-vue3)]
+# JPA (v3.2.2; use --branch jdk8-vue3 for the latest maintenance commits)
+git clone --branch v3.2.2 https://github.com/elunez/eladmin.git
+
+# MyBatis-Plus (v2.2.2; use --branch jdk8-vue3 for the latest maintenance commits)
+git clone --branch v2.2.2 https://github.com/elunez/eladmin-mp.git
+```
+
 :::
 
-> If you need the legacy JDK 8 + Vue 2 edition, pass `--branch jdk8-vue2` to check out the frozen archive branch (no new features; essential security fixes only). To clone a specific release tag, use `--branch v3.2.1` or `--branch v2.2.1`.
+::: tip Upgrading from JPA v3.2.2 or MP v2.2.2
+- Use JDK 17+ on build and application servers. Update custom modules for Jakarta, Jackson 3 and OpenAPI 3. In development, open Knife4j at `/doc.html`.
+- JPA defaults to MySQL 8.0+. For MariaDB 10.6+, check the JDBC URL and set `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect` before startup.
+- Change `spring.redis.*` to `spring.data.redis.*` in configuration files and command-line options. JPA uses Redis DB 0 by default and MP uses DB 1.
+- Switch all backend instances together to avoid sharing Redis between versions. Users must sign in again. Old sessions expire automatically.
+:::
+
+> For legacy Vue 2 projects, use the archived `--branch jdk8-vue2` branch (reference and essential security fixes only).
+
+### Key Differences: `master` (JDK 17+) vs `jdk8-vue3` (JDK 8) {#jdk-edition-diff}
+
+Both branches share the same Vue 3 frontend, database schema, RBAC permission model, and business features. This documentation targets `master` by default; when using the `jdk8-vue3` maintenance branch, keep the following backend differences in mind:
+
+| Area | `master` (JPA v4.0+ / MP v3.0+) | `jdk8-vue3` (JPA v3.2.x / MP v2.2.x) |
+| --- | --- | --- |
+| Runtime & Docker image | JDK 17+ (21 LTS recommended) / `eclipse-temurin:21-jre-noble` | JDK 8 / `eclipse-temurin:8-jre-noble` |
+| Framework & Security DSL | Spring Boot 4.1+, `jakarta.*`, Spring Security 7 Lambda DSL | Spring Boot 2.7, `javax.*`, `authorizeRequests().antMatchers()` |
+| Redis property prefix | `spring.data.redis.*` | `spring.redis.*` |
+| JSON & cache serialization | Jackson 3 (`BasicPolymorphicTypeValidator`, `JsonMapperBuilderCustomizer`) | Fastjson2 (`WHITELIST_STR`, Fastjson2 message converter) |
+| API doc annotations | OpenAPI 3 / Knife4j 5 (`@Tag`, `@Operation`, `@Schema`) | Swagger 2 / Knife4j (`@Api`, `@ApiOperation`, `@ApiModelProperty`) |
+| JPA + MariaDB dialect | MariaDB 10.6+ requires `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MariaDBDialect` | Not required |
 
 Open `eladmin/pom.xml` in IntelliJ IDEA (or import via **File → Import → Maven → Existing Maven Projects** in Eclipse). If your IDE does not recognize Lombok or fails to generate MapStruct implementations (JPA), enable Annotation Processing. [Lombok Guide](https://www.ydyno.com/archives/1147.html) · [MapStruct IDE Support](https://mapstruct.org/documentation/ide-support/)
 
@@ -74,6 +96,10 @@ The frontend runs on port `8013` by default. Once both services are up, visit [h
 - If the page loads but API requests fail, ensure the backend is running and verify `VUE_APP_BASE_API` in `eladmin-web/.env.development` matches the backend host and port.
 
 ### Incremental Database Upgrades {#incremental-upgrades}
+
+Upgrading from JPA v3.2.2 to v4.0.0 or MP v2.2.2 to v3.0.0 requires no additional SQL. Do not import `sql/eladmin.sql` into an existing database.
+
+Upgrading from JPA v3.2.1 to v3.2.2 or MP v2.2.1 to v2.2.2 requires no new SQL scripts. Update the backend and rebuild the web client.
 
 When upgrading from JPA v3.2 / MP v2.2 (or JPA v3.1 / MP v2.1) to JPA v3.2.1 / MP v2.2.1, run `20261219_升级登录验证码默认类型.sql` and clear Redis `config::*` caches. SQL scripts and cache cleanup only cover the data layer; you still need to replace and restart the new backend and rebuild and deploy `eladmin-web` (no new frontend dependencies when upgrading from v3.2 / v2.2; if upgrading from v3.1 / v2.1, reinstall frontend dependencies with Node.js 20+ first).
 

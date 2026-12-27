@@ -45,7 +45,11 @@ eladmin-system/target/generated-sources/annotations/vip/eladmin/system/convert/
 
 ### Login failure or deserialization error after renaming base package
 
-If you change the base package away from `vip.eladmin.`, add the new package prefix to the Fastjson2 auto-type whitelist `WHITELIST_STR` in `vip.eladmin.common.config.RedisConfiguration` (`eladmin-common`), then flush cached entries written under the old package name from Redis.
+If you change the base package away from `vip.eladmin.`, add the new package prefix to the Jackson 3 polymorphic allowlist in `vip.eladmin.common.config.RedisConfiguration#createJsonRedisSerializer()` (`BasicPolymorphicTypeValidator` via `.allowIfBaseType(...)` and `.allowIfSubType(...)`), then flush cached entries written under the old package name from Redis.
+
+::: details JDK 8 (jdk8-vue3)
+Update the Fastjson2 auto-type whitelist `WHITELIST_STR` in `vip.eladmin.common.config.RedisConfiguration` with the new package prefix, then flush old Redis entries.
+:::
 
 ### 404 when calling a newly created module {#new-module-404}
 

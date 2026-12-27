@@ -133,14 +133,31 @@ public ResponseEntity<Object> getCode() { ... }
 
 ### 2. Security Configuration Class
 
-Configure paths in `vip.eladmin.system.auth.config.SpringSecurityConfig` inside `eladmin-system` (Spring Boot 2.7 uses a `SecurityFilterChain` bean):
+Configure paths in `vip.eladmin.system.auth.config.SpringSecurityConfig` inside `eladmin-system` (declared via a `SecurityFilterChain` bean):
 
 ::: tip Difference Between `permitAll()` and `anonymous()`
 - `permitAll()`: Accessible to everyone, whether or not a valid token is sent.
 - `anonymous()`: Accessible **only** to unauthenticated requests; **requests carrying a valid token receive 403**. Prefer `permitAll()` or `@AnonymousAccess` for public endpoints and webhooks.
 :::
 
-```java
+::: code-group
+
+```java [JDK 17+ (master)]
+@Bean
+protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    return httpSecurity
+            .authorizeHttpRequests(auth -> auth
+                    // Allow specific endpoint
+                    .requestMatchers("/api/aliPay/return").permitAll()
+                    // All other requests require authentication
+                    .anyRequest().authenticated()
+            )
+            .with(securityConfigurerAdapter(), Customizer.withDefaults())
+            .build();
+}
+```
+
+```java [JDK 8 (jdk8-vue3)]
 @Bean
 protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
     return httpSecurity
@@ -153,6 +170,8 @@ protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exce
             .and().build();
 }
 ```
+
+:::
 
 ## Reverse Role-User Lookup and Batch Assignment
 

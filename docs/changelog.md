@@ -8,10 +8,44 @@ next: false
 
 # 更新日志
 
-## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
+## JPA v4.0.0 / MP v3.0.0（JDK 17+）
 
 <div class="cl-meta">
   <span class="cl-badge is-latest">最新版本</span>
+  <span class="cl-badge is-sync">JDK 17+ / Vue 3</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer">JPA v4.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer">JPA v4.0.0 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">MP v3.0.0 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">MP v3.0.0 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2.2...v4.0.0" target="_blank" rel="noopener noreferrer">JPA 完整对比</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2.2...v3.0.0" target="_blank" rel="noopener noreferrer">MP 完整对比</a>
+</div>
+
+- 后端升级至 Spring Boot 4.1.4，编译和运行均需 JDK 17+。同步迁移到 Jakarta、Jackson 3 和 OpenAPI 3，前端继续使用 Vue 3。
+- MP 升级至 MyBatis-Plus 3.5.19。JPA 默认使用 MySQL 8.0+ 方言，使用 MariaDB 10.6+ 时需显式指定方言。
+- 菜单外链开关统一读写 `iFrame`。在线会话键移除 `v2:`，升级后用户需重新登录。
+- 从 JPA v3.2.2 或 MP v2.2.2 升级无需新增 SQL。切换前请核对 [Redis 和数据库配置](/pages/010103/)。
+
+## JPA v3.2.2 / MP v2.2.2（JDK 8）
+
+<div class="cl-meta">
+  <span class="cl-badge is-sync">JDK 8 / Vue 3</span>
+  <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.2" target="_blank" rel="noopener noreferrer">JPA v3.2.2 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.2" target="_blank" rel="noopener noreferrer">JPA v3.2.2 Gitee</a>
+  <a class="cl-link" href="https://github.com/elunez/eladmin-mp/releases/tag/v2.2.2" target="_blank" rel="noopener noreferrer">MP v2.2.2 GitHub</a>
+  <a class="cl-link" href="https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.2" target="_blank" rel="noopener noreferrer">MP v2.2.2 Gitee</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin/compare/v3.2.1...v3.2.2" target="_blank" rel="noopener noreferrer">JPA 完整对比</a>
+  <a class="cl-link is-ghost" href="https://github.com/elunez/eladmin-mp/compare/v2.2.1...v2.2.2" target="_blank" rel="noopener noreferrer">MP 完整对比</a>
+</div>
+
+- 统一登录、缓存和账号锁定时的用户名匹配规则，修复并发改密后旧登录凭据和会话可能继续生效的问题。
+- 切换账号后，无权访问原页面时回到首页，有权限时保留查询参数和锚点。
+- 修复确认弹窗权限判断、文本框行数类型、上传控件对齐以及字典和本地文件的删除路径。
+- 从 JPA v3.2.1 或 MP v2.2.1 升级无需新增 SQL，更新后端并重新构建前端即可。
+
+## JPA v3.2.1 / MP v2.2.1 / App v1.0.0
+
+<div class="cl-meta">
   <span class="cl-badge is-sync">三版同步</span>
   <a class="cl-link" href="https://github.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 GitHub</a>
   <a class="cl-link" href="https://gitee.com/elunez/eladmin/releases/tag/v3.2.1" target="_blank" rel="noopener noreferrer">JPA v3.2.1 Gitee</a>

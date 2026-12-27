@@ -4,17 +4,35 @@ title: 接口文档与推送
 
 # 接口文档与推送
 
-## 一、Knife4j / Swagger 接口文档
+## 一、Knife4j / OpenAPI 3 接口文档
 
-后端集成了 Swagger2 与增强 UI **Knife4j**，配置类位于 `eladmin-common` 模块的 `vip.eladmin.common.config.web.SwaggerConfig`：
+后端集成了 **OpenAPI 3（springdoc-openapi）** 与增强 UI **Knife4j 5**，配置类位于 `eladmin-common` 模块的 `vip.eladmin.common.config.web.SwaggerConfig`：
 
 - **访问地址**：本地启动后端后打开 `http://localhost:8000/doc.html`（或通过后台菜单「系统工具 → 接口文档」内嵌查看）；
-- **环境开关**：由 `swagger.enabled` 控制（开发环境 `true`，**生产环境建议保持 `false`**）；
+- **环境开关**：由 `swagger.enabled` 统一联动 `springdoc.*` 与 `knife4j.enable`（开发环境 `true`，**生产环境建议保持 `false`**）；
 - **自动鉴权适配**：`SwaggerConfig` 会扫描 `@AnonymousAccess` 放行接口，其余受保护接口自动关联 `Authorization` 请求头定义。
 
 ### 1. 在 Controller 与实体中编写文档注解
 
-```java
+::: code-group
+
+```java [JDK 17+ (OpenAPI 3)]
+@RestController
+@RequiredArgsConstructor
+@Tag(name = "系统：岗位管理")
+@RequestMapping("/api/job")
+public class JobController {
+
+    @Operation(summary = "查询岗位")
+    @GetMapping
+    @PreAuthorize("@el.check('job:list')")
+    public ResponseEntity<PageResult<JobDto>> queryJob(JobQueryCriteria criteria, Pageable pageable) {
+        return new ResponseEntity<>(jobService.queryAll(criteria, pageable), HttpStatus.OK);
+    }
+}
+```
+
+```java [JDK 8 (Swagger 2)]
 @RestController
 @RequiredArgsConstructor
 @Api(tags = "系统：岗位管理")
@@ -30,15 +48,29 @@ public class JobController {
 }
 ```
 
-实体/DTO 字段通过 `@ApiModelProperty` 标注中文说明，不希望出现在请求体文档中的内部审计字段可加上 `hidden = true`：
+:::
 
-```java
+实体/DTO 字段通过注解标注中文说明，不希望出现在请求体文档中的内部审计字段可加上 `hidden = true`：
+
+::: code-group
+
+```java [JDK 17+ (OpenAPI 3)]
+@Schema(description = "岗位名称")
+private String name;
+
+@Schema(description = "创建时间", hidden = true)
+private Timestamp createTime;
+```
+
+```java [JDK 8 (Swagger 2)]
 @ApiModelProperty(value = "岗位名称", required = true)
 private String name;
 
 @ApiModelProperty(value = "创建时间", hidden = true)
 private Timestamp createTime;
 ```
+
+:::
 
 ### 2. 在 Knife4j 中携带 Token 调试
 

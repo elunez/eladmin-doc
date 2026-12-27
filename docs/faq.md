@@ -45,7 +45,11 @@ eladmin-system/target/generated-sources/annotations/vip/eladmin/system/convert/
 
 ### 修改包名后出现登录失败或反序列化异常
 
-修改项目基础包名（不再以 `vip.eladmin.` 开头）后，需要在 `eladmin-common` 模块的 `vip.eladmin.common.config.RedisConfiguration` 中同步更新 Fastjson2 反序列化白名单 `WHITELIST_STR`，将新包名前缀加入白名单，并清理 Redis 中旧包名写入的缓存数据。
+修改项目基础包名（不再以 `vip.eladmin.` 开头）后，需要在 `eladmin-common` 模块的 `vip.eladmin.common.config.RedisConfiguration` 中同步更新 Jackson 3 多态反序列化白名单（`createJsonRedisSerializer()` 里的 `BasicPolymorphicTypeValidator`，追加 `.allowIfBaseType("你的包名.")` 与 `.allowIfSubType("你的包名.")`），并清理 Redis 中旧包名写入的缓存数据。
+
+::: details JDK 8（jdk8-vue3）写法
+在 `vip.eladmin.common.config.RedisConfiguration` 中更新 Fastjson2 反序列化白名单 `WHITELIST_STR`，加入新包名前缀后清理旧缓存即可。
+:::
 
 ### 新建模块后访问接口 404
 

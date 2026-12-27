@@ -20,7 +20,7 @@ Annotating any Controller method with `@Log("operation description")` automatica
 
 ```java
 @Log("Create user")
-@ApiOperation("Create user")
+@Operation(summary = "Create user")
 @PostMapping
 @PreAuthorize("@el.check('user:add')")
 public ResponseEntity<Object> createUser(@Validated @RequestBody User resources) {

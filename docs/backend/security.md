@@ -133,14 +133,31 @@ public ResponseEntity<Object> getCode() { ... }
 
 ### 2. 安全配置类放行
 
-位于 `eladmin-system` 模块的 `vip.eladmin.system.auth.config.SpringSecurityConfig`（Spring Boot 2.7 采用 `SecurityFilterChain` Bean 声明）：
+位于 `eladmin-system` 模块的 `vip.eladmin.system.auth.config.SpringSecurityConfig`（通过 `SecurityFilterChain` Bean 声明）：
 
 ::: tip `permitAll()` 与 `anonymous()` 的区别
 - `permitAll()`：所有人均可访问，无论是否携带有效 Token；
 - `anonymous()`：仅未登录的匿名请求可访问，**携带有效 Token 访问反而会返回 403**。一般对外开放或回调接口请优先使用 `permitAll()` 或 `@AnonymousAccess`。
 :::
 
-```java
+::: code-group
+
+```java [JDK 17+ (master)]
+@Bean
+protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    return httpSecurity
+            .authorizeHttpRequests(auth -> auth
+                    // 放行指定接口
+                    .requestMatchers("/api/aliPay/return").permitAll()
+                    // 所有其他请求都需要认证
+                    .anyRequest().authenticated()
+            )
+            .with(securityConfigurerAdapter(), Customizer.withDefaults())
+            .build();
+}
+```
+
+```java [JDK 8 (jdk8-vue3)]
 @Bean
 protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
     return httpSecurity
@@ -153,6 +170,8 @@ protected SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exce
             .and().build();
 }
 ```
+
+:::
 
 ## 角色关联用户反查与批量授权
 

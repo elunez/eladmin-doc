@@ -48,7 +48,7 @@ Controller 统一使用 Spring `@Validated` 配合 JSR-303 注解（`@NotNull`�
 
 ```java
 @Log("新增岗位")
-@ApiOperation("新增岗位")
+@Operation(summary = "新增岗位")
 @PostMapping
 @PreAuthorize("@el.check('job:add')")
 public ResponseEntity<Object> createJob(@Validated @RequestBody Job resources) {
@@ -60,7 +60,7 @@ public ResponseEntity<Object> createJob(@Validated @RequestBody Job resources) {
 }
 
 @Log("修改岗位")
-@ApiOperation("修改岗位")
+@Operation(summary = "修改岗位")
 @PutMapping
 @PreAuthorize("@el.check('job:edit')")
 public ResponseEntity<Object> updateJob(@Validated(Job.Update.class) @RequestBody Job resources) {
@@ -147,7 +147,7 @@ public class JobExportVo {
 }
 
 // 2. Controller
-@ApiOperation("导出岗位数据")
+@Operation(summary = "导出岗位数据")
 @GetMapping(value = "/download")
 @PreAuthorize("@el.check('job:list')")
 public void exportJob(HttpServletResponse response, JobQueryCriteria criteria) throws IOException {

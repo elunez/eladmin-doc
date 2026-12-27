@@ -8,7 +8,7 @@ ELADMIN 在 `eladmin-common` 中内置了分布式锁、接口限流、排序白
 
 ## 1. Redisson 分布式锁
 
-系统仅引入纯 `org.redisson:redisson` 客户端，通过 `vip.eladmin.common.config.RedissonConfiguration` 复用 Spring Boot 的 `spring.redis.*` 配置装配独立 `RedissonClient` Bean（不接管 Spring Data Redis 的 Lettuce 连接池，原生支持单机、哨兵、集群与 TLS，兼容密码、ACL 用户名与 `Duration` 超时写法），在业务 Service 中直接注入即可使用。若项目不需要分布式锁，可在配置文件中设置 `redisson.enabled: false` 关闭自动装配，也可自定义 `RedissonClient` Bean 覆盖默认配置。
+系统仅引入纯 `org.redisson:redisson` 客户端，通过 `vip.eladmin.common.config.RedissonConfiguration` 复用 Spring Boot 的 `spring.data.redis.*` 配置装配独立 `RedissonClient` Bean（不接管 Spring Data Redis 的 Lettuce 连接池，原生支持单机、哨兵、集群与 TLS，兼容密码、ACL 用户名与 `Duration` 超时写法），在业务 Service 中直接注入即可使用。若项目不需要分布式锁，可在配置文件中设置 `redisson.enabled: false` 关闭自动装配，也可自定义 `RedissonClient` Bean 覆盖默认配置；`jdk8-vue3` 分支对应复用 `spring.redis.*`。
 
 ### 推荐加锁模板
 

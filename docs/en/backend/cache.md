@@ -31,11 +31,15 @@ public interface CacheKey {
 
 Cache configuration lives in `eladmin-common` at `vip.eladmin.common.config.RedisConfiguration`:
 
-- Uses **Fastjson2** for serialization, with a unified default global cache TTL and null-value exception handling disabled.
-- To mitigate deserialization security risks, Fastjson2 enables the AutoType whitelist `WHITELIST_STR` (allowing prefixes such as `vip.eladmin.` by default).
+- Uses **Jackson 3 (`GenericJacksonJsonRedisSerializer`)** for serialization with a default 2-hour cache TTL and unified defaults applied via `JsonUtils::applyDefaults`.
+- To mitigate deserialization security risks, `createJsonRedisSerializer()` configures a `BasicPolymorphicTypeValidator` allowlist (permitting `vip.eladmin.` along with standard collection, time, and Spring Security authority packages by default).
 
 ::: warning Important When Renaming the Base Package
-If you customize the project's base package so it no longer starts with `vip.eladmin.`, you must add the new package prefix to `WHITELIST_STR` in `RedisConfiguration`; otherwise, reading cached entries or logging in will trigger deserialization errors. See [Login failure or deserialization error after renaming base package](/en/pages/020101/#login-failure-or-deserialization-error-after-renaming-base-package).
+If you customize the project's base package so it no longer starts with `vip.eladmin.`, add the new package prefix to `BasicPolymorphicTypeValidator` in `RedisConfiguration.createJsonRedisSerializer()`; otherwise, reading cached entries or logging in will trigger deserialization errors. See [Login failure or deserialization error after renaming base package](/en/pages/020101/#login-failure-or-deserialization-error-after-renaming-base-package).
+:::
+
+::: details JDK 8 (jdk8-vue3) Serialization & Whitelist
+The `jdk8-vue3` branch still uses **Fastjson2** with the AutoType whitelist `WHITELIST_STR`; when renaming the base package, add the new package prefix to `WHITELIST_STR` in `RedisConfiguration`.
 :::
 
 ## Option 1: Spring Cache Annotations

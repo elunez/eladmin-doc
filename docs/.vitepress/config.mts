@@ -442,8 +442,8 @@ export default defineConfig({
             text: '更多',
             activeMatch: '^/pages/(02|06)',
             items: [
-              { text: '常见问题', link: '/pages/020101/' },
-              { text: '更新日志', link: '/pages/060101/' }
+              { text: '更新日志', link: '/pages/060101/' },
+              { text: '常见问题', link: '/pages/020101/' }
             ]
           }
         ],
@@ -528,8 +528,8 @@ export default defineConfig({
             text: 'More',
             activeMatch: '^/en/pages/(02|06)',
             items: [
-              { text: 'FAQ', link: '/en/pages/020101/' },
-              { text: 'Changelog', link: '/en/pages/060101/' }
+              { text: 'Changelog', link: '/en/pages/060101/' },
+              { text: 'FAQ', link: '/en/pages/020101/' }
             ]
           }
         ],

@@ -4,17 +4,35 @@ title: API Docs & Push
 
 # API Docs & Push
 
-## Knife4j / Swagger API Documentation
+## Knife4j / OpenAPI 3 API Documentation
 
-The backend integrates Swagger2 with the enhanced **Knife4j** UI, configured in `eladmin-common` at `vip.eladmin.common.config.web.SwaggerConfig`:
+The backend integrates **OpenAPI 3 (springdoc-openapi)** with the enhanced **Knife4j 5** UI, configured in `eladmin-common` at `vip.eladmin.common.config.web.SwaggerConfig`:
 
 - **URL**: After starting the backend locally, open `http://localhost:8000/doc.html` (or view it embedded via **System Tools → API Docs**).
-- **Toggle**: Controlled by `swagger.enabled` (`true` in development; **keep `false` in production**).
+- **Toggle**: Controlled by `swagger.enabled`, which toggles both `springdoc.*` and `knife4j.enable` (`true` in development; **keep `false` in production**).
 - **Automatic auth wiring**: `SwaggerConfig` scans endpoints annotated with `@AnonymousAccess` as public and attaches the `Authorization` header definition to all remaining protected endpoints.
 
 ### 1. Annotating Controllers & Entities
 
-```java
+::: code-group
+
+```java [JDK 17+ (OpenAPI 3)]
+@RestController
+@RequiredArgsConstructor
+@Tag(name = "System: Job Management")
+@RequestMapping("/api/job")
+public class JobController {
+
+    @Operation(summary = "Query jobs")
+    @GetMapping
+    @PreAuthorize("@el.check('job:list')")
+    public ResponseEntity<PageResult<JobDto>> queryJob(JobQueryCriteria criteria, Pageable pageable) {
+        return new ResponseEntity<>(jobService.queryAll(criteria, pageable), HttpStatus.OK);
+    }
+}
+```
+
+```java [JDK 8 (Swagger 2)]
 @RestController
 @RequiredArgsConstructor
 @Api(tags = "System: Job Management")
@@ -30,15 +48,29 @@ public class JobController {
 }
 ```
 
-Document entity/DTO fields with `@ApiModelProperty`. Set `hidden = true` on internal audit fields you do not want exposed in request-body docs:
+:::
 
-```java
+Document entity/DTO fields with schema annotations, and set `hidden = true` on internal audit fields you do not want exposed in request-body docs:
+
+::: code-group
+
+```java [JDK 17+ (OpenAPI 3)]
+@Schema(description = "Job name")
+private String name;
+
+@Schema(description = "Created time", hidden = true)
+private Timestamp createTime;
+```
+
+```java [JDK 8 (Swagger 2)]
 @ApiModelProperty(value = "Job name", required = true)
 private String name;
 
 @ApiModelProperty(value = "Created time", hidden = true)
 private Timestamp createTime;
 ```
+
+:::
 
 ### 2. Testing with a Token in Knife4j
 
