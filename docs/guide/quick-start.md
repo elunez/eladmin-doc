@@ -8,13 +8,15 @@ title: 快速开始
 
 - JPA v3.2.1：[GitHub 正式版](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
 - MyBatis-Plus v2.2.1：[GitHub 正式版](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee 正式版](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
+- JDK 17+ / Spring Boot 4 公测版（`develop`）：JPA `4.0-beta`（[GitHub](https://github.com/elunez/eladmin/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin/tree/develop)）· MP `3.0-beta`（[GitHub](https://github.com/elunez/eladmin-mp/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin-mp/tree/develop)）
+- 微服务版（`eladmin-cloud`，1.0.0 预览版）：[GitHub](https://github.com/elunez/eladmin-cloud) · [Gitee](https://gitee.com/elunez/eladmin-cloud) · [微服务文档](/pages/070101/)
 - 移动端 v1.0.0：[GitHub 正式版](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee 正式版](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [移动端文档](/pages/050101/)
 
 ## 所需环境
 
 | 工具 | 用途 |
 | --- | --- |
-| JDK 8 和 Maven | 导入后端 Maven 项目并运行 Spring Boot |
+| JDK 8（`master` 正式版）或 JDK 17+（`develop` 公测版，推荐 JDK 21 LTS）和 Maven | 导入后端 Maven 项目并运行 Spring Boot |
 | MySQL 和 Redis | 初始化业务数据库和运行缓存服务 |
 | Node.js 20+（推荐 22 LTS）和 npm 10+ | 安装前端依赖并启动 Vue 开发服务 |
 
@@ -30,7 +32,17 @@ git clone https://github.com/elunez/eladmin.git
 
 # MyBatis-Plus 版（默认 master 分支为 JDK 8 + Vue 3）
 git clone https://github.com/elunez/eladmin-mp.git
+
+# 如需试用 JDK 17+ / Spring Boot 4.1.4 公测版，检出 develop 分支
+git clone --branch develop https://github.com/elunez/eladmin.git
+git clone --branch develop https://github.com/elunez/eladmin-mp.git
 ```
+
+::: tip 试用 `develop`（JDK 17+ / Spring Boot 4）注意点
+- 数据库结构与 `v3.2.1` / `v2.2.1` 保持一致，无需额外执行 SQL 升级脚本。
+- Redis 配置键与启动覆盖参数已迁至 `spring.data.redis.*`（如 `--spring.data.redis.database=5`）；接口文档已切换至 OpenAPI 3 / Knife4j Boot 4（访问 `/doc.html`）。
+- 若沿用旧版 Redis 数据，后端会自动清理无法按 Jackson 3 反序列化的历史缓存键并回源重建。
+:::
 
 > 如需旧版 JDK 8 + Vue 2，可在克隆时通过 `--branch jdk8-vue2` 检出已冻结归档的 `jdk8-vue2` 分支（停止新功能迭代，仅保留历史查阅与必要安全修复）；如需指定发行版标签，可使用 `--branch v3.2.1` / `--branch v2.2.1`。
 

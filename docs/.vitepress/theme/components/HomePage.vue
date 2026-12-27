@@ -7,12 +7,13 @@ const isEn = computed(() => lang.value.startsWith('en'))
 const prefix = computed(() => (isEn.value ? '/en' : ''))
 
 const activeTab = ref(0)
-const cloneEdition = ref<'jpa' | 'mp' | 'app'>('jpa')
+const cloneEdition = ref<'jpa' | 'mp' | 'cloud' | 'app'>('jpa')
 const copiedKey = ref<string | null>(null)
 let timer: ReturnType<typeof setTimeout> | null = null
 
 const cloneCmd = computed(() => {
   if (cloneEdition.value === 'mp') return 'git clone https://github.com/elunez/eladmin-mp.git'
+  if (cloneEdition.value === 'cloud') return 'git clone https://github.com/elunez/eladmin-cloud.git'
   if (cloneEdition.value === 'app') return 'git clone https://github.com/elunez/eladmin-app.git'
   return 'git clone https://github.com/elunez/eladmin.git'
 })
@@ -56,12 +57,12 @@ onBeforeUnmount(() => {
 const copy = computed(() =>
   isEn.value
     ? {
-        versionLink: 'JPA v3.2.1 / MP v2.2.1 / App v1.0.0',
+        versionLink: 'JPA v3.2.1 / MP v2.2.1 / Cloud 1.0 / App v1.0.0',
         subtitle: 'Spring Boot & Vue 3 Admin',
-        desc: 'A clean, modular full-stack starter built on Spring Boot 2.7.18, Spring Security, Redis, and Vue 3 — available in both JPA and MyBatis-Plus editions.',
+        desc: 'A clean, modular full-stack starter built on Spring Boot 2.7.18 (JDK 8) with a Spring Boot 4.1.4 (JDK 17+) preview on develop, Spring Security, Redis, and Vue 3 — available in JPA, MyBatis-Plus, and Spring Cloud microservices editions.',
         primaryCta: 'Get Started',
         demoCta: 'Live Demo',
-        meta: ['JDK 8', 'Spring Boot 2.7', 'Vue 3.5', 'Apache 2.0'],
+        meta: ['JDK 8 / 17+', 'Spring Boot 2.7 / 4.1', 'Vue 3.5', 'Apache 2.0'],
         previews: [
           { label: 'Dashboard', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN dashboard overview' },
           { label: 'Monitor', src: '/images/2026/monitor-server.png', alt: 'Server Monitor dashboard' },
@@ -94,8 +95,8 @@ const copy = computed(() =>
             link: '/en/pages/010216/'
           }
         ],
-        editionsTitle: 'Two editions, one convention',
-        editionsSub: 'Both repositories share the same Vue 3 admin UI, directory layout, and SQL schema.',
+        editionsTitle: 'Three backend editions, one convention',
+        editionsSub: 'Choose JPA or MyBatis-Plus modular monoliths, or the Spring Cloud microservices edition — all sharing the same Vue 3 admin experience.',
         editions: [
           {
             name: 'Spring Data JPA',
@@ -108,7 +109,9 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
-            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1'
+            ctaLabel: 'Release notes',
+            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1',
+            ctaExternal: true
           },
           {
             name: 'MyBatis-Plus',
@@ -121,10 +124,26 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
-            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1'
+            ctaLabel: 'Release notes',
+            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1',
+            ctaExternal: true
+          },
+          {
+            name: 'Microservices · Cloud',
+            ver: '1.0 Preview',
+            desc: 'Spring Boot 4 + Spring Cloud 2025 + Nacos & Gateway microservices split from MP.',
+            specs: [
+              { k: 'Gateway & Config', v: 'Gateway WebFlux + Nacos' },
+              { k: 'Internal RPC', v: '@HttpExchange + @InnerAuth' },
+              { k: 'Storage & Docs', v: 'S3 / MinIO + Knife4j 5' }
+            ],
+            github: 'https://github.com/elunez/eladmin-cloud',
+            gitee: 'https://gitee.com/elunez/eladmin-cloud',
+            ctaLabel: 'Cloud Docs',
+            ctaUrl: '/en/pages/070101/',
+            ctaExternal: false
           }
         ],
-        releaseLabel: 'Release notes',
         mobileCard: {
           name: 'Mobile Console · eladmin-app',
           tag: 'v1.0.0 · uni-app',
@@ -143,18 +162,25 @@ const copy = computed(() =>
         branchNote: {
           before: 'The ',
           main: 'master',
-          middle: ' branch targets JDK 8 + Vue 3. Legacy Vue 2 code is archived on the ',
+          middleDevelop: ' branch targets JDK 8 + Spring Boot 2.7 + Vue 3; the ',
+          develop: 'develop',
+          developDesc: ' branch previews JDK 17+ + Spring Boot 4.1 (',
+          jpaDevelopLabel: 'JPA 4.0-beta',
+          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/develop',
+          mpDevelopLabel: 'MP 3.0-beta',
+          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/develop',
+          middleLegacy: '); legacy Vue 2 code is archived on ',
           legacy: 'jdk8-vue2',
-          after: ' branch.'
+          after: '.'
         }
       }
     : {
-        versionLink: 'JPA v3.2.1 / MP v2.2.1 / App v1.0.0',
+        versionLink: 'JPA v3.2.1 / MP v2.2.1 / Cloud 1.0 / App v1.0.0',
         subtitle: '开箱即用的 Spring Boot 后台框架',
-        desc: '基于 Spring Boot 2.7.18、Spring Security、Redis 与 Vue 3，内置完善权限体系与代码生成器，提供 JPA 与 MyBatis-Plus 双版本。',
+        desc: '正式版基于 Spring Boot 2.7.18（JDK 8），并在 develop 分支提供 Spring Boot 4.1.4（JDK 17+）公测版，配套 Spring Security、Redis 与 Vue 3，提供 JPA、MyBatis-Plus 与微服务（Spring Cloud）版本。',
         primaryCta: '快速开始',
         demoCta: '在线体验',
-        meta: ['JDK 8', 'Spring Boot 2.7', 'Vue 3.5', 'Apache 2.0'],
+        meta: ['JDK 8 / 17+', 'Spring Boot 2.7 / 4.1', 'Vue 3.5', 'Apache 2.0'],
         previews: [
           { label: '数据工作台', src: '/images/2026/dashboard-home.png', alt: 'ELADMIN 数据工作台界面' },
           { label: '服务监控', src: '/images/2026/monitor-server.png', alt: 'ELADMIN 服务监控界面' },
@@ -187,8 +213,8 @@ const copy = computed(() =>
             link: '/pages/010216/'
           }
         ],
-        editionsTitle: '一套规范，两种持久化版本',
-        editionsSub: '两版共用同一套 Vue 3 前端界面、目录结构与数据库表，按团队习惯直接选用。',
+        editionsTitle: '一套规范，三种后端架构',
+        editionsSub: '提供 JPA、MyBatis-Plus 模块化单体与 Spring Cloud 微服务版，共用同一套 Vue 3 管理端体验，按团队规模直接选用。',
         editions: [
           {
             name: 'Spring Data JPA 版',
@@ -201,7 +227,9 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin',
             gitee: 'https://gitee.com/elunez/eladmin',
-            release: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1'
+            ctaLabel: '发行说明',
+            ctaUrl: 'https://github.com/elunez/eladmin/releases/tag/v3.2.1',
+            ctaExternal: true
           },
           {
             name: 'MyBatis-Plus 版',
@@ -214,10 +242,26 @@ const copy = computed(() =>
             ],
             github: 'https://github.com/elunez/eladmin-mp',
             gitee: 'https://gitee.com/elunez/eladmin-mp',
-            release: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1'
+            ctaLabel: '发行说明',
+            ctaUrl: 'https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1',
+            ctaExternal: true
+          },
+          {
+            name: '微服务版 · Cloud',
+            ver: '1.0 预览版',
+            desc: '基于 Spring Boot 4 与 Spring Cloud 2025 演进，集成 Nacos 与统一网关。',
+            specs: [
+              { k: '网关与配置', v: 'Gateway WebFlux + Nacos' },
+              { k: '内部通信', v: '@HttpExchange + @InnerAuth' },
+              { k: '存储与文档', v: 'S3 / MinIO + Knife4j 5' }
+            ],
+            github: 'https://github.com/elunez/eladmin-cloud',
+            gitee: 'https://gitee.com/elunez/eladmin-cloud',
+            ctaLabel: '微服务文档',
+            ctaUrl: '/pages/070101/',
+            ctaExternal: false
           }
         ],
-        releaseLabel: '发行说明',
         mobileCard: {
           name: '移动端控制台 · eladmin-app',
           tag: 'v1.0.0 · uni-app',
@@ -236,7 +280,14 @@ const copy = computed(() =>
         branchNote: {
           before: '默认 ',
           main: 'master',
-          middle: ' 分支为 JDK 8 + Vue 3；旧版 Vue 2 代码已冻结归档至各仓库 ',
+          middleDevelop: ' 分支为 JDK 8 + Spring Boot 2.7 + Vue 3；',
+          develop: 'develop',
+          developDesc: ' 分支提供 JDK 17+ + Spring Boot 4.1 公测版（',
+          jpaDevelopLabel: 'JPA 4.0-beta',
+          jpaDevelopUrl: 'https://github.com/elunez/eladmin/tree/develop',
+          mpDevelopLabel: 'MP 3.0-beta',
+          mpDevelopUrl: 'https://github.com/elunez/eladmin-mp/tree/develop',
+          middleLegacy: '）；旧版 Vue 2 已冻结归档至各仓库 ',
           legacy: 'jdk8-vue2',
           after: ' 分支。'
         }
@@ -291,6 +342,16 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
                 @click="cloneEdition = 'mp'"
               >
                 MP
+              </button>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="cloneEdition === 'cloud'"
+                class="eh-clone-tab"
+                :class="{ 'is-active': cloneEdition === 'cloud' }"
+                @click="cloneEdition = 'cloud'"
+              >
+                Cloud
               </button>
               <button
                 type="button"
@@ -440,10 +501,18 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
                 Gitee
               </a>
             </div>
-            <a class="eh-edition-release" :href="ed.release" target="_blank" rel="noopener noreferrer">
-              {{ copy.releaseLabel }}
-              <svg class="eh-btn-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a
+              class="eh-edition-release"
+              :href="ed.ctaUrl"
+              :target="ed.ctaExternal ? '_blank' : undefined"
+              :rel="ed.ctaExternal ? 'noopener noreferrer' : undefined"
+            >
+              {{ ed.ctaLabel }}
+              <svg v-if="ed.ctaExternal" class="eh-btn-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5.5 3.5h7v7M12.5 3.5 4 12" />
+              </svg>
+              <svg v-else class="eh-btn-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" />
               </svg>
             </a>
           </div>
@@ -490,7 +559,7 @@ const currentPreview = computed(() => copy.value.previews[activeTab.value] || co
           <path d="M8 7.25v3.5M8 5.25h.01" />
         </svg>
         <p class="eh-branch-note-text">
-          {{ copy.branchNote.before }}<code>{{ copy.branchNote.main }}</code>{{ copy.branchNote.middle }}<code>{{ copy.branchNote.legacy }}</code>{{ copy.branchNote.after }}
+          {{ copy.branchNote.before }}<code>{{ copy.branchNote.main }}</code>{{ copy.branchNote.middleDevelop }}<code>{{ copy.branchNote.develop }}</code>{{ copy.branchNote.developDesc }}<a :href="copy.branchNote.jpaDevelopUrl" target="_blank" rel="noopener noreferrer">{{ copy.branchNote.jpaDevelopLabel }}</a> · <a :href="copy.branchNote.mpDevelopUrl" target="_blank" rel="noopener noreferrer">{{ copy.branchNote.mpDevelopLabel }}</a>{{ copy.branchNote.middleLegacy }}<code>{{ copy.branchNote.legacy }}</code>{{ copy.branchNote.after }}
         </p>
       </div>
     </section>

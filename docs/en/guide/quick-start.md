@@ -8,13 +8,15 @@ Choose JPA or MyBatis-Plus based on your preferred persistence layer. Release ar
 
 - JPA v3.2.1: [GitHub Release](https://github.com/elunez/eladmin/releases/tag/v3.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin/releases/tag/v3.2.1)
 - MyBatis-Plus v2.2.1: [GitHub Release](https://github.com/elunez/eladmin-mp/releases/tag/v2.2.1) · [Gitee Release](https://gitee.com/elunez/eladmin-mp/releases/tag/v2.2.1)
+- JDK 17+ / Spring Boot 4 Preview (`develop`): JPA `4.0-beta` ([GitHub](https://github.com/elunez/eladmin/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin/tree/develop)) · MP `3.0-beta` ([GitHub](https://github.com/elunez/eladmin-mp/tree/develop) · [Gitee](https://gitee.com/elunez/eladmin-mp/tree/develop))
+- Microservices (`eladmin-cloud`, 1.0.0 Preview): [GitHub](https://github.com/elunez/eladmin-cloud) · [Gitee](https://gitee.com/elunez/eladmin-cloud) · [Cloud Docs](/en/pages/070101/)
 - Mobile v1.0.0: [GitHub Release](https://github.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Gitee Release](https://gitee.com/elunez/eladmin-app/releases/tag/v1.0.0) · [Mobile Docs](/en/pages/050101/)
 
 ## Prerequisites
 
 | Tool | Purpose |
 | --- | --- |
-| JDK 8 & Maven | Import the backend Maven project and run Spring Boot |
+| JDK 8 (`master` stable) or JDK 17+ (`develop` preview, 21 LTS recommended) & Maven | Import the backend Maven project and run Spring Boot |
 | MySQL & Redis | Initialize the database and run the cache/session store |
 | Node.js 20+ (22 LTS recommended) & npm 10+ | Install frontend dependencies and start the Vite dev server |
 
@@ -30,7 +32,17 @@ git clone https://github.com/elunez/eladmin.git
 
 # MyBatis-Plus edition (default master branch is JDK 8 + Vue 3)
 git clone https://github.com/elunez/eladmin-mp.git
+
+# To try the JDK 17+ / Spring Boot 4.1.4 preview, check out the develop branch
+git clone --branch develop https://github.com/elunez/eladmin.git
+git clone --branch develop https://github.com/elunez/eladmin-mp.git
 ```
+
+::: tip Notes for Trying `develop` (JDK 17+ / Spring Boot 4)
+- Database schema is identical to `v3.2.1` / `v2.2.1`; no extra SQL upgrade scripts are required.
+- Redis configuration keys and CLI overrides moved to `spring.data.redis.*` (for example, `--spring.data.redis.database=5`), and API docs migrated to OpenAPI 3 / Knife4j Boot 4 (`/doc.html`).
+- If reusing an existing Redis database, legacy cached entries incompatible with Jackson 3 are automatically evicted and rebuilt on read.
+:::
 
 > If you need the legacy JDK 8 + Vue 2 edition, pass `--branch jdk8-vue2` to check out the frozen archive branch (no new features; essential security fixes only). To clone a specific release tag, use `--branch v3.2.1` or `--branch v2.2.1`.
 

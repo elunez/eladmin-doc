@@ -102,6 +102,12 @@ const PAGE_ROUTES: Record<string, string> = {
   // 部署项目
   'deploy/standard.md': 'pages/010401/index.md',
   'deploy/docker.md': 'pages/010402/index.md',
+  // 微服务版（eladmin-cloud）
+  'cloud/quick-start.md': 'pages/070101/index.md',
+  'cloud/nacos.md': 'pages/070102/index.md',
+  'cloud/architecture.md': 'pages/070103/index.md',
+  'cloud/storage-mail.md': 'pages/070104/index.md',
+  'cloud/deploy.md': 'pages/070105/index.md',
   // 移动端版（eladmin-app）
   'mobile/quick-start.md': 'pages/050101/index.md',
   'mobile/structure.md': 'pages/050102/index.md',
@@ -228,6 +234,36 @@ function guideSidebar(prefix = '', isEn = false): DefaultTheme.SidebarItem[] {
       items: [
         { text: '常规部署', link: '/pages/010401/' },
         { text: '容器部署', link: '/pages/010402/' }
+      ]
+    }
+  ]
+}
+
+function cloudSidebar(prefix = '', isEn = false): DefaultTheme.SidebarItem[] {
+  if (isEn) {
+    return [
+      {
+        text: 'Microservices Edition',
+        items: [
+          { text: 'Quick Start', link: `${prefix}/pages/070101/` },
+          { text: 'Nacos Setup', link: `${prefix}/pages/070102/` },
+          { text: 'Architecture & Development', link: `${prefix}/pages/070103/` },
+          { text: 'Storage & Email', link: `${prefix}/pages/070104/` },
+          { text: 'Deployment & Troubleshooting', link: `${prefix}/pages/070105/` }
+        ]
+      }
+    ]
+  }
+
+  return [
+    {
+      text: '微服务版',
+      items: [
+        { text: '快速上手', link: '/pages/070101/' },
+        { text: 'Nacos 安装与配置', link: '/pages/070102/' },
+        { text: '架构与开发', link: '/pages/070103/' },
+        { text: '对象存储与邮件', link: '/pages/070104/' },
+        { text: '部署与排错', link: '/pages/070105/' }
       ]
     }
   ]
@@ -377,7 +413,7 @@ export default defineConfig({
       title: 'ELADMIN 在线文档',
       description: '一个简单且易上手的 Spring Boot 后台管理框架',
       head: [
-        ['meta', { name: 'keywords', content: 'eladmin,el-admin,eladmin官网,eladmin在线文档,Spring Boot,Vue 3,后台管理系统' }]
+        ['meta', { name: 'keywords', content: 'eladmin,el-admin,eladmin官网,eladmin在线文档,Spring Boot,Spring Cloud,微服务,Vue 3,后台管理系统' }]
       ],
       themeConfig: {
         nav: [
@@ -391,9 +427,8 @@ export default defineConfig({
               { text: '部署项目', link: '/pages/010401/' }
             ]
           },
+          { text: '微服务版', link: '/pages/070101/', activeMatch: '^/pages/07' },
           { text: '移动端版', link: '/pages/050101/', activeMatch: '^/pages/05' },
-          { text: '常见问题', link: '/pages/020101/' },
-          { text: '更新日志', link: '/pages/060101/' },
           { text: '支持项目', link: '/pages/030101/' },
           { text: 'VPS 推荐', link: '/pages/040101/' },
           {
@@ -402,10 +437,19 @@ export default defineConfig({
               { text: '桌面端演示', link: 'https://eladmin.vip/demo/' },
               { text: '移动端演示', link: 'https://eladmin.vip/app-demo/' }
             ]
+          },
+          {
+            text: '更多',
+            activeMatch: '^/pages/(02|06)',
+            items: [
+              { text: '常见问题', link: '/pages/020101/' },
+              { text: '更新日志', link: '/pages/060101/' }
+            ]
           }
         ],
         sidebar: {
           '/pages/01': guideSidebar('', false),
+          '/pages/07': cloudSidebar('', false),
           '/pages/05': mobileSidebar('', false),
           '/pages/02': h2SidebarFromMarkdown('faq.md', '/pages/020101/', '问题分类'),
           '/pages/06': h2SidebarFromMarkdown('changelog.md', '/pages/060101/', '版本记录'),
@@ -455,7 +499,7 @@ export default defineConfig({
       title: 'ELADMIN Docs',
       description: 'A clean, practical Spring Boot & Vue 3 admin framework with JPA and MyBatis-Plus editions',
       head: [
-        ['meta', { name: 'keywords', content: 'eladmin,Spring Boot admin,Vue 3 admin,RBAC,Spring Data JPA,MyBatis-Plus,open source admin framework' }]
+        ['meta', { name: 'keywords', content: 'eladmin,Spring Boot admin,Spring Cloud,microservices,Vue 3 admin,RBAC,Spring Data JPA,MyBatis-Plus,open source admin framework' }]
       ],
       themeConfig: {
         nav: [
@@ -469,9 +513,8 @@ export default defineConfig({
               { text: 'Deployment', link: '/en/pages/010401/' }
             ]
           },
+          { text: 'Cloud', link: '/en/pages/070101/', activeMatch: '^/en/pages/07' },
           { text: 'Mobile', link: '/en/pages/050101/', activeMatch: '^/en/pages/05' },
-          { text: 'FAQ', link: '/en/pages/020101/' },
-          { text: 'Changelog', link: '/en/pages/060101/' },
           { text: 'Sponsor', link: '/en/pages/030101/' },
           { text: 'VPS Guide', link: '/en/pages/040101/' },
           {
@@ -480,10 +523,19 @@ export default defineConfig({
               { text: 'Desktop Demo', link: 'https://eladmin.vip/demo/' },
               { text: 'Mobile Demo', link: 'https://eladmin.vip/app-demo/' }
             ]
+          },
+          {
+            text: 'More',
+            activeMatch: '^/en/pages/(02|06)',
+            items: [
+              { text: 'FAQ', link: '/en/pages/020101/' },
+              { text: 'Changelog', link: '/en/pages/060101/' }
+            ]
           }
         ],
         sidebar: {
           '/en/pages/01': guideSidebar('/en', true),
+          '/en/pages/07': cloudSidebar('/en', true),
           '/en/pages/05': mobileSidebar('/en', true),
           '/en/pages/02': h2SidebarFromMarkdown('en/faq.md', '/en/pages/020101/', 'Categories'),
           '/en/pages/06': h2SidebarFromMarkdown('en/changelog.md', '/en/pages/060101/', 'Releases'),
