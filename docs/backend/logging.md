@@ -33,8 +33,9 @@ public ResponseEntity<Object> createUser(@Validated @RequestBody User resources)
 ## 最佳实践与注意事项
 
 ::: warning 避免记录敏感信息
-`SysLogServiceImpl.save` 会将 Controller 方法入参以 JSON 形式落库（`sys_log.params`）。对于**登录、修改密码、重置密钥、包含证件号/银行卡等敏感接口**：
-- 请谨慎评估是否添加 `@Log`，或对入参字段做脱敏处理，避免明文密码或凭据落入日志表；
+`LogAspect` 会将 Controller 方法入参以 JSON 形式落库（`sys_log.params`），并内置常见凭据字段递归脱敏（包括 `password`、`pwd`、`pass`、`privateKey`、`secretKey`、`accessKey`、`token`、`jdbcUrl`、`configValue` 及 `secret`/`credential` 等常见凭据词根）。对于**登录、修改密码、重置密钥、大文本正文或包含业务敏感字段的接口**：
+- 若只需屏蔽个别字段（如公告正文、邮件正文、验证码），可使用 `@Log(value = "...", excludeParams = {"content"})` 声明接口级脱敏字段；
+- 若整个接口都不宜落库入参，可使用 `@Log(value = "...", saveParams = false)` 或评估不添加 `@Log`；
 - 查询类高频接口（`GET` 列表查询）一般**不需要**加 `@Log`，以免日志表膨胀过快。
 :::
 

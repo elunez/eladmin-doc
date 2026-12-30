@@ -33,8 +33,9 @@ public ResponseEntity<Object> createUser(@Validated @RequestBody User resources)
 ## Best Practices & Caveats
 
 ::: warning Avoid Logging Sensitive Data
-`SysLogServiceImpl.save` persists Controller method parameters as JSON in `sys_log.params`. For **sensitive endpoints such as login, password changes, secret resets, or endpoints carrying ID numbers / bank cards**:
-- Carefully evaluate whether `@Log` should be applied, or mask sensitive fields so plaintext passwords and credentials never end up in the log table.
+`LogAspect` persists Controller method parameters as JSON in `sys_log.params` and automatically redacts common credential fields recursively (including `password`, `pwd`, `pass`, `privateKey`, `secretKey`, `accessKey`, `token`, `jdbcUrl`, `configValue`, and credential keywords such as `secret` and `credential`). For **sensitive endpoints such as login, password changes, secret resets, large rich-text bodies, or domain-specific secrets**:
+- To mask specific fields on an endpoint (e.g., notice/email body or verification codes), use `@Log(value = "...", excludeParams = {"content"})`;
+- To skip recording request arguments altogether, use `@Log(value = "...", saveParams = false)` or omit `@Log`;
 - High-frequency read endpoints (`GET` list queries) generally **should not** carry `@Log`, as they cause the log table to grow rapidly.
 :::
 
